@@ -50,7 +50,7 @@ def infer_role_from_resume(
 ) -> dict:
     """根据简历画像推断可能的目标岗位（可多选建议）。"""
     resume = db.get(Resume, resume_id)
-    if resume is None or resume.user_id != current_user.id:
+    if resume is None or resume.user_id != current_user.id or resume.deleted_at is not None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="简历不存在")
     profile = json.loads(resume.profile_json) if resume.profile_json else {}
     ids = infer_roles(profile)[:5]

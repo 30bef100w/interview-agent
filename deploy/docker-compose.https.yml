@@ -1,0 +1,25 @@
+# Copy to project-root docker-compose.override.yml after issuing a certificate.
+# Relative bind paths resolve from the project root, alongside docker-compose.yml.
+services:
+  nginx:
+    # Official stable image verified on 2026-11-09: Nginx 1.30.6.
+    image: nginx@sha256:583b7f2fce1cdb8da5ad5c39ebd3c33b98b87d493190e548bdee1fa8c619c311
+    ports:
+      - "443:443"
+    volumes:
+      - ./deploy/nginx.https.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/www/certbot:/var/www/certbot:ro
+    logging: &bounded-logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+  backend:
+    logging: *bounded-logging
+  frontend:
+    logging: *bounded-logging
+  redis:
+    logging: *bounded-logging
+  postgres:
+    logging: *bounded-logging

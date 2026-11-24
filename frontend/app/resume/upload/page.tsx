@@ -1,5 +1,7 @@
 ﻿"use client";
 
+import SectionTabs from "@/components/SectionTabs";
+
 import { useEffect, useRef, useState } from "react";
 
 import ResumeAnalysisModal, {
@@ -34,6 +36,7 @@ export default function UploadPage() {
   const [resumes, setResumes] = useState<Resume[]>([]);
   const [selected, setSelected] = useState<Resume | null>(null);
   const [parsing, setParsing] = useState(false);
+  const [parsingId, setParsingId] = useState<number | null>(null);
   const [uploading, setUploading] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -88,19 +91,11 @@ export default function UploadPage() {
     toast.ok("已设为默认简历");
   }
 
-  async function upload(file: File) {
-    if (uploading || parsing || saving || deleting || analyzing) return;
-    setUploading(true);
-    setAnalysis(null);
+  async function parseResume(resume: Resume) {
+    setParsing(true);
+    setParsingId(resume.id);
+    const revision = editVersion.current;
     try {
-      const form = new FormData();
-      form.append("file", file);
-      const resume = await api<Resume>("/api/resume/upload", { method: "POST", body: form });
-      setResumes((prev) => [resume, ...prev]);
-      selectResume(resume);
-      const revision = editVersion.current;
-      toast.info("上传成功，AI 正在解析画像…");
-      setParsing(true);
       const parsed = await api<{ profile: Record<string, unknown> }>(
         `/api/resume/${resume.id}/parse`,
         { method: "POST" }
@@ -115,11 +110,37 @@ export default function UploadPage() {
       toast.ok("画像解析完成，可检查后保存");
       if (!defaultId) setAsDefault(resume.id);
     } catch (err) {
-      toast.err(err instanceof Error ? err.message : "上传失败");
+      toast.err(
+        `简历已上传，画像解析失败：${err instanceof Error ? err.message : "请稍后重试"}`
+      );
     } finally {
-      setUploading(false);
       setParsing(false);
+      setParsingId(null);
     }
+  }
+
+  async function upload(file: File) {
+    if (uploading || parsing || saving || deleting || analyzing) return;
+    setUploading(true);
+    setAnalysis(null);
+
+    let resume: Resume;
+    try {
+      const form = new FormData();
+      form.append("file", file);
+      resume = await api<Resume>("/api/resume/upload", { method: "POST", body: form });
+    } catch (err) {
+      toast.err(err instanceof Error ? err.message : "上传失败");
+      setUploading(false);
+      return;
+    }
+
+    setResumes((prev) => [resume, ...prev]);
+    selectResume(resume);
+    setUploading(false);
+    toast.ok("上传成功，已加入简历列表");
+
+    void parseResume(resume);
   }
 
   function onDrop(e: React.DragEvent) {
@@ -193,13 +214,21 @@ export default function UploadPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-6 py-8">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-          我的简历
-        </h1>
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-          上传、管理与分析简历，作为面试官的提问依据
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+            我的简历
+          </h1>
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            上传、管理与分析简历，作为面试官的提问依据
+          </p>
+        </div>
+        <SectionTabs
+          items={[
+            { href: "/resume/upload", label: "简历管理" },
+            { href: "/resume/review", label: "简历复盘" },
+          ]}
+        />
       </div>
 
       <div
@@ -272,6 +301,11 @@ export default function UploadPage() {
                 {defaultId === r.id && (
                   <span className={selected?.id === r.id ? "opacity-90" : "text-sky-600"}>·默认</span>
                 )}
+                {!r.profile && (
+                  <span className={selected?.id === r.id ? "opacity-90" : "text-amber-600"}>
+                    ·{parsingId === r.id ? "解析中" : "待解析"}
+                  </span>
+                )}
               </button>
             ))}
           </div>
@@ -286,7 +320,21 @@ export default function UploadPage() {
               <span className="ml-2 text-xs text-zinc-400">可编辑，保存后作为面试上下文</span>
             </h2>
             <div className="flex flex-wrap items-center gap-2">
-              {selected.profile && <Badge tone="emerald">已解析</Badge>}
+              {selected.profile ? (
+                <Badge tone="emerald">已解析</Badge>
+              ) : (
+                <Badge tone="amber">{parsingId === selected.id ? "解析中" : "待解析"}</Badge>
+              )}
+              {!selected.profile && (
+                <button
+                  type="button"
+                  className={btnCls("secondary", "sm")}
+                  disabled={parsingId === selected.id}
+                  onClick={() => void parseResume(selected)}
+                >
+                  {parsingId === selected.id ? "解析中…" : "生成画像"}
+                </button>
+              )}
               {defaultId === selected.id ? (
                 <Badge tone="sky">默认简历</Badge>
               ) : (

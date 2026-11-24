@@ -1,5 +1,7 @@
 "use client";
 
+import SectionTabs from "@/components/SectionTabs";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import ResumeReviewBoard, { type ResumeReview } from "@/components/ResumeReviewBoard";
@@ -74,13 +76,16 @@ export default function ResumeReviewPage() {
     <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-6 py-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+          <SectionTabs
+            items={[
+              { href: "/resume/upload", label: "简历管理" },
+              { href: "/resume/review", label: "简历复盘" },
+            ]}
+          />
+          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
             简历复盘
           </h1>
         </div>
-        <ButtonLink href="/resume/upload" variant="ghost" size="sm">
-          管理简历
-        </ButtonLink>
       </div>
 
       {resumes.length > 0 && (

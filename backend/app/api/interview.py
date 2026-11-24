@@ -151,6 +151,9 @@ def _build_session_view(session: InterviewSession, state: InterviewState) -> dic
         "last_submission_id": session.last_submission_id,
         "mode": session.interview_mode,
         "type": session.interview_type,
+        "resume_id": session.resume_id,
+        "target_role": session.target_role or "",
+        "target_company": session.target_company or "",
         "status": session.status,
         "stage": state.stage,
         "history": state.history,
@@ -538,6 +541,11 @@ _CREATE_STEP_META: dict[str, tuple[int, str]] = {
     "begin": (5, "准备规划"),
     "opening_llm": (12, "生成开场白"),
     "retrieval_role_filter": (22, "岗位真题过滤"),
+    "graph_seed_resolution": (26, "解析项目场景与知识点"),
+    "graph_project_retrieve": (30, "MG/KG 双路召回"),
+    "graph_project_rerank": (38, "项目参考题语义排序"),
+    "graph_project_done": (44, "项目检索完成"),
+    "graph_retrieval": (45, "图检索完成"),
     "b_lane_query": (26, "勾选本场技术点"),
     "retrieval_scene_filter": (32, "场景真题过滤"),
     "project_chains": (48, "生成项目拷打链"),
@@ -604,14 +612,18 @@ def _read_create_progress(session_id: int) -> tuple[int, str, str]:
   # 取已记录步骤里进度最高的一步，避免长耗时子步骤未落盘时 UI 回退
     best_step = "begin"
     best_progress = 0
+    best_label = "准备规划"
     for row in steps:
         step = str(row.get("step") or "begin")
-        progress, _ = _CREATE_STEP_META.get(step, (12, "规划中"))
+        progress, label = _CREATE_STEP_META.get(step, (12, "规划中"))
+        explicit = row.get("progress")
+        if isinstance(explicit, int) and not isinstance(explicit, bool) and 0 <= explicit <= 99:
+            progress = explicit
         if progress >= best_progress:
             best_progress = progress
             best_step = step
-    progress, label = _CREATE_STEP_META.get(best_step, (12, "规划中"))
-    return progress, label, best_step
+            best_label = str(row.get("label") or label)
+    return best_progress, best_label, best_step
 
 
 def _plan_session_background(session_id: int, user_id: int, payload: dict, meta: dict) -> None:
@@ -709,7 +721,7 @@ def create_session(
     platform = uses_platform_key(db, current_user.id)
 
     resume = db.get(Resume, payload.resume_id)
-    if resume is None or resume.user_id != current_user.id:
+    if resume is None or resume.user_id != current_user.id or resume.deleted_at is not None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="简历不存在")
 
     practice_focus = (payload.practice_focus or "").strip()

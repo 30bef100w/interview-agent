@@ -7,9 +7,11 @@ import { type PointerEvent, type ReactNode, useCallback, useEffect, useRef, useS
 import CodeEditor, { type CodingProblem } from "@/components/CodeEditor";
 import AnswerComposer, { type AnswerComposerHandle } from "@/components/interview/AnswerComposer";
 import DisconnectOverlay from "@/components/interview/DisconnectOverlay";
-import InterviewStatusBar from "@/components/interview/InterviewStatusBar";
+import InterviewFinalizingPanel from "@/components/interview/InterviewFinalizingPanel";
+import InterviewStagePanel from "@/components/interview/InterviewStagePanel";
 import MessageTimeline, { type ChatMsg } from "@/components/interview/MessageTimeline";
-import { Badge, ErrorBanner, IconSparkles } from "@/components/ui";
+import { Badge, ErrorBanner, IconSparkles, Logo } from "@/components/ui";
+import s from "@/components/interview/InterviewWorkspace.module.css";
 import { useToast } from "@/components/Toast";
 import { ApiError, api, getToken, newSubmissionId } from "@/lib/api";
 import { friendlyInterviewError } from "@/lib/interviewError";
@@ -94,6 +96,9 @@ export default function ChatPage() {
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [streaming, setStreaming] = useState(false);
+  // 最后一题的总结文本会先于终评报告完成。单靠 info.processing 会让
+  // 流式文本已经结束后仍显示“正在评估”的三个点，因此单独记录终评阶段。
+  const [finalizing, setFinalizing] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [openingReport, setOpeningReport] = useState(false);
   const [quitting, setQuitting] = useState(false);
@@ -107,10 +112,12 @@ export default function ChatPage() {
   const typeBuf = useRef("");
   const typeTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const pendingDone = useRef<StreamDone | null>(null);
+  const streamedText = useRef("");
   const sawToken = useRef(false);
   const sendingRef = useRef(false);
   const streamingRef = useRef(false);
   const pendingSubmission = useRef<{ id: string; text: string; version: number } | null>(null);
+  const terminalRef = useRef(false);
   const [draftSession, setDraftSession] = useState<string | null>(null);
 
   useEffect(() => {
@@ -133,6 +140,7 @@ export default function ChatPage() {
   }, [sessionId]);
 
   const acceptSnapshot = useCallback((d: SessionInfo) => {
+    if (terminalRef.current && d.status !== "finished" && d.stage !== "FINISHED") return;
     if (pendingSubmission.current?.id === d.last_submission_id) acknowledge();
     else if (!d.processing && pendingSubmission.current) {
       // Server confirmed no operation is running; a fresh retry may use the new version.
@@ -140,6 +148,11 @@ export default function ChatPage() {
     }
     setInfo(d);
     setMsgs(d.history);
+    if (d.stage === "SUMMARIZING") setFinalizing(true);
+    if (d.status === "finished" || d.stage === "FINISHED") {
+      terminalRef.current = true;
+      setFinalizing(false);
+    }
     setDisconnected(false);
   }, [acknowledge]);
 
@@ -195,8 +208,13 @@ export default function ChatPage() {
         typeTimer.current = null;
       }
       pendingDone.current = null;
+      streamedText.current = "";
       setStreaming(false);
       setSending(false);
+      setFinalizing((current) => {
+        const finished = out.finished || out.status === "finished" || out.stage === "FINISHED";
+        return finished ? false : current || out.stage === "SUMMARIZING";
+      });
       setMsgs((m) => {
         const last = m[m.length - 1];
         if (last && last.role === "interviewer" && last.streaming) {
@@ -207,15 +225,16 @@ export default function ChatPage() {
       void refreshSession();
       window.requestAnimationFrame(() => composerRef.current?.focus());
     },
-    [refreshSession]
+    [finalizing, refreshSession]
   );
 
   const startTypeTimer = useCallback(() => {
     if (typeTimer.current) return;
     typeTimer.current = setInterval(() => {
       if (typeBuf.current) {
-        const ch = typeBuf.current[0];
-        typeBuf.current = typeBuf.current.slice(1);
+        const step = typeBuf.current.length > 24 ? 2 : 1;
+        const ch = typeBuf.current.slice(0, step);
+        typeBuf.current = typeBuf.current.slice(step);
         setMsgs((m) => {
           const last = m[m.length - 1];
           if (last && last.role === "interviewer" && last.streaming) {
@@ -226,12 +245,17 @@ export default function ChatPage() {
         return;
       }
       if (pendingDone.current) finishTyping(pendingDone.current);
-    }, 30);
+    }, 16);
   }, [finishTyping]);
 
   const handleStreamToken = useCallback(
     (t: string) => {
+      if (terminalRef.current) return;
       sawToken.current = true;
+      streamedText.current += t;
+      if (streamedText.current.includes("本轮面试已全部结束") || streamedText.current.includes("汇总你的表现")) {
+        setFinalizing(true);
+      }
       setStreaming(true);
       typeBuf.current += t;
       startTypeTimer();
@@ -242,6 +266,19 @@ export default function ChatPage() {
   const handleStreamDone = useCallback(
     (raw: StreamDone) => {
       acknowledge();
+      const finished = raw.finished || raw.status === "finished" || raw.stage === "FINISHED";
+      if (raw.stage === "SUMMARIZING") setFinalizing(true);
+      if (finished) setFinalizing(false);
+      if (finished) {
+        terminalRef.current = true;
+        // done 已经携带最终状态，先更新 UI，不等待下一次轮询才显示结束页。
+        setInfo((current) => current ? {
+          ...current,
+          status: raw.status || "finished",
+          stage: raw.stage || "FINISHED",
+          processing: false,
+        } : current);
+      }
       if (sawToken.current) {
         pendingDone.current = raw;
         if (!typeBuf.current) finishTyping(raw);
@@ -263,12 +300,14 @@ export default function ChatPage() {
         typeTimer.current = null;
       }
       typeBuf.current = "";
+      streamedText.current = "";
       pendingDone.current = null;
       sawToken.current = false;
       sendingRef.current = false;
       streamingRef.current = false;
       setSending(false);
       setStreaming(false);
+      setFinalizing(false);
       void refreshSession();
       const text = friendlyInterviewError(msg);
       toast.err(text);
@@ -278,7 +317,7 @@ export default function ChatPage() {
   );
 
   const wsEnabled =
-    !!info && info.status === "active" && info.stage !== "FINISHED" && info.stage !== "SUMMARIZING";
+    !!info && !finalizing && info.status === "active" && info.stage !== "FINISHED" && info.stage !== "SUMMARIZING";
 
   const { resync, sendAnswer } = useInterviewWebSocket(
     sessionId,
@@ -372,12 +411,13 @@ export default function ChatPage() {
     if (!info || info.status !== "active" || info.stage === "FINISHED") return;
     // 提交期间即使 WebSocket 仍在线也要保留快照轮询，作为 done 事件
     // 丢失、代理中断或服务端重连时的最终状态兜底。
-    if (wsConnected && !info.processing && !sending && !streaming) return;
+    const waitingForFinalReport = finalizing || info.stage === "SUMMARIZING";
+    if (wsConnected && !waitingForFinalReport && !info.processing && !sending && !streaming) return;
     const id = window.setInterval(() => {
       void refreshSession();
-    }, sending || streaming ? 5000 : 20000);
+    }, waitingForFinalReport ? 1500 : sending || streaming ? 5000 : 20000);
     return () => window.clearInterval(id);
-  }, [info?.status, info?.stage, info?.processing, refreshSession, wsConnected, sending, streaming]);
+  }, [info?.status, info?.stage, info?.processing, refreshSession, wsConnected, sending, streaming, finalizing]);
 
   useEffect(() => {
     const active = document.activeElement;
@@ -405,8 +445,10 @@ export default function ChatPage() {
     saveDraft(`answer:${sessionId}`, { text: input, pending });
     sendingRef.current = true;
     setSending(true);
+    setFinalizing(false);
     sawToken.current = false;
     typeBuf.current = "";
+    streamedText.current = "";
     pendingDone.current = null;
     if (typeTimer.current) {
       clearInterval(typeTimer.current);
@@ -443,13 +485,26 @@ export default function ChatPage() {
   }
 
   const showCoding = info?.current_coding && info.stage === "ASKING";
-  const isSummarizing = info?.stage === "SUMMARIZING";
+  const isSummarizing = finalizing || info?.stage === "SUMMARIZING";
   const isActive =
-    info?.status === "active" && info?.stage !== "FINISHED" && info?.stage !== "SUMMARIZING";
+    info?.status === "active" && info?.stage !== "FINISHED" && !isSummarizing;
   const isAbandoned = info?.status === "abandoned";
+  const isFinished = info?.status === "finished" || info?.stage === "FINISHED";
+  // `total_rounds` is the answer budget used to decide whether a follow-up is
+  // allowed.  Reaching it does not mean the plan has ended: the current
+  // answer may still advance to the next planned question.  The previous
+  // `processing && rounds_used >= total_rounds` shortcut showed the report
+  // panel while that next question was being generated, which made the page
+  // say "面试已结束" and then display another question.  Only an explicit
+  // summarizing/terminal state may enter the finalizing UI.
+  const isFinalizingStage = isSummarizing;
+  const progressPercent =
+    info && info.total_rounds > 0
+      ? Math.max(0, Math.min(100, Math.round((info.rounds_used / info.total_rounds) * 100)))
+      : 0;
 
   return (
-    <div className="relative flex h-full min-h-0 flex-1 flex-col bg-zinc-50/60 dark:bg-zinc-950/40">
+    <div className={s.workspace}>
       <DisconnectOverlay
         visible={disconnected && isActive}
         onRetry={() => {
@@ -458,125 +513,130 @@ export default function ChatPage() {
         }}
       />
 
-      <div className="flex items-center justify-between border-b border-zinc-200/80 bg-white px-5 py-3 dark:border-zinc-800 dark:bg-zinc-900">
-        <Link
-          href="/dashboard"
-          className="inline-flex items-center gap-1 text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
-        >
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8">
-            <path d="M10 3 5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          返回
-        </Link>
-        <div className="flex items-center gap-2">
-          {isAbandoned ? <Badge tone="amber">已中途退出</Badge> : null}
-          {!info ? <span className="text-xs text-zinc-400">加载中…</span> : null}
-        </div>
-        <div className="flex items-center gap-3">
-          {isActive ? (
-            <button
-              type="button"
-              onClick={quitInterview}
-              disabled={quitting || sending || streaming || Boolean(info?.processing)}
-              className="text-sm text-zinc-500 hover:text-red-600 disabled:opacity-40"
-            >
-              {quitting ? "退出中…" : "中途退出"}
-            </button>
-          ) : null}
-          <Link href="/interview/new" className="text-sm text-zinc-500 hover:text-zinc-900">
-            新建面试
-          </Link>
-        </div>
-      </div>
+      <header className={s.topbar}>
+        <div className={s.topbarBrand}><Link href="/dashboard" aria-label="返回工作台"><Logo size="sm" /></Link><span className={s.topbarDivider} /><Link href="/dashboard" className={s.backLink}>← 工作台</Link></div>
+        <div className={s.topbarTitle}><span className={s.liveDot} /><span>{!info ? "正在连接面试" : isAbandoned ? "已中途退出" : isFinalizingStage ? "正在生成报告" : isActive ? "面试进行中" : "面试已结束"}</span><span className={s.roundText}>{info ? `${info.rounds_used} / ${info.total_rounds} 已作答` : ""}</span></div>
+        <div className={s.topbarActions}>{isActive && <button type="button" onClick={quitInterview} disabled={quitting || sending || streaming || Boolean(info?.processing)}>{quitting ? "退出中…" : "中途退出"}</button>}<Link href="/interview/new">新建面试</Link></div>
+      </header>
 
-      {info && !isAbandoned ? (
-        <InterviewStatusBar
-          stage={info.stage}
-          roundsUsed={info.rounds_used}
-          totalRounds={info.total_rounds}
-          topicCount={info.topics?.length}
-          disconnected={disconnected}
-          ttsAutoPlay={ttsAutoPlay}
-          onToggleTts={toggleTts}
-          voiceEnabled={voiceEnabled}
+      <div className={s.progressTrack} role="progressbar" aria-label="面试进度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progressPercent}>
+        <div
+          className={s.progressFill}
+          style={{ width: `${progressPercent}%` }}
         />
-      ) : null}
-
-      <div className="flex-1 overflow-y-auto px-4 py-4">
-        <div className="mx-auto w-full max-w-2xl">
-          {loadError ? <ErrorBanner message={loadError} onRetry={load} /> : null}
-          <MessageTimeline messages={msgs} ttsAutoPlay={ttsAutoPlay} voiceEnabled={voiceEnabled} />
-          {(sending || info?.processing) && !streaming ? (
-            <div className="mt-3 flex items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-3.5 py-2.5 text-xs text-zinc-500 shadow-sm">
-              <span className="typing-dot" />
-              <span className="typing-dot" />
-              <span className="typing-dot" />
-              {isSummarizing || (info && info.rounds_used >= info.total_rounds)
-                ? "正在汇总面试报告，请稍候…"
-                : "正在评估你的回答，准备下一问…"}
-            </div>
-          ) : null}
-          {isSummarizing && !sending && !streaming ? (
-            <div className="mt-3 flex items-center gap-2 rounded-2xl border border-amber-100 bg-amber-50/80 px-3.5 py-2.5 text-xs text-amber-800">
-              <span className="typing-dot" />
-              <span className="typing-dot" />
-              <span className="typing-dot" />
-              正在汇总你的表现并生成报告…
-            </div>
-          ) : null}
-          <div ref={bottomRef} />
-        </div>
       </div>
 
-      <div className="relative z-20 border-t border-zinc-200/80 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-        {info?.status === "finished" || info?.stage === "FINISHED" || isAbandoned ? (
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <span className="inline-flex items-center gap-1.5 text-sm text-zinc-500">
-              <IconSparkles className="h-4 w-4 text-sky-500" />
-              {isAbandoned ? "本场已中途退出" : "面试已结束"}
-            </span>
-            {!isAbandoned ? (
-              <button
-                type="button"
-                onClick={openReport}
-                disabled={openingReport}
-                className="rounded-xl bg-gradient-to-r from-sky-600 to-emerald-600 px-6 py-2 text-sm font-medium text-white shadow-md disabled:opacity-70"
-              >
-                {openingReport ? "正在打开报告…" : "查看面试报告"}
-              </button>
-            ) : (
-              <Link
-                href="/interview/new"
-                className="rounded-xl bg-gradient-to-r from-sky-600 to-emerald-600 px-6 py-2 text-sm font-medium text-white shadow-md"
-              >
-                再开一场
-              </Link>
-            )}
+      <div className={s.body}>
+        {loadError ? <ErrorBanner message={loadError} onRetry={load} /> : null}
+
+        {showCoding && info?.current_coding ? (
+          <div className={s.codingArea}>
+            <div className="mx-auto flex w-full max-w-5xl flex-col gap-4">
+              <MessageTimeline messages={msgs} ttsAutoPlay={ttsAutoPlay} voiceEnabled={voiceEnabled} />
+              <ResizableCodingFrame>
+                <CodeEditor
+                  key={`${sessionId}-${info.current_coding.slug}-${info.current_coding.templates_by_mode ? "v2" : "v1"}`}
+                  sessionId={sessionId}
+                  version={info.version}
+                  problem={info.current_coding}
+                  onSubmitted={onCodingSubmitted}
+                />
+              </ResizableCodingFrame>
+            </div>
           </div>
-        ) : showCoding && info.current_coding ? (
-          <ResizableCodingFrame>
-            <CodeEditor
-              key={`${sessionId}-${info.current_coding.slug}-${info.current_coding.templates_by_mode ? "v2" : "v1"}`}
-              sessionId={sessionId}
-              version={info.version}
-              problem={info.current_coding}
-              onSubmitted={onCodingSubmitted}
-            />
-          </ResizableCodingFrame>
         ) : (
-          <div className="mx-auto max-w-2xl">
-            <AnswerComposer
-              ref={composerRef}
-              value={input}
-              onChange={setInput}
-              onSend={send}
-              disabled={!isActive}
-              sending={sending || streaming || Boolean(info?.processing)}
-              voiceEnabled={voiceEnabled}
-            />
+          <div className={s.paperArea}>
+          <div className={s.paper}>
+            <div className={s.paperHeading}><span>DEEPASK / 模拟面试</span><span>{info ? `共 ${info.total_rounds} 轮练习` : "正在同步进度"}</span></div>
+            <div className={s.questionArea}>
+              <InterviewStagePanel
+                messages={msgs}
+                stage={info?.stage ?? ""}
+                roundsUsed={info?.rounds_used ?? 0}
+                totalRounds={info?.total_rounds ?? 0}
+                abandoned={isAbandoned}
+                finalizing={isFinalizingStage}
+              />
+            </div>
+
+            <div className={s.answerArea}>
+              {!isFinalizingStage && !isFinished && !isAbandoned ? (
+                <div className={s.answerHeading}>
+                  <h2>你的回答<span>YOUR ANSWER</span></h2>
+                  <span>{input.trim().length} 字</span>
+                </div>
+              ) : null}
+
+              <div className={s.answerContent}>
+                {isFinalizingStage ? (
+                  <InterviewFinalizingPanel abandoned={isAbandoned} finished={isFinished} />
+                ) : isFinished || isAbandoned ? (
+                  <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-zinc-200 py-8 dark:border-zinc-700">
+                    <span className="inline-flex items-center gap-1.5 text-sm text-zinc-500">
+                      <IconSparkles className="h-4 w-4 text-sky-500" />
+                      {isAbandoned ? "本场已中途退出" : "面试已结束"}
+                    </span>
+                    {!isAbandoned ? (
+                      <button
+                        type="button"
+                        onClick={openReport}
+                        disabled={openingReport}
+                        className="rounded-xl bg-sky-600 px-5 py-2 text-sm font-medium text-white hover:bg-sky-500 disabled:opacity-70"
+                      >
+                        {openingReport ? "正在打开报告…" : "查看面试报告"}
+                      </button>
+                    ) : (
+                      <Link
+                        href="/interview/new"
+                        className="rounded-xl bg-sky-600 px-5 py-2 text-sm font-medium text-white hover:bg-sky-500"
+                      >
+                        再开一场
+                      </Link>
+                    )}
+                  </div>
+                ) : (
+                  <>
+                    {(sending || info?.processing) && !streaming ? (
+                      <div className="mb-2 flex items-center gap-2 rounded-xl border border-sky-100 bg-sky-50 px-3 py-2 text-xs text-sky-800 dark:border-sky-900 dark:bg-sky-950/60 dark:text-sky-200">
+                        <span className="typing-dot" />
+                        <span className="typing-dot" />
+                        <span className="typing-dot" />
+                        正在评估你的回答，准备下一问…
+                      </div>
+                    ) : null}
+                    <div className={s.composerArea}>
+                      <AnswerComposer
+                        ref={composerRef}
+                        value={input}
+                        onChange={setInput}
+                        onSend={send}
+                        disabled={!isActive}
+                        sending={sending || streaming || Boolean(info?.processing)}
+                        voiceEnabled={voiceEnabled}
+                      />
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {!isFinalizingStage && !isFinished && !isAbandoned ? (
+                <p className={s.keyboardHint}><span><kbd>Enter</kbd> 发送 · <kbd>Shift + Enter</kbd> 换行</span><span>先组织思路，再从容回答。</span></p>
+              ) : null}
+            </div>
+          </div>
           </div>
         )}
       </div>
+
+      <footer className={s.footer}>
+        <span>
+          已作答 <b>{info?.rounds_used ?? 0}</b> 题
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-sky-300" />
+          {sending ? "正在提交回答" : isFinished || isAbandoned ? "本场记录已保存" : input.trim() ? "草稿已保存在本机" : "准备好后开始回答"}
+        </span>
+      </footer>
     </div>
   );
 }

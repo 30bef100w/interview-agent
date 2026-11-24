@@ -18,7 +18,33 @@ from sqlalchemy.orm.exc import StaleDataError
 
 from app.models import InterviewOperation, InterviewSession
 
-OPERATION_TIMEOUT_SECONDS = 20 * 60
+OPERATION_TIMEOUT_SECONDS = 2 * 60
+
+
+def release_orphan_operations(db: Session) -> int:
+    """进程启动时回收所有残留操作锁。
+
+    单实例部署：进程刚启动时不可能还有本进程内正在执行的操作，残留锁一定来自
+    上一次被强杀/崩溃的进程，直接释放，避免最长等待一个超时周期。
+    """
+    rows = list(db.execute(select(InterviewSession.id, InterviewSession.pending_operation).where(
+        InterviewSession.pending_operation.is_not(None),
+    )))
+    count = 0
+    for sid, request_id in rows:
+        changed = db.execute(update(InterviewSession).where(
+            InterviewSession.id == sid, InterviewSession.pending_operation == request_id,
+        ).values(pending_operation=None, operation_deadline=None,
+                 version=InterviewSession.version + 1).execution_options(synchronize_session=False))
+        if changed.rowcount:
+            db.execute(update(InterviewOperation).where(
+                InterviewOperation.session_id == sid, InterviewOperation.request_id == request_id,
+                InterviewOperation.status == "processing",
+            ).values(status="expired"))
+            count += 1
+    if rows:
+        db.commit()
+    return count
 
 
 def recover_expired_operations(db: Session) -> int:

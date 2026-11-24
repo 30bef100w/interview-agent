@@ -244,6 +244,20 @@ class RetrievalMixin:
 
                 t_graph = _t()
                 graph_runtime = GraphRetrievalRuntime(self.llm)
+                def graph_progress(step, index, total, fraction):
+                    labels = {
+                        "graph_seed_resolution": "解析项目场景与知识点",
+                        "graph_project_retrieve": "MG/KG 双路召回",
+                        "graph_project_rerank": "项目参考题语义排序",
+                        "graph_project_done": "项目检索完成",
+                    }
+                    count = max(1, total)
+                    label = labels.get(step, "项目检索")
+                    if step != "graph_seed_resolution":
+                        label += f"（{min(index + 1, count)}/{count}）"
+                    trace_step(state.session_id, step, progress=26 + int(18 * (index + fraction) / count),
+                               label=label, project_index=index + 1, total_projects=total)
+                graph_runtime.on_progress = graph_progress
                 graph_result = graph_runtime.retrieve_projects(
                     profile,
                     company=company_id,

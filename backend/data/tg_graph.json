@@ -1,0 +1,4232 @@
+{
+  "edges": {
+    "edge:0071720d14c3d362b5aaeb98": {
+      "anchor_type": "concept",
+      "dst_id": "probe:85820e35624c2fea0f7aca22",
+      "id": "edge:0071720d14c3d362b5aaeb98",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:01d5838288eec3f409ded896": {
+      "anchor_type": "concept",
+      "dst_id": "probe:b7446997d600b1ffa47fe38e",
+      "id": "edge:01d5838288eec3f409ded896",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:01fda5fb7aa7c6df2986b631": {
+      "anchor_type": "concept",
+      "dst_id": "probe:56376fa083404da7b53f7a31",
+      "id": "edge:01fda5fb7aa7c6df2986b631",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:023bc6e8aef6c839661fecbb": {
+      "anchor_type": "concept",
+      "dst_id": "probe:42055d143d25b39d30378b85",
+      "id": "edge:023bc6e8aef6c839661fecbb",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:02b2ed69436e0e158e15528f": {
+      "anchor_type": "concept",
+      "dst_id": "probe:4cdb2a6a57e6980d707b0d1b",
+      "id": "edge:02b2ed69436e0e158e15528f",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:02dc5ea00b0d3f320ad025b2": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a8ece955cd78845c253b1d24",
+      "id": "edge:02dc5ea00b0d3f320ad025b2",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:04b8d6d787a946c28f7a189e": {
+      "anchor_type": "concept",
+      "dst_id": "probe:19159d83b9836c132e48f54e",
+      "id": "edge:04b8d6d787a946c28f7a189e",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:05dbdd14088c8379f3e8f254": {
+      "anchor_type": "concept",
+      "dst_id": "probe:56376fa083404da7b53f7a31",
+      "id": "edge:05dbdd14088c8379f3e8f254",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:05fb1f01f0979bb3bbb470e6": {
+      "anchor_type": "concept",
+      "dst_id": "probe:7ac50ae61071ce48114cbd8e",
+      "id": "edge:05fb1f01f0979bb3bbb470e6",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:064066655e19620c042a0efd": {
+      "anchor_type": "concept",
+      "dst_id": "probe:8a95613cf37811fcc08c5e17",
+      "id": "edge:064066655e19620c042a0efd",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:066a05aff9c974fa090de403": {
+      "anchor_type": "concept",
+      "dst_id": "probe:6a01402586ee5e4e8a127ee0",
+      "id": "edge:066a05aff9c974fa090de403",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:06b6b1535fa96315fc5fe31e": {
+      "anchor_type": "scene",
+      "dst_id": "probe:2096586172f92bcf752a9818",
+      "id": "edge:06b6b1535fa96315fc5fe31e",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:07536d8686840e47412e155d": {
+      "anchor_type": "concept",
+      "dst_id": "probe:c72a071573c5cdfc40be01cd",
+      "id": "edge:07536d8686840e47412e155d",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:07dd16b508cd90f10c0a9488": {
+      "anchor_type": "concept",
+      "dst_id": "probe:4cdb2a6a57e6980d707b0d1b",
+      "id": "edge:07dd16b508cd90f10c0a9488",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:083e1727f1e868938bebbd66": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d3c53615378d4e944dfe91a8",
+      "id": "edge:083e1727f1e868938bebbd66",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:08983a3e8e74bc758d0ed92b": {
+      "anchor_type": "scene",
+      "dst_id": "probe:19159d83b9836c132e48f54e",
+      "id": "edge:08983a3e8e74bc758d0ed92b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:0a4b4add70dc62fd68c131b1": {
+      "anchor_type": "concept",
+      "dst_id": "probe:7d8dcf4ba05cbd0bf9a75e3c",
+      "id": "edge:0a4b4add70dc62fd68c131b1",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:0dc9f2adb47f9d50e55f2310": {
+      "anchor_type": "scene",
+      "dst_id": "probe:de96353ea3842075c6a4c900",
+      "id": "edge:0dc9f2adb47f9d50e55f2310",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:0e587e7db79be38af4de6e74": {
+      "anchor_type": "concept",
+      "dst_id": "probe:2096586172f92bcf752a9818",
+      "id": "edge:0e587e7db79be38af4de6e74",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:0e69201e8fa69702019ce616": {
+      "anchor_type": "concept",
+      "dst_id": "probe:1cd0ddd587cbbff3077e495f",
+      "id": "edge:0e69201e8fa69702019ce616",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:0eee93029430df59d5daf2bf": {
+      "anchor_type": "concept",
+      "dst_id": "probe:365b0245ef3d9af05f4c66bc",
+      "id": "edge:0eee93029430df59d5daf2bf",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:113a0abca3cdae46007241eb": {
+      "anchor_type": "concept",
+      "dst_id": "probe:dd0f8b5f01a9c82f33a8f5d4",
+      "id": "edge:113a0abca3cdae46007241eb",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.warehouse"
+    },
+    "edge:11cd2251bacf8cecd5615fba": {
+      "anchor_type": "concept",
+      "dst_id": "probe:365b0245ef3d9af05f4c66bc",
+      "id": "edge:11cd2251bacf8cecd5615fba",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:128ef411acc25a0478329478": {
+      "anchor_type": "concept",
+      "dst_id": "probe:4f90434833e6c2395d33b193",
+      "id": "edge:128ef411acc25a0478329478",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.workflow"
+    },
+    "edge:12b4744fca9de32e5b7eb106": {
+      "anchor_type": "concept",
+      "dst_id": "probe:212e3b88548ae6393a4a738d",
+      "id": "edge:12b4744fca9de32e5b7eb106",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:1302c4cbc509f61665d7cfff": {
+      "anchor_type": "scene",
+      "dst_id": "probe:b7446997d600b1ffa47fe38e",
+      "id": "edge:1302c4cbc509f61665d7cfff",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:13739d8b50b7e6620be692ad": {
+      "anchor_type": "concept",
+      "dst_id": "probe:4cdb2a6a57e6980d707b0d1b",
+      "id": "edge:13739d8b50b7e6620be692ad",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.warehouse"
+    },
+    "edge:15468e7a815cd061d31ffc01": {
+      "anchor_type": "concept",
+      "dst_id": "probe:f71ebdd8f9feed9d2728c822",
+      "id": "edge:15468e7a815cd061d31ffc01",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:1553685cb6d5a70c977a62fc": {
+      "anchor_type": "concept",
+      "dst_id": "probe:064df75036994c167db00d47",
+      "id": "edge:1553685cb6d5a70c977a62fc",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:1692041df6caf28fea196ea3": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a8ece955cd78845c253b1d24",
+      "id": "edge:1692041df6caf28fea196ea3",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.warehouse"
+    },
+    "edge:16a876c06d1f3a994d7eddb0": {
+      "anchor_type": "concept",
+      "dst_id": "probe:382424cdd1df9402ea540e40",
+      "id": "edge:16a876c06d1f3a994d7eddb0",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:17759196793c65e20240f5c8": {
+      "anchor_type": "concept",
+      "dst_id": "probe:19159d83b9836c132e48f54e",
+      "id": "edge:17759196793c65e20240f5c8",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:178a72616eb6a35164518b12": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d3c53615378d4e944dfe91a8",
+      "id": "edge:178a72616eb6a35164518b12",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:18e69269fc498e522dab0df2": {
+      "anchor_type": "concept",
+      "dst_id": "probe:212e3b88548ae6393a4a738d",
+      "id": "edge:18e69269fc498e522dab0df2",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:18eb851764d76c42f8089b0a": {
+      "anchor_type": "concept",
+      "dst_id": "probe:93e6b84b1fb320b035b1805d",
+      "id": "edge:18eb851764d76c42f8089b0a",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:1981c3f9575e781e204c41ad": {
+      "anchor_type": "concept",
+      "dst_id": "probe:194d57ba70d41346471fdc78",
+      "id": "edge:1981c3f9575e781e204c41ad",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:199c6820c5a38835be74973b": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d3c53615378d4e944dfe91a8",
+      "id": "edge:199c6820c5a38835be74973b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:1a8e54db1047ae5c15d61e94": {
+      "anchor_type": "concept",
+      "dst_id": "probe:7d8dcf4ba05cbd0bf9a75e3c",
+      "id": "edge:1a8e54db1047ae5c15d61e94",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:1bc506e1c92d4e0def5fde7b": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d837605b75e67caf072267c7",
+      "id": "edge:1bc506e1c92d4e0def5fde7b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:1c51034193d90b152c3664ac": {
+      "anchor_type": "concept",
+      "dst_id": "probe:cd5d78d7ea0f734461995cfe",
+      "id": "edge:1c51034193d90b152c3664ac",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.workflow"
+    },
+    "edge:1ceffa5f9d089d1170c1f9c8": {
+      "anchor_type": "concept",
+      "dst_id": "probe:6a01402586ee5e4e8a127ee0",
+      "id": "edge:1ceffa5f9d089d1170c1f9c8",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:1def75229ae5545867d1eb46": {
+      "anchor_type": "concept",
+      "dst_id": "probe:4cdb2a6a57e6980d707b0d1b",
+      "id": "edge:1def75229ae5545867d1eb46",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:1df277bc1a9ea6063879774b": {
+      "anchor_type": "concept",
+      "dst_id": "probe:56376fa083404da7b53f7a31",
+      "id": "edge:1df277bc1a9ea6063879774b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.workflow"
+    },
+    "edge:1dfc36c8cb81312a7eb45487": {
+      "anchor_type": "concept",
+      "dst_id": "probe:194d57ba70d41346471fdc78",
+      "id": "edge:1dfc36c8cb81312a7eb45487",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:1f44e1e1b14ffc26494c2951": {
+      "anchor_type": "concept",
+      "dst_id": "probe:85820e35624c2fea0f7aca22",
+      "id": "edge:1f44e1e1b14ffc26494c2951",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:1fbadbb102b72da989ea6870": {
+      "anchor_type": "scene",
+      "dst_id": "probe:382424cdd1df9402ea540e40",
+      "id": "edge:1fbadbb102b72da989ea6870",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:20e8ee473b5b3328e0066eaf": {
+      "anchor_type": "concept",
+      "dst_id": "probe:2096586172f92bcf752a9818",
+      "id": "edge:20e8ee473b5b3328e0066eaf",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:211333e73e40d39d66c385f3": {
+      "anchor_type": "concept",
+      "dst_id": "probe:175b73a09ebb9658867222dd",
+      "id": "edge:211333e73e40d39d66c385f3",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:254547c78ec0ab725e692070": {
+      "anchor_type": "concept",
+      "dst_id": "probe:c72a071573c5cdfc40be01cd",
+      "id": "edge:254547c78ec0ab725e692070",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:254d59519aaecba3908222f2": {
+      "anchor_type": "concept",
+      "dst_id": "probe:220bf60fc2fec1af51dcccaa",
+      "id": "edge:254d59519aaecba3908222f2",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.warehouse"
+    },
+    "edge:256ff5ec44e07882cd6890d6": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d837605b75e67caf072267c7",
+      "id": "edge:256ff5ec44e07882cd6890d6",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:2673566f9b3313f5d19caa6e": {
+      "anchor_type": "concept",
+      "dst_id": "probe:2b7b7a8ce5c27220d2579076",
+      "id": "edge:2673566f9b3313f5d19caa6e",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:275da51f77f63dbe1915f001": {
+      "anchor_type": "concept",
+      "dst_id": "probe:365b0245ef3d9af05f4c66bc",
+      "id": "edge:275da51f77f63dbe1915f001",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:27dca753b50b0baa29cce2d8": {
+      "anchor_type": "concept",
+      "dst_id": "probe:98d15d73462280ed435b576e",
+      "id": "edge:27dca753b50b0baa29cce2d8",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.workflow"
+    },
+    "edge:28fa25c042babce94936beb5": {
+      "anchor_type": "scene",
+      "dst_id": "probe:534f3aad38414b70a8b1117e",
+      "id": "edge:28fa25c042babce94936beb5",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:2af1d1f914763f7ceed8b024": {
+      "anchor_type": "concept",
+      "dst_id": "probe:b7446997d600b1ffa47fe38e",
+      "id": "edge:2af1d1f914763f7ceed8b024",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:2bc2c954178fa4c96725a0c7": {
+      "anchor_type": "concept",
+      "dst_id": "probe:93e6b84b1fb320b035b1805d",
+      "id": "edge:2bc2c954178fa4c96725a0c7",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:2c3eab905ead40e5c4e6d7b0": {
+      "anchor_type": "concept",
+      "dst_id": "probe:6a01402586ee5e4e8a127ee0",
+      "id": "edge:2c3eab905ead40e5c4e6d7b0",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:2c5083921d965eed34d68193": {
+      "anchor_type": "concept",
+      "dst_id": "probe:220bf60fc2fec1af51dcccaa",
+      "id": "edge:2c5083921d965eed34d68193",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:2d1c8ac430ccb621211aad73": {
+      "anchor_type": "concept",
+      "dst_id": "probe:42055d143d25b39d30378b85",
+      "id": "edge:2d1c8ac430ccb621211aad73",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:2ef4a935f05aeb2180f4a0d4": {
+      "anchor_type": "scene",
+      "dst_id": "probe:1cd0ddd587cbbff3077e495f",
+      "id": "edge:2ef4a935f05aeb2180f4a0d4",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:2f3e7def266a2955d03fa91e": {
+      "anchor_type": "concept",
+      "dst_id": "probe:175b73a09ebb9658867222dd",
+      "id": "edge:2f3e7def266a2955d03fa91e",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:2fd59378ba965f36d0abbba5": {
+      "anchor_type": "concept",
+      "dst_id": "probe:175b73a09ebb9658867222dd",
+      "id": "edge:2fd59378ba965f36d0abbba5",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:30a8bff3d33ecefe480d01be": {
+      "anchor_type": "concept",
+      "dst_id": "probe:de96353ea3842075c6a4c900",
+      "id": "edge:30a8bff3d33ecefe480d01be",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:3151e7b4f16341ccf4a2e44c": {
+      "anchor_type": "concept",
+      "dst_id": "probe:534f3aad38414b70a8b1117e",
+      "id": "edge:3151e7b4f16341ccf4a2e44c",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:31abdbc46c5c230cadda1f90": {
+      "anchor_type": "concept",
+      "dst_id": "probe:ae4397fa31044a6c1e823694",
+      "id": "edge:31abdbc46c5c230cadda1f90",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:3288d2203427b48c93a468f1": {
+      "anchor_type": "scene",
+      "dst_id": "probe:194d57ba70d41346471fdc78",
+      "id": "edge:3288d2203427b48c93a468f1",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:32e604d42cbd5aeb14b10194": {
+      "anchor_type": "concept",
+      "dst_id": "probe:4f90434833e6c2395d33b193",
+      "id": "edge:32e604d42cbd5aeb14b10194",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:agent.multi"
+    },
+    "edge:33cda8f8d8a82bbaf83eb354": {
+      "anchor_type": "concept",
+      "dst_id": "probe:2b7b7a8ce5c27220d2579076",
+      "id": "edge:33cda8f8d8a82bbaf83eb354",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:343f73734fd73d24a61fce7a": {
+      "anchor_type": "concept",
+      "dst_id": "probe:2b7b7a8ce5c27220d2579076",
+      "id": "edge:343f73734fd73d24a61fce7a",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:345aae7c9693751eee5e19d8": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d69c8c73e5df3e2ef0fadb3b",
+      "id": "edge:345aae7c9693751eee5e19d8",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:34b2084bb21e272b36cf78b0": {
+      "anchor_type": "concept",
+      "dst_id": "probe:de96353ea3842075c6a4c900",
+      "id": "edge:34b2084bb21e272b36cf78b0",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:35159c1bf25dc93c18e5ef0f": {
+      "anchor_type": "concept",
+      "dst_id": "probe:dd0f8b5f01a9c82f33a8f5d4",
+      "id": "edge:35159c1bf25dc93c18e5ef0f",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:35237cf79ecc5e008832a902": {
+      "anchor_type": "concept",
+      "dst_id": "probe:73dd588f443c1571700fcdd2",
+      "id": "edge:35237cf79ecc5e008832a902",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:35729ddb4a6179be61445485": {
+      "anchor_type": "scene",
+      "dst_id": "probe:d17345aa943ea904637bf541",
+      "id": "edge:35729ddb4a6179be61445485",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:35d4d94dc42fe07333ae6a33": {
+      "anchor_type": "concept",
+      "dst_id": "probe:370f552fb5f2fdfb7aafa470",
+      "id": "edge:35d4d94dc42fe07333ae6a33",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:35e08d76e6323a5f22679d96": {
+      "anchor_type": "concept",
+      "dst_id": "probe:7ac50ae61071ce48114cbd8e",
+      "id": "edge:35e08d76e6323a5f22679d96",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:360badbc041c6e83c6014fb7": {
+      "anchor_type": "concept",
+      "dst_id": "probe:de96353ea3842075c6a4c900",
+      "id": "edge:360badbc041c6e83c6014fb7",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:36b52816f01ca265526bb996": {
+      "anchor_type": "concept",
+      "dst_id": "probe:93e6b84b1fb320b035b1805d",
+      "id": "edge:36b52816f01ca265526bb996",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.workflow"
+    },
+    "edge:37486331e4088833a77debc5": {
+      "anchor_type": "concept",
+      "dst_id": "probe:cd5d78d7ea0f734461995cfe",
+      "id": "edge:37486331e4088833a77debc5",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:3799cb475694f07dc7fec504": {
+      "anchor_type": "concept",
+      "dst_id": "probe:ae4397fa31044a6c1e823694",
+      "id": "edge:3799cb475694f07dc7fec504",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:388d29102dd6ec7168b528e8": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a59136cf5943e57e6b6688e0",
+      "id": "edge:388d29102dd6ec7168b528e8",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:38be5f56ab05dcac678d453d": {
+      "anchor_type": "concept",
+      "dst_id": "probe:194d57ba70d41346471fdc78",
+      "id": "edge:38be5f56ab05dcac678d453d",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:3ad5dcaac595a58280131f0c": {
+      "anchor_type": "concept",
+      "dst_id": "probe:1cd0ddd587cbbff3077e495f",
+      "id": "edge:3ad5dcaac595a58280131f0c",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:3cd9004e530c28deade3cf37": {
+      "anchor_type": "concept",
+      "dst_id": "probe:194d57ba70d41346471fdc78",
+      "id": "edge:3cd9004e530c28deade3cf37",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:3e8af5ca6780876613870b81": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d837605b75e67caf072267c7",
+      "id": "edge:3e8af5ca6780876613870b81",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.workflow"
+    },
+    "edge:3ed18274f2d9d0455a6bf173": {
+      "anchor_type": "concept",
+      "dst_id": "probe:93e6b84b1fb320b035b1805d",
+      "id": "edge:3ed18274f2d9d0455a6bf173",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:3f2cc3ff2f26a757f8b34d45": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d17345aa943ea904637bf541",
+      "id": "edge:3f2cc3ff2f26a757f8b34d45",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:3fe63715c4690d23f28b0793": {
+      "anchor_type": "concept",
+      "dst_id": "probe:370f552fb5f2fdfb7aafa470",
+      "id": "edge:3fe63715c4690d23f28b0793",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:3ffeb744fcabccdc204ee27f": {
+      "anchor_type": "scene",
+      "dst_id": "probe:d69c8c73e5df3e2ef0fadb3b",
+      "id": "edge:3ffeb744fcabccdc204ee27f",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:421a0ec7cf8db4c31a38ede4": {
+      "anchor_type": "concept",
+      "dst_id": "probe:b02e2b3cd8fcde4cb776754f",
+      "id": "edge:421a0ec7cf8db4c31a38ede4",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:42db29f394f577e8b31f73f6": {
+      "anchor_type": "concept",
+      "dst_id": "probe:7d8dcf4ba05cbd0bf9a75e3c",
+      "id": "edge:42db29f394f577e8b31f73f6",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:43563c81069aad086b20d09a": {
+      "anchor_type": "concept",
+      "dst_id": "probe:85820e35624c2fea0f7aca22",
+      "id": "edge:43563c81069aad086b20d09a",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:4477dfe97244ada84becc248": {
+      "anchor_type": "concept",
+      "dst_id": "probe:7ac50ae61071ce48114cbd8e",
+      "id": "edge:4477dfe97244ada84becc248",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:453873fb7756af5dc9ecec46": {
+      "anchor_type": "scene",
+      "dst_id": "probe:365b0245ef3d9af05f4c66bc",
+      "id": "edge:453873fb7756af5dc9ecec46",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:466203bfc18cdb4b71889b3f": {
+      "anchor_type": "concept",
+      "dst_id": "probe:90957394ec45c7becfdc3b98",
+      "id": "edge:466203bfc18cdb4b71889b3f",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:48c55f59b1cd1678a48b2627": {
+      "anchor_type": "concept",
+      "dst_id": "probe:212e3b88548ae6393a4a738d",
+      "id": "edge:48c55f59b1cd1678a48b2627",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:48e95223225bc406689f4f88": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d69c8c73e5df3e2ef0fadb3b",
+      "id": "edge:48e95223225bc406689f4f88",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:490354638f3303af569f7ddc": {
+      "anchor_type": "concept",
+      "dst_id": "probe:cd5d78d7ea0f734461995cfe",
+      "id": "edge:490354638f3303af569f7ddc",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.agent"
+    },
+    "edge:493ac3ce27706c51262532bb": {
+      "anchor_type": "scene",
+      "dst_id": "probe:f71ebdd8f9feed9d2728c822",
+      "id": "edge:493ac3ce27706c51262532bb",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:496eb003d325340e61106452": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a59136cf5943e57e6b6688e0",
+      "id": "edge:496eb003d325340e61106452",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:4b6467ebf0f5b58125a92f68": {
+      "anchor_type": "concept",
+      "dst_id": "probe:42055d143d25b39d30378b85",
+      "id": "edge:4b6467ebf0f5b58125a92f68",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:4c17c9187537c7b3dc07836c": {
+      "anchor_type": "concept",
+      "dst_id": "probe:2b7b7a8ce5c27220d2579076",
+      "id": "edge:4c17c9187537c7b3dc07836c",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:4d476ddcb518fd9029717a0b": {
+      "anchor_type": "concept",
+      "dst_id": "probe:6a01402586ee5e4e8a127ee0",
+      "id": "edge:4d476ddcb518fd9029717a0b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:4d7b5b7ce28afd2ed59d1e1c": {
+      "anchor_type": "concept",
+      "dst_id": "probe:b02e2b3cd8fcde4cb776754f",
+      "id": "edge:4d7b5b7ce28afd2ed59d1e1c",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.agent"
+    },
+    "edge:4dcf864506d76d31e9cdff8a": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a8ece955cd78845c253b1d24",
+      "id": "edge:4dcf864506d76d31e9cdff8a",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:4e25d53e1c82378e95fedafc": {
+      "anchor_type": "concept",
+      "dst_id": "probe:534f3aad38414b70a8b1117e",
+      "id": "edge:4e25d53e1c82378e95fedafc",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:4e610e4f8a1870040d247b17": {
+      "anchor_type": "concept",
+      "dst_id": "probe:73dd588f443c1571700fcdd2",
+      "id": "edge:4e610e4f8a1870040d247b17",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:4eb32675fba085c75825be8f": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d17345aa943ea904637bf541",
+      "id": "edge:4eb32675fba085c75825be8f",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:518056c14c632603d82ca247": {
+      "anchor_type": "concept",
+      "dst_id": "probe:de96353ea3842075c6a4c900",
+      "id": "edge:518056c14c632603d82ca247",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:54bf2ad2ae56e245dd471758": {
+      "anchor_type": "scene",
+      "dst_id": "probe:b02e2b3cd8fcde4cb776754f",
+      "id": "edge:54bf2ad2ae56e245dd471758",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:56cff557172997024e8ad7ff": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a59136cf5943e57e6b6688e0",
+      "id": "edge:56cff557172997024e8ad7ff",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:56e622535a9981afa9f20c52": {
+      "anchor_type": "concept",
+      "dst_id": "probe:b02e2b3cd8fcde4cb776754f",
+      "id": "edge:56e622535a9981afa9f20c52",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.workflow"
+    },
+    "edge:57b76e1f0060fff07204831f": {
+      "anchor_type": "concept",
+      "dst_id": "probe:19159d83b9836c132e48f54e",
+      "id": "edge:57b76e1f0060fff07204831f",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:58aeaf9752f37202b5bfabcb": {
+      "anchor_type": "concept",
+      "dst_id": "probe:534f3aad38414b70a8b1117e",
+      "id": "edge:58aeaf9752f37202b5bfabcb",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:58e4f5178756c2fb5fc5a0c4": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d837605b75e67caf072267c7",
+      "id": "edge:58e4f5178756c2fb5fc5a0c4",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:593a55a6f1d8eb44be76b437": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d69c8c73e5df3e2ef0fadb3b",
+      "id": "edge:593a55a6f1d8eb44be76b437",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:59824b959e7b31d3cbe27a61": {
+      "anchor_type": "concept",
+      "dst_id": "probe:98d15d73462280ed435b576e",
+      "id": "edge:59824b959e7b31d3cbe27a61",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:5a773c20ba1665b4e01da451": {
+      "anchor_type": "scene",
+      "dst_id": "probe:7ac50ae61071ce48114cbd8e",
+      "id": "edge:5a773c20ba1665b4e01da451",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:5bf0bba7252842818aacc924": {
+      "anchor_type": "concept",
+      "dst_id": "probe:175b73a09ebb9658867222dd",
+      "id": "edge:5bf0bba7252842818aacc924",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:5c473684e4f58c8647c486e5": {
+      "anchor_type": "concept",
+      "dst_id": "probe:7ac50ae61071ce48114cbd8e",
+      "id": "edge:5c473684e4f58c8647c486e5",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:5d3b060d03918b884f75fdac": {
+      "anchor_type": "concept",
+      "dst_id": "probe:56376fa083404da7b53f7a31",
+      "id": "edge:5d3b060d03918b884f75fdac",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:5d62a12c7d3db2c3980ba959": {
+      "anchor_type": "concept",
+      "dst_id": "probe:7d8dcf4ba05cbd0bf9a75e3c",
+      "id": "edge:5d62a12c7d3db2c3980ba959",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:5e27153ba6b0e9c9a6f450a5": {
+      "anchor_type": "scene",
+      "dst_id": "probe:98d15d73462280ed435b576e",
+      "id": "edge:5e27153ba6b0e9c9a6f450a5",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:5ea61cf3f27c6b1e09fef009": {
+      "anchor_type": "scene",
+      "dst_id": "probe:d3c53615378d4e944dfe91a8",
+      "id": "edge:5ea61cf3f27c6b1e09fef009",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:5fa8333426376d54e32c577b": {
+      "anchor_type": "concept",
+      "dst_id": "probe:064df75036994c167db00d47",
+      "id": "edge:5fa8333426376d54e32c577b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:5fe43f5bbc61c399b5b6f456": {
+      "anchor_type": "concept",
+      "dst_id": "probe:8a95613cf37811fcc08c5e17",
+      "id": "edge:5fe43f5bbc61c399b5b6f456",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:5ffb670f87dd265ddd8e83ba": {
+      "anchor_type": "concept",
+      "dst_id": "probe:212e3b88548ae6393a4a738d",
+      "id": "edge:5ffb670f87dd265ddd8e83ba",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.warehouse"
+    },
+    "edge:5fffa18682e698d49f165009": {
+      "anchor_type": "concept",
+      "dst_id": "probe:c72a071573c5cdfc40be01cd",
+      "id": "edge:5fffa18682e698d49f165009",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:6151f511ef0753f6ef37bc80": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a9e36e3aeba0ca726ffa85ea",
+      "id": "edge:6151f511ef0753f6ef37bc80",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:6354d1192f7846c9675b18b3": {
+      "anchor_type": "concept",
+      "dst_id": "probe:365b0245ef3d9af05f4c66bc",
+      "id": "edge:6354d1192f7846c9675b18b3",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:63f469eeeedf5cc7cb351463": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d3c53615378d4e944dfe91a8",
+      "id": "edge:63f469eeeedf5cc7cb351463",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:67cc6b7ee1521b2daff5b37a": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a9e36e3aeba0ca726ffa85ea",
+      "id": "edge:67cc6b7ee1521b2daff5b37a",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:688dff73589d99b92929831f": {
+      "anchor_type": "concept",
+      "dst_id": "probe:194d57ba70d41346471fdc78",
+      "id": "edge:688dff73589d99b92929831f",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:6925e4d62e0a847f3ec0b1e0": {
+      "anchor_type": "concept",
+      "dst_id": "probe:ae4397fa31044a6c1e823694",
+      "id": "edge:6925e4d62e0a847f3ec0b1e0",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:agent.multi"
+    },
+    "edge:6961a7bf1df5b37aade062d0": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d69c8c73e5df3e2ef0fadb3b",
+      "id": "edge:6961a7bf1df5b37aade062d0",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:6a27a2e3e0cc30bccac93a9c": {
+      "anchor_type": "scene",
+      "dst_id": "probe:c9cd16f6eea28ca75c4c6501",
+      "id": "edge:6a27a2e3e0cc30bccac93a9c",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:shop"
+    },
+    "edge:6bf4f4f408af23f124a79862": {
+      "anchor_type": "concept",
+      "dst_id": "probe:f71ebdd8f9feed9d2728c822",
+      "id": "edge:6bf4f4f408af23f124a79862",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:6c3af72f21efa356466dbf18": {
+      "anchor_type": "scene",
+      "dst_id": "probe:cd5d78d7ea0f734461995cfe",
+      "id": "edge:6c3af72f21efa356466dbf18",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:6c579b7fbdbb81efca34cb34": {
+      "anchor_type": "concept",
+      "dst_id": "probe:b7446997d600b1ffa47fe38e",
+      "id": "edge:6c579b7fbdbb81efca34cb34",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:6d182de51eb37f3f16fe34a9": {
+      "anchor_type": "concept",
+      "dst_id": "probe:2096586172f92bcf752a9818",
+      "id": "edge:6d182de51eb37f3f16fe34a9",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:6e53330150de3c35fbcb652f": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a59136cf5943e57e6b6688e0",
+      "id": "edge:6e53330150de3c35fbcb652f",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:6f5c8f3e87bbfb369f6a739b": {
+      "anchor_type": "scene",
+      "dst_id": "probe:6a01402586ee5e4e8a127ee0",
+      "id": "edge:6f5c8f3e87bbfb369f6a739b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:6fe2224f70a2dfa7614117af": {
+      "anchor_type": "scene",
+      "dst_id": "probe:370f552fb5f2fdfb7aafa470",
+      "id": "edge:6fe2224f70a2dfa7614117af",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:7173ea4207c3e8bf1835ecbe": {
+      "anchor_type": "concept",
+      "dst_id": "probe:73dd588f443c1571700fcdd2",
+      "id": "edge:7173ea4207c3e8bf1835ecbe",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:agent.multi"
+    },
+    "edge:722c26b8d2a17d8b710b9e7d": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d3c53615378d4e944dfe91a8",
+      "id": "edge:722c26b8d2a17d8b710b9e7d",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:75a38326c2cc75aec694a9ba": {
+      "anchor_type": "scene",
+      "dst_id": "probe:175b73a09ebb9658867222dd",
+      "id": "edge:75a38326c2cc75aec694a9ba",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:78d2d39062274fec0545129b": {
+      "anchor_type": "concept",
+      "dst_id": "probe:b02e2b3cd8fcde4cb776754f",
+      "id": "edge:78d2d39062274fec0545129b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:7a208968a1780d670eea33ba": {
+      "anchor_type": "concept",
+      "dst_id": "probe:f71ebdd8f9feed9d2728c822",
+      "id": "edge:7a208968a1780d670eea33ba",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.warehouse"
+    },
+    "edge:7a23a57bfd1d7f98da32d01b": {
+      "anchor_type": "concept",
+      "dst_id": "probe:cd5d78d7ea0f734461995cfe",
+      "id": "edge:7a23a57bfd1d7f98da32d01b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:7c8d9e8f364deacbc9dea7a7": {
+      "anchor_type": "concept",
+      "dst_id": "probe:370f552fb5f2fdfb7aafa470",
+      "id": "edge:7c8d9e8f364deacbc9dea7a7",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.workflow"
+    },
+    "edge:7cc3b5d0eb31087c6d2d1692": {
+      "anchor_type": "concept",
+      "dst_id": "probe:73dd588f443c1571700fcdd2",
+      "id": "edge:7cc3b5d0eb31087c6d2d1692",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.workflow"
+    },
+    "edge:7da863087f37cc236742b970": {
+      "anchor_type": "scene",
+      "dst_id": "probe:8a95613cf37811fcc08c5e17",
+      "id": "edge:7da863087f37cc236742b970",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:7dfd42053a1d8fcf0858e575": {
+      "anchor_type": "scene",
+      "dst_id": "probe:d837605b75e67caf072267c7",
+      "id": "edge:7dfd42053a1d8fcf0858e575",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:7e06c229313ee582cb4f8d32": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d17345aa943ea904637bf541",
+      "id": "edge:7e06c229313ee582cb4f8d32",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:7e4901fb295fe83a74c60efa": {
+      "anchor_type": "concept",
+      "dst_id": "probe:6a01402586ee5e4e8a127ee0",
+      "id": "edge:7e4901fb295fe83a74c60efa",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.workflow"
+    },
+    "edge:7efe7eb7bc10f680875e0bb0": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a9e36e3aeba0ca726ffa85ea",
+      "id": "edge:7efe7eb7bc10f680875e0bb0",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:7fa06bf77df7b86aed1f49c5": {
+      "anchor_type": "concept",
+      "dst_id": "probe:8a95613cf37811fcc08c5e17",
+      "id": "edge:7fa06bf77df7b86aed1f49c5",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:80a97fb3afa3cff38742ded1": {
+      "anchor_type": "scene",
+      "dst_id": "probe:4f90434833e6c2395d33b193",
+      "id": "edge:80a97fb3afa3cff38742ded1",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:80b3b863a84d502bf6be44c0": {
+      "anchor_type": "scene",
+      "dst_id": "probe:42055d143d25b39d30378b85",
+      "id": "edge:80b3b863a84d502bf6be44c0",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:843bf114ecdd787028fd8b43": {
+      "anchor_type": "concept",
+      "dst_id": "probe:19159d83b9836c132e48f54e",
+      "id": "edge:843bf114ecdd787028fd8b43",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:84417e333538e75bfc49a073": {
+      "anchor_type": "concept",
+      "dst_id": "probe:534f3aad38414b70a8b1117e",
+      "id": "edge:84417e333538e75bfc49a073",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:8733e240bff987f463c542a8": {
+      "anchor_type": "concept",
+      "dst_id": "probe:7ac50ae61071ce48114cbd8e",
+      "id": "edge:8733e240bff987f463c542a8",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:8837b6fdc0e0a2e99c2b5d24": {
+      "anchor_type": "concept",
+      "dst_id": "probe:98d15d73462280ed435b576e",
+      "id": "edge:8837b6fdc0e0a2e99c2b5d24",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:8857da00a0a251673c62ac6b": {
+      "anchor_type": "concept",
+      "dst_id": "probe:42055d143d25b39d30378b85",
+      "id": "edge:8857da00a0a251673c62ac6b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:888257005f42ccbae9ea0b08": {
+      "anchor_type": "concept",
+      "dst_id": "probe:93e6b84b1fb320b035b1805d",
+      "id": "edge:888257005f42ccbae9ea0b08",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:899ea700c95f49a5eaaf3d3c": {
+      "anchor_type": "concept",
+      "dst_id": "probe:56376fa083404da7b53f7a31",
+      "id": "edge:899ea700c95f49a5eaaf3d3c",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:8b612be426994355d951875b": {
+      "anchor_type": "concept",
+      "dst_id": "probe:b7446997d600b1ffa47fe38e",
+      "id": "edge:8b612be426994355d951875b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:8bd2a26e6db7d4bab3a29a8d": {
+      "anchor_type": "concept",
+      "dst_id": "probe:8a95613cf37811fcc08c5e17",
+      "id": "edge:8bd2a26e6db7d4bab3a29a8d",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:8c2b3f2b76b0d048409b38ff": {
+      "anchor_type": "concept",
+      "dst_id": "probe:f6fd962781ab4b4808263027",
+      "id": "edge:8c2b3f2b76b0d048409b38ff",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:8c58d562279dd9262519db7b": {
+      "anchor_type": "concept",
+      "dst_id": "probe:98d15d73462280ed435b576e",
+      "id": "edge:8c58d562279dd9262519db7b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:8df8a27136a4a350cb9b360b": {
+      "anchor_type": "concept",
+      "dst_id": "probe:2096586172f92bcf752a9818",
+      "id": "edge:8df8a27136a4a350cb9b360b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:8e7671f49cc5316e61756153": {
+      "anchor_type": "concept",
+      "dst_id": "probe:c72a071573c5cdfc40be01cd",
+      "id": "edge:8e7671f49cc5316e61756153",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:8f83dc0fb9e8ff43a0e3e065": {
+      "anchor_type": "concept",
+      "dst_id": "probe:90957394ec45c7becfdc3b98",
+      "id": "edge:8f83dc0fb9e8ff43a0e3e065",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:8f8d4afb3c39852934016b17": {
+      "anchor_type": "scene",
+      "dst_id": "probe:dd0f8b5f01a9c82f33a8f5d4",
+      "id": "edge:8f8d4afb3c39852934016b17",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:9012e42d809da6a10463c350": {
+      "anchor_type": "scene",
+      "dst_id": "probe:a8ece955cd78845c253b1d24",
+      "id": "edge:9012e42d809da6a10463c350",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:90f1684bd6e6201848d22290": {
+      "anchor_type": "concept",
+      "dst_id": "probe:85820e35624c2fea0f7aca22",
+      "id": "edge:90f1684bd6e6201848d22290",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:919410e4d146aecd8d21f04e": {
+      "anchor_type": "concept",
+      "dst_id": "probe:cd5d78d7ea0f734461995cfe",
+      "id": "edge:919410e4d146aecd8d21f04e",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:91ac5bb9411a2ebc0e8efc15": {
+      "anchor_type": "scene",
+      "dst_id": "probe:a59136cf5943e57e6b6688e0",
+      "id": "edge:91ac5bb9411a2ebc0e8efc15",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:92878ca1ad7c4c30f8dc38a9": {
+      "anchor_type": "concept",
+      "dst_id": "probe:c72a071573c5cdfc40be01cd",
+      "id": "edge:92878ca1ad7c4c30f8dc38a9",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:92ea9278cbf734a21da46846": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a8ece955cd78845c253b1d24",
+      "id": "edge:92ea9278cbf734a21da46846",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:9389c98cc74b46591d55e32b": {
+      "anchor_type": "concept",
+      "dst_id": "probe:1cd0ddd587cbbff3077e495f",
+      "id": "edge:9389c98cc74b46591d55e32b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:948eac0dbbb6638737b82490": {
+      "anchor_type": "concept",
+      "dst_id": "probe:4f90434833e6c2395d33b193",
+      "id": "edge:948eac0dbbb6638737b82490",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:949ebff883ca0e10d8bdbd03": {
+      "anchor_type": "concept",
+      "dst_id": "probe:f6fd962781ab4b4808263027",
+      "id": "edge:949ebff883ca0e10d8bdbd03",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:94a82910eb8d4ff5ed5b4f1a": {
+      "anchor_type": "concept",
+      "dst_id": "probe:98d15d73462280ed435b576e",
+      "id": "edge:94a82910eb8d4ff5ed5b4f1a",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:95ac8d95799fe0a54f77dcf3": {
+      "anchor_type": "concept",
+      "dst_id": "probe:365b0245ef3d9af05f4c66bc",
+      "id": "edge:95ac8d95799fe0a54f77dcf3",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:95e43b6974f4bff4f34a20ff": {
+      "anchor_type": "concept",
+      "dst_id": "probe:f71ebdd8f9feed9d2728c822",
+      "id": "edge:95e43b6974f4bff4f34a20ff",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:9816c4b4831bad9d6a9f2029": {
+      "anchor_type": "concept",
+      "dst_id": "probe:73dd588f443c1571700fcdd2",
+      "id": "edge:9816c4b4831bad9d6a9f2029",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:989843e0b2844007f192df37": {
+      "anchor_type": "concept",
+      "dst_id": "probe:56376fa083404da7b53f7a31",
+      "id": "edge:989843e0b2844007f192df37",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:99e83752489b7ed027ac1ea2": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a8ece955cd78845c253b1d24",
+      "id": "edge:99e83752489b7ed027ac1ea2",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:9ab82449d14af9796cbd12e6": {
+      "anchor_type": "concept",
+      "dst_id": "probe:ae4397fa31044a6c1e823694",
+      "id": "edge:9ab82449d14af9796cbd12e6",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:9c182a16f65992a7c547674b": {
+      "anchor_type": "concept",
+      "dst_id": "probe:dd0f8b5f01a9c82f33a8f5d4",
+      "id": "edge:9c182a16f65992a7c547674b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:9e1942e5e04a70a4f1d1e448": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a9e36e3aeba0ca726ffa85ea",
+      "id": "edge:9e1942e5e04a70a4f1d1e448",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:9e4957581d3f6a63900806f8": {
+      "anchor_type": "concept",
+      "dst_id": "probe:4cdb2a6a57e6980d707b0d1b",
+      "id": "edge:9e4957581d3f6a63900806f8",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:9fafef7d5695a942a30538a6": {
+      "anchor_type": "concept",
+      "dst_id": "probe:90957394ec45c7becfdc3b98",
+      "id": "edge:9fafef7d5695a942a30538a6",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:a035bf944a656859dd6243a8": {
+      "anchor_type": "scene",
+      "dst_id": "probe:ae4397fa31044a6c1e823694",
+      "id": "edge:a035bf944a656859dd6243a8",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:a058692745017e461ae032bc": {
+      "anchor_type": "concept",
+      "dst_id": "probe:42055d143d25b39d30378b85",
+      "id": "edge:a058692745017e461ae032bc",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:a280022ced68a17157ea6cdf": {
+      "anchor_type": "concept",
+      "dst_id": "probe:382424cdd1df9402ea540e40",
+      "id": "edge:a280022ced68a17157ea6cdf",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:a349bb252d163f1b83e4a72d": {
+      "anchor_type": "concept",
+      "dst_id": "probe:ae4397fa31044a6c1e823694",
+      "id": "edge:a349bb252d163f1b83e4a72d",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.agent"
+    },
+    "edge:a34f80ec572b75cf2fc8d968": {
+      "anchor_type": "concept",
+      "dst_id": "probe:f6fd962781ab4b4808263027",
+      "id": "edge:a34f80ec572b75cf2fc8d968",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:a3f1eac110cd53135085c5d3": {
+      "anchor_type": "concept",
+      "dst_id": "probe:dd0f8b5f01a9c82f33a8f5d4",
+      "id": "edge:a3f1eac110cd53135085c5d3",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:a6b919f80e8b12267e1ed55b": {
+      "anchor_type": "concept",
+      "dst_id": "probe:1cd0ddd587cbbff3077e495f",
+      "id": "edge:a6b919f80e8b12267e1ed55b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:a74c04758c834b757b36ddb5": {
+      "anchor_type": "concept",
+      "dst_id": "probe:064df75036994c167db00d47",
+      "id": "edge:a74c04758c834b757b36ddb5",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:a7895391204e204d62157f17": {
+      "anchor_type": "concept",
+      "dst_id": "probe:b7446997d600b1ffa47fe38e",
+      "id": "edge:a7895391204e204d62157f17",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:a7b7dbf7507dbca9d96f1d12": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d17345aa943ea904637bf541",
+      "id": "edge:a7b7dbf7507dbca9d96f1d12",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:ab0b3ae0d50667022be14105": {
+      "anchor_type": "concept",
+      "dst_id": "probe:534f3aad38414b70a8b1117e",
+      "id": "edge:ab0b3ae0d50667022be14105",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:aca970b92a244ae70c3d2021": {
+      "anchor_type": "concept",
+      "dst_id": "probe:1cd0ddd587cbbff3077e495f",
+      "id": "edge:aca970b92a244ae70c3d2021",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:ad37ff9690fde96085646aef": {
+      "anchor_type": "concept",
+      "dst_id": "probe:cd5d78d7ea0f734461995cfe",
+      "id": "edge:ad37ff9690fde96085646aef",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:agent.multi"
+    },
+    "edge:add5db98277c6cd908f70839": {
+      "anchor_type": "concept",
+      "dst_id": "probe:c9cd16f6eea28ca75c4c6501",
+      "id": "edge:add5db98277c6cd908f70839",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent"
+    },
+    "edge:af292f44f270ec40caedf878": {
+      "anchor_type": "concept",
+      "dst_id": "probe:f6fd962781ab4b4808263027",
+      "id": "edge:af292f44f270ec40caedf878",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:afa998bf410808c1b1510504": {
+      "anchor_type": "concept",
+      "dst_id": "probe:b02e2b3cd8fcde4cb776754f",
+      "id": "edge:afa998bf410808c1b1510504",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:b096d2e59d942dcc368543d1": {
+      "anchor_type": "concept",
+      "dst_id": "probe:f6fd962781ab4b4808263027",
+      "id": "edge:b096d2e59d942dcc368543d1",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:b0a97955bf0b1785b78e4f8f": {
+      "anchor_type": "concept",
+      "dst_id": "probe:7d8dcf4ba05cbd0bf9a75e3c",
+      "id": "edge:b0a97955bf0b1785b78e4f8f",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:b0e59f2926ad94d5c1791d27": {
+      "anchor_type": "scene",
+      "dst_id": "probe:2b7b7a8ce5c27220d2579076",
+      "id": "edge:b0e59f2926ad94d5c1791d27",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:b1a9a14358320f714e08c020": {
+      "anchor_type": "concept",
+      "dst_id": "probe:8a95613cf37811fcc08c5e17",
+      "id": "edge:b1a9a14358320f714e08c020",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:b3468cd48b3195cdede78455": {
+      "anchor_type": "concept",
+      "dst_id": "probe:f71ebdd8f9feed9d2728c822",
+      "id": "edge:b3468cd48b3195cdede78455",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:b38798c5ca2d2f58f78762ae": {
+      "anchor_type": "concept",
+      "dst_id": "probe:194d57ba70d41346471fdc78",
+      "id": "edge:b38798c5ca2d2f58f78762ae",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:b4f4a44afed759b8a9ffd851": {
+      "anchor_type": "concept",
+      "dst_id": "probe:2b7b7a8ce5c27220d2579076",
+      "id": "edge:b4f4a44afed759b8a9ffd851",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:b53326381b0bad6276dcecb9": {
+      "anchor_type": "concept",
+      "dst_id": "probe:7d8dcf4ba05cbd0bf9a75e3c",
+      "id": "edge:b53326381b0bad6276dcecb9",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:b72df404ecace1040d227e62": {
+      "anchor_type": "concept",
+      "dst_id": "probe:220bf60fc2fec1af51dcccaa",
+      "id": "edge:b72df404ecace1040d227e62",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:b7702140ece6e5e6087cdcd9": {
+      "anchor_type": "concept",
+      "dst_id": "probe:2096586172f92bcf752a9818",
+      "id": "edge:b7702140ece6e5e6087cdcd9",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:bbbff476cb55281277276035": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d837605b75e67caf072267c7",
+      "id": "edge:bbbff476cb55281277276035",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:bc070c791196dd87af23f521": {
+      "anchor_type": "concept",
+      "dst_id": "probe:4f90434833e6c2395d33b193",
+      "id": "edge:bc070c791196dd87af23f521",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:bd64320ec502f875d0f1287b": {
+      "anchor_type": "concept",
+      "dst_id": "probe:212e3b88548ae6393a4a738d",
+      "id": "edge:bd64320ec502f875d0f1287b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:bea47ee6e5b8fd17748287f0": {
+      "anchor_type": "concept",
+      "dst_id": "probe:42055d143d25b39d30378b85",
+      "id": "edge:bea47ee6e5b8fd17748287f0",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:bed0d4ee36429e692b114f47": {
+      "anchor_type": "concept",
+      "dst_id": "probe:b7446997d600b1ffa47fe38e",
+      "id": "edge:bed0d4ee36429e692b114f47",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:c07c673d3022ad88bf08c01e": {
+      "anchor_type": "concept",
+      "dst_id": "probe:8a95613cf37811fcc08c5e17",
+      "id": "edge:c07c673d3022ad88bf08c01e",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:c238e2366a46aa87b9a5fd6f": {
+      "anchor_type": "concept",
+      "dst_id": "probe:6a01402586ee5e4e8a127ee0",
+      "id": "edge:c238e2366a46aa87b9a5fd6f",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:c29d1662d82bdd6ba8b6960f": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a8ece955cd78845c253b1d24",
+      "id": "edge:c29d1662d82bdd6ba8b6960f",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:c2b2d74daeaa74aaf0ab59ad": {
+      "anchor_type": "concept",
+      "dst_id": "probe:f71ebdd8f9feed9d2728c822",
+      "id": "edge:c2b2d74daeaa74aaf0ab59ad",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:c2f2b902da4b91e19966c817": {
+      "anchor_type": "concept",
+      "dst_id": "probe:de96353ea3842075c6a4c900",
+      "id": "edge:c2f2b902da4b91e19966c817",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:c36f423416a823b6aa844c65": {
+      "anchor_type": "scene",
+      "dst_id": "probe:f6fd962781ab4b4808263027",
+      "id": "edge:c36f423416a823b6aa844c65",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:c3ae68f77ed30f019d4415ee": {
+      "anchor_type": "concept",
+      "dst_id": "probe:f6fd962781ab4b4808263027",
+      "id": "edge:c3ae68f77ed30f019d4415ee",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:c5674b2016fde5159ecc19c4": {
+      "anchor_type": "concept",
+      "dst_id": "probe:382424cdd1df9402ea540e40",
+      "id": "edge:c5674b2016fde5159ecc19c4",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:c5df77da55d181eb73470a89": {
+      "anchor_type": "concept",
+      "dst_id": "probe:90957394ec45c7becfdc3b98",
+      "id": "edge:c5df77da55d181eb73470a89",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:c722c5e81c64525847510442": {
+      "anchor_type": "concept",
+      "dst_id": "probe:dd0f8b5f01a9c82f33a8f5d4",
+      "id": "edge:c722c5e81c64525847510442",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:c80c04d0486c323565421df3": {
+      "anchor_type": "concept",
+      "dst_id": "probe:b02e2b3cd8fcde4cb776754f",
+      "id": "edge:c80c04d0486c323565421df3",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:agent.multi"
+    },
+    "edge:c836a40d64b7dab7a736c604": {
+      "anchor_type": "concept",
+      "dst_id": "probe:1cd0ddd587cbbff3077e495f",
+      "id": "edge:c836a40d64b7dab7a736c604",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:c8c0301d12b4ff1db82baa16": {
+      "anchor_type": "concept",
+      "dst_id": "probe:220bf60fc2fec1af51dcccaa",
+      "id": "edge:c8c0301d12b4ff1db82baa16",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:ca16f054ee4d7788beaf6f6f": {
+      "anchor_type": "scene",
+      "dst_id": "probe:220bf60fc2fec1af51dcccaa",
+      "id": "edge:ca16f054ee4d7788beaf6f6f",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:ca246c50aaaf79dbf9f94e91": {
+      "anchor_type": "concept",
+      "dst_id": "probe:370f552fb5f2fdfb7aafa470",
+      "id": "edge:ca246c50aaaf79dbf9f94e91",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:agent.multi"
+    },
+    "edge:ca8a6f6c8a9112fc1884bd9f": {
+      "anchor_type": "scene",
+      "dst_id": "probe:4cdb2a6a57e6980d707b0d1b",
+      "id": "edge:ca8a6f6c8a9112fc1884bd9f",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:cac6fd63d12824d69b0585e1": {
+      "anchor_type": "scene",
+      "dst_id": "probe:56376fa083404da7b53f7a31",
+      "id": "edge:cac6fd63d12824d69b0585e1",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:cad9ab3ca0c0aa06c67682d9": {
+      "anchor_type": "concept",
+      "dst_id": "probe:19159d83b9836c132e48f54e",
+      "id": "edge:cad9ab3ca0c0aa06c67682d9",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:caea6dcda87fc6cd9916a9e3": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d3c53615378d4e944dfe91a8",
+      "id": "edge:caea6dcda87fc6cd9916a9e3",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:ccb03732f5d48a57287c69f5": {
+      "anchor_type": "concept",
+      "dst_id": "probe:85820e35624c2fea0f7aca22",
+      "id": "edge:ccb03732f5d48a57287c69f5",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:ced7636cab25cb66ae72983d": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d17345aa943ea904637bf541",
+      "id": "edge:ced7636cab25cb66ae72983d",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:cfd6ba37c153f4b257be53fa": {
+      "anchor_type": "concept",
+      "dst_id": "probe:175b73a09ebb9658867222dd",
+      "id": "edge:cfd6ba37c153f4b257be53fa",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:d04997f95a581f774204800d": {
+      "anchor_type": "scene",
+      "dst_id": "probe:73dd588f443c1571700fcdd2",
+      "id": "edge:d04997f95a581f774204800d",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:d184df683b37a5cc3245ef6a": {
+      "anchor_type": "concept",
+      "dst_id": "probe:19159d83b9836c132e48f54e",
+      "id": "edge:d184df683b37a5cc3245ef6a",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:d190455ed82a370a774c762a": {
+      "anchor_type": "concept",
+      "dst_id": "probe:73dd588f443c1571700fcdd2",
+      "id": "edge:d190455ed82a370a774c762a",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.agent"
+    },
+    "edge:d1d0d1ca1d1295293af4cf92": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a9e36e3aeba0ca726ffa85ea",
+      "id": "edge:d1d0d1ca1d1295293af4cf92",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:d1fce783247305e4d08faa8f": {
+      "anchor_type": "concept",
+      "dst_id": "probe:175b73a09ebb9658867222dd",
+      "id": "edge:d1fce783247305e4d08faa8f",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:d300cad3a0d072fb95b34178": {
+      "anchor_type": "concept",
+      "dst_id": "probe:7ac50ae61071ce48114cbd8e",
+      "id": "edge:d300cad3a0d072fb95b34178",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:d3297f0d7c04739c4bd0b803": {
+      "anchor_type": "scene",
+      "dst_id": "probe:7d8dcf4ba05cbd0bf9a75e3c",
+      "id": "edge:d3297f0d7c04739c4bd0b803",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:d335349938d6df85df530c21": {
+      "anchor_type": "concept",
+      "dst_id": "probe:370f552fb5f2fdfb7aafa470",
+      "id": "edge:d335349938d6df85df530c21",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:d3734598267bacd2efec3105": {
+      "anchor_type": "concept",
+      "dst_id": "probe:4f90434833e6c2395d33b193",
+      "id": "edge:d3734598267bacd2efec3105",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:d3fe4ff6b7f6c706d34e92c9": {
+      "anchor_type": "concept",
+      "dst_id": "probe:382424cdd1df9402ea540e40",
+      "id": "edge:d3fe4ff6b7f6c706d34e92c9",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:d4b2041993e71fa0f3e05658": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d17345aa943ea904637bf541",
+      "id": "edge:d4b2041993e71fa0f3e05658",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:d5c76a824764ba6206dcedbb": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d69c8c73e5df3e2ef0fadb3b",
+      "id": "edge:d5c76a824764ba6206dcedbb",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:d7e8b861a1da9ed16e0f3a1e": {
+      "anchor_type": "concept",
+      "dst_id": "probe:382424cdd1df9402ea540e40",
+      "id": "edge:d7e8b861a1da9ed16e0f3a1e",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:da9d391530adca2abd53f947": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d837605b75e67caf072267c7",
+      "id": "edge:da9d391530adca2abd53f947",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:dbcb7195403278df70710547": {
+      "anchor_type": "scene",
+      "dst_id": "probe:064df75036994c167db00d47",
+      "id": "edge:dbcb7195403278df70710547",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:dc04e948224df36e476ea802": {
+      "anchor_type": "concept",
+      "dst_id": "probe:2b7b7a8ce5c27220d2579076",
+      "id": "edge:dc04e948224df36e476ea802",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:dc994812f46d2b8e5e503b7a": {
+      "anchor_type": "scene",
+      "dst_id": "probe:a9e36e3aeba0ca726ffa85ea",
+      "id": "edge:dc994812f46d2b8e5e503b7a",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:ddc2bd70194ab574398e1e72": {
+      "anchor_type": "scene",
+      "dst_id": "probe:212e3b88548ae6393a4a738d",
+      "id": "edge:ddc2bd70194ab574398e1e72",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:ded6858533d8f37b6b5b02a5": {
+      "anchor_type": "concept",
+      "dst_id": "probe:064df75036994c167db00d47",
+      "id": "edge:ded6858533d8f37b6b5b02a5",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:df3faadbcdc379723ae2dbdf": {
+      "anchor_type": "concept",
+      "dst_id": "probe:c72a071573c5cdfc40be01cd",
+      "id": "edge:df3faadbcdc379723ae2dbdf",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:e2fa46b2f801362f682d892e": {
+      "anchor_type": "concept",
+      "dst_id": "probe:85820e35624c2fea0f7aca22",
+      "id": "edge:e2fa46b2f801362f682d892e",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:e50530902241d68fdfb76118": {
+      "anchor_type": "concept",
+      "dst_id": "probe:382424cdd1df9402ea540e40",
+      "id": "edge:e50530902241d68fdfb76118",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:e70968b1eebad2e176d51089": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a59136cf5943e57e6b6688e0",
+      "id": "edge:e70968b1eebad2e176d51089",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:skill"
+    },
+    "edge:e718bce59abaf9ad986d3554": {
+      "anchor_type": "concept",
+      "dst_id": "probe:90957394ec45c7becfdc3b98",
+      "id": "edge:e718bce59abaf9ad986d3554",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.workflow"
+    },
+    "edge:e7942fb5449ef9e3c9e149e8": {
+      "anchor_type": "concept",
+      "dst_id": "probe:de96353ea3842075c6a4c900",
+      "id": "edge:e7942fb5449ef9e3c9e149e8",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:llm.prompt"
+    },
+    "edge:e83afd963fbdb8b13fdb3ffb": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a59136cf5943e57e6b6688e0",
+      "id": "edge:e83afd963fbdb8b13fdb3ffb",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:e95e9784660d475c610e5d06": {
+      "anchor_type": "concept",
+      "dst_id": "probe:220bf60fc2fec1af51dcccaa",
+      "id": "edge:e95e9784660d475c610e5d06",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:e9e5011c4dea8d7f0b27cc0f": {
+      "anchor_type": "concept",
+      "dst_id": "probe:d69c8c73e5df3e2ef0fadb3b",
+      "id": "edge:e9e5011c4dea8d7f0b27cc0f",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:ea79df23ba982e7ecb4f6d8a": {
+      "anchor_type": "concept",
+      "dst_id": "probe:a9e36e3aeba0ca726ffa85ea",
+      "id": "edge:ea79df23ba982e7ecb4f6d8a",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:ebf64d44e9c1e1c9d9209400": {
+      "anchor_type": "concept",
+      "dst_id": "probe:ae4397fa31044a6c1e823694",
+      "id": "edge:ebf64d44e9c1e1c9d9209400",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.workflow"
+    },
+    "edge:ebfdf7754978aef7a9724d79": {
+      "anchor_type": "concept",
+      "dst_id": "probe:365b0245ef3d9af05f4c66bc",
+      "id": "edge:ebfdf7754978aef7a9724d79",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:ecd2076fa9c428a385b9a2e1": {
+      "anchor_type": "concept",
+      "dst_id": "probe:212e3b88548ae6393a4a738d",
+      "id": "edge:ecd2076fa9c428a385b9a2e1",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:ed46cdf3d92cc76c0531a57d": {
+      "anchor_type": "concept",
+      "dst_id": "probe:534f3aad38414b70a8b1117e",
+      "id": "edge:ed46cdf3d92cc76c0531a57d",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:ed5216e1dbe49d75e7ec893c": {
+      "anchor_type": "concept",
+      "dst_id": "probe:98d15d73462280ed435b576e",
+      "id": "edge:ed5216e1dbe49d75e7ec893c",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:ee564bb62e2d0b8b0c7c0372": {
+      "anchor_type": "scene",
+      "dst_id": "probe:93e6b84b1fb320b035b1805d",
+      "id": "edge:ee564bb62e2d0b8b0c7c0372",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:ef16be49c51f76b4b4374237": {
+      "anchor_type": "scene",
+      "dst_id": "probe:c72a071573c5cdfc40be01cd",
+      "id": "edge:ef16be49c51f76b4b4374237",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:f0be28b42ef4628de49e8b37": {
+      "anchor_type": "concept",
+      "dst_id": "probe:90957394ec45c7becfdc3b98",
+      "id": "edge:f0be28b42ef4628de49e8b37",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:f10e2fe6b15ed070baa0f4d4": {
+      "anchor_type": "concept",
+      "dst_id": "probe:dd0f8b5f01a9c82f33a8f5d4",
+      "id": "edge:f10e2fe6b15ed070baa0f4d4",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:f2f56a2a5201ef77c05553e5": {
+      "anchor_type": "scene",
+      "dst_id": "probe:85820e35624c2fea0f7aca22",
+      "id": "edge:f2f56a2a5201ef77c05553e5",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:f36e66bc42be91b93cf17e19": {
+      "anchor_type": "concept",
+      "dst_id": "probe:4cdb2a6a57e6980d707b0d1b",
+      "id": "edge:f36e66bc42be91b93cf17e19",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.sql_generation"
+    },
+    "edge:f392920a7e77ef1b55bc487e": {
+      "anchor_type": "concept",
+      "dst_id": "probe:064df75036994c167db00d47",
+      "id": "edge:f392920a7e77ef1b55bc487e",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:data.agent"
+    },
+    "edge:f59a762b27a13db27486207c": {
+      "anchor_type": "scene",
+      "dst_id": "probe:90957394ec45c7becfdc3b98",
+      "id": "edge:f59a762b27a13db27486207c",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "scene:template:data_analysis_agent"
+    },
+    "edge:f5e28e40057deebb144e7d01": {
+      "anchor_type": "concept",
+      "dst_id": "probe:064df75036994c167db00d47",
+      "id": "edge:f5e28e40057deebb144e7d01",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.runtime"
+    },
+    "edge:fa310f9f1ce55006a6b98d9b": {
+      "anchor_type": "concept",
+      "dst_id": "probe:370f552fb5f2fdfb7aafa470",
+      "id": "edge:fa310f9f1ce55006a6b98d9b",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.agent"
+    },
+    "edge:fc5875c3d35b697d03259d87": {
+      "anchor_type": "concept",
+      "dst_id": "probe:220bf60fc2fec1af51dcccaa",
+      "id": "edge:fc5875c3d35b697d03259d87",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    },
+    "edge:fcaa6467b69da3df840176e4": {
+      "anchor_type": "concept",
+      "dst_id": "probe:93e6b84b1fb320b035b1805d",
+      "id": "edge:fcaa6467b69da3df840176e4",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:ai.eval"
+    },
+    "edge:fcf6b7acad2bfd27ee756f18": {
+      "anchor_type": "concept",
+      "dst_id": "probe:4f90434833e6c2395d33b193",
+      "id": "edge:fcf6b7acad2bfd27ee756f18",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "src_id": "concept:data.agent"
+    },
+    "edge:fd8ed0c551037fe278cc2869": {
+      "anchor_type": "concept",
+      "dst_id": "probe:2096586172f92bcf752a9818",
+      "id": "edge:fd8ed0c551037fe278cc2869",
+      "observed_count": 0,
+      "relation": "MOUNTS_PROBE",
+      "session_ids": [],
+      "src_id": "concept:agent.multi"
+    }
+  },
+  "nodes": {
+    "probe:064df75036994c167db00d47": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:064df75036994c167db00d47",
+      "intent": "考察知识/元数据建模与检索在 Agent 中的落地能力，以及覆盖不足时的降级与幻觉抑制策略",
+      "node_type": "ProbeNode",
+      "presented_count": 3,
+      "presented_session_ids": [
+        "8",
+        "9",
+        "11"
+      ],
+      "problem": "你的元数据图谱里节点和边分别是什么——表、字段、指标、口径、血缘？检索时怎么从用户一句自然语言定位到图谱里的指标节点？图谱没覆盖到的新问题，Agent 会怎么降级处理，会不会直接编一个口径出来？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F013701",
+        "question:full-c640d9071cf68022:F040592"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到用 Metadata/Knowledge Graph 辅助理解和检索"
+    },
+    "probe:175b73a09ebb9658867222dd": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:175b73a09ebb9658867222dd",
+      "intent": "考察数据 Agent 执行层的安全边界与查询成本治理能力，这是企业数据分析场景区别于 demo 的关键",
+      "node_type": "ProbeNode",
+      "presented_count": 0,
+      "presented_session_ids": [],
+      "problem": "自然语言生成出来的 SQL，你怎么防注入、防全表扫描、防一条 select 把生产库拖垮？执行超时和资源上限是怎么设的？如果用户问的问题天然需要扫大表，你是拦掉、改写、还是走离线预聚合？这块你做的是事中拦截还是事前约束？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F007786",
+        "question:full-c640d9071cf68022:F040592"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Runtime Execution、SQL 在沙箱或数据源上真实执行"
+    },
+    "probe:19159d83b9836c132e48f54e": {
+      "company_scopes": [
+        "bytedance"
+      ],
+      "hit_count": 0,
+      "id": "probe:19159d83b9836c132e48f54e",
+      "intent": "考察 LLM 应用的评估体系设计能力（离线评测集构建、指标选择、LLM-as-a-Judge 可信度校验）",
+      "node_type": "ProbeNode",
+      "presented_count": 2,
+      "presented_session_ids": [
+        "10",
+        "12"
+      ],
+      "problem": "你说优化后效果变好了，是怎么证明的？评测集多少条、从哪来的、覆盖了哪些难例？你评的是 SQL 执行通过率还是最终答案正确率？如果用 LLM-as-a-Judge 打分，你怎么保证这个裁判本身可靠，有没有和人工标注做过一致性校验？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F014945"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到项目效果、准确率提升、或对 Agent 链路的优化"
+    },
+    "probe:194d57ba70d41346471fdc78": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:194d57ba70d41346471fdc78",
+      "intent": "考察对数据分析 Agent 与通用代码 Agent 本质差异的理解，以及架构取舍是否落到工程实现",
+      "node_type": "ProbeNode",
+      "presented_count": 1,
+      "presented_session_ids": [
+        "13"
+      ],
+      "problem": "你说不能直接把通用代码 Agent 拿来做企业数据分析，具体差在哪？代码 Agent 写错了立刻报错能自愈，数据分析里 SQL 跑通了但语义错、结果看着还挺合理，这种情况你的系统怎么发现？你项目里针对这个差异具体做了哪些改造，不是只换个 prompt 吧？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F018093"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到为什么不用通用代码 Agent，或强调数据分析场景的特殊性"
+    },
+    "probe:1cd0ddd587cbbff3077e495f": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:1cd0ddd587cbbff3077e495f",
+      "intent": "考察 Agent 运行时可观测性、故障归因链路与经验回流（记忆/自进化）的工程意识",
+      "node_type": "ProbeNode",
+      "presented_count": 3,
+      "presented_session_ids": [
+        "8",
+        "9",
+        "11"
+      ],
+      "problem": "一次多步分析任务跑下来，Trace Graph 里你记了哪些信息？线上出现'结论数字不对'的投诉时，你怎么沿着 trace 定位到底是意图理解错、SQL 写错还是清洗逻辑错？这套可观测数据有没有反过来喂给 Agent 做经验沉淀？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F017731",
+        "question:full-c640d9071cf68022:F020588"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Runtime Execution / Trace Graph 做运行时可观测"
+    },
+    "probe:2096586172f92bcf752a9818": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:2096586172f92bcf752a9818",
+      "intent": "考察多 Agent 编排、职责边界与冲突消解设计",
+      "node_type": "ProbeNode",
+      "presented_count": 4,
+      "presented_session_ids": [
+        "9",
+        "10",
+        "11",
+        "13"
+      ],
+      "problem": "你的多 Agent 协作中，意图识别、取数、分析、可视化这些角色边界怎么划分？如果两个 Agent 对同一指标口径理解冲突，仲裁机制是什么？如何避免任务在 Agent 之间来回踢皮球、迟迟不收敛？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F020588",
+        "question:full-c640d9071cf68022:F043840"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Multi-agent Collaboration 或规划层任务拆解"
+    },
+    "probe:212e3b88548ae6393a4a738d": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:212e3b88548ae6393a4a738d",
+      "intent": "考察 Agent 运行时受控执行、安全边界与失败自愈的工程能力",
+      "node_type": "ProbeNode",
+      "presented_count": 2,
+      "presented_session_ids": [
+        "12",
+        "13"
+      ],
+      "problem": "用户一句「把上季度华东所有明细导出来」，Agent 生成了无 limit 的全表扫描，你怎么拦？Runtime 层做了哪些受控：SQL 注入和越权校验、沙箱资源隔离、超时熔断、大结果集截断？执行报错时是直接把错误回灌给模型自修复，还是先分类型？无限重试你怎么止住？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F019488",
+        "question:full-c640d9071cf68022:F040592"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Runtime Execution、代码沙箱或 SQL 执行环节"
+    },
+    "probe:220bf60fc2fec1af51dcccaa": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:220bf60fc2fec1af51dcccaa",
+      "intent": "考察对数据分析 Agent 与通用代码 Agent 本质差异的理解，以及企业数据治理视角下的架构取舍",
+      "node_type": "ProbeNode",
+      "presented_count": 0,
+      "presented_session_ids": [],
+      "problem": "很多团队直接拿写代码的 Agent 改吧改吧就来做数据分析，你觉得会死在哪一步？结合你这个项目说：数据是私有且贵的、查询有成本有权限、错了不会立刻报错而是静默给出错误答案——这几点分别在你的哪一层设计里被接住了？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F018093",
+        "question:full-c640d9071cf68022:F019486"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到通用代码类 Agent 或强调本项目的企业级定位"
+    },
+    "probe:2b7b7a8ce5c27220d2579076": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:2b7b7a8ce5c27220d2579076",
+      "intent": "考察 Text-to-SQL 的语义对齐、安全校验与自纠错能力",
+      "node_type": "ProbeNode",
+      "presented_count": 3,
+      "presented_session_ids": [
+        "9",
+        "11",
+        "13"
+      ],
+      "problem": "在 QwenPaw-Data 里，用户自然语言到 SQL 的生成怎么保证正确性？遇到多表 join、指标口径歧义、字段同名不同义时，Agent 依据什么消歧？生成 SQL 执行报错后如何自动修复，又怎么避免反复重试陷入死循环？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F017731",
+        "question:full-c640d9071cf68022:F040592"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Text-to-SQL / NL2SQL 生成"
+    },
+    "probe:365b0245ef3d9af05f4c66bc": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:365b0245ef3d9af05f4c66bc",
+      "intent": "考察知识增强的落地方式与知识一致性维护",
+      "node_type": "ProbeNode",
+      "presented_count": 4,
+      "presented_session_ids": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "problem": "元数据/知识图谱在 QwenPaw-Data 里具体怎么用于提升 SQL 生成和指标对齐？如果图谱更新滞后，或者底层表结构发生变更，Agent 如何感知并避免继续使用过期知识？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F019488",
+        "question:full-c640d9071cf68022:F040592"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Metadata Graph / Knowledge Graph 或知识增强"
+    },
+    "probe:370f552fb5f2fdfb7aafa470": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:370f552fb5f2fdfb7aafa470",
+      "intent": "考察 Agent 工程化的技术选型与二次开发边界判断能力，能否说清框架能力的可用边界与自研补位点",
+      "node_type": "ProbeNode",
+      "presented_count": 0,
+      "presented_session_ids": [],
+      "problem": "你是在 DB-GPT 上二开的，那具体哪些能力是你自己补的、哪些直接复用了？比如它的 Text-to-SQL 链路，你觉得在你们数仓上哪一步最先崩？如果让你今天重做，这条链路你会怎么切分模块？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F018093",
+        "question:full-c640d9071cf68022:F022944"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到「基于 DB-GPT 开源框架搭的智能问数原型」"
+    },
+    "probe:382424cdd1df9402ea540e40": {
+      "company_scopes": [
+        "bytedance"
+      ],
+      "hit_count": 0,
+      "id": "probe:382424cdd1df9402ea540e40",
+      "intent": "考察多 Agent 架构的必要性论证与复杂度收益权衡，是否具备用实验而非架构名词说话的习惯",
+      "node_type": "ProbeNode",
+      "presented_count": 1,
+      "presented_session_ids": [
+        "10"
+      ],
+      "problem": "你拆成多个 Agent 之后，智能到底多在哪里？是 Reviewer 真的能发现 Executor 的错，还是只是把一次 prompt 拆成三次调用？有没有做过消融，比如换成单 Agent 加 CoT、同样多轮工具调用，效果差多少？如果差不了多少，你还会保留多 Agent 吗？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F014945",
+        "question:full-c640d9071cf68022:F015616"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Multi-agent Collaboration、Planner/Executor/Reviewer 等角色分工"
+    },
+    "probe:42055d143d25b39d30378b85": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:42055d143d25b39d30378b85",
+      "intent": "考察运行时执行控制、容错与结果可解释性",
+      "node_type": "ProbeNode",
+      "presented_count": 4,
+      "presented_session_ids": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "problem": "数据分析 Agent 执行链路里，SQL 查询、Python 沙箱、图表生成这些工具调用怎么做受控执行？超时、资源限制、权限隔离怎么设？如果跨系统取数时部分步骤失败，如何降级或回滚，并保证最终结果可解释？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F019488",
+        "question:full-c640d9071cf68022:F020588"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Runtime Execution、工具调用或 SQL/Python 沙箱"
+    },
+    "probe:4cdb2a6a57e6980d707b0d1b": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:4cdb2a6a57e6980d707b0d1b",
+      "intent": "考察多 Agent 编排的职责边界划分、冲突仲裁机制与工程成本权衡能力",
+      "node_type": "ProbeNode",
+      "presented_count": 2,
+      "presented_session_ids": [
+        "12",
+        "13"
+      ],
+      "problem": "你拆了几个 Agent？意图识别、取数、分析、出图各一个吗？那我问：如果规划 Agent 认为该做趋势分析、分析 Agent 拿到数据后判断样本量根本不够、两边结论冲突，谁仲裁？多 Agent 带来的额外 token 和延迟你用什么指标说服我值得？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F020588",
+        "question:full-c640d9071cf68022:F040592"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Multi-agent Collaboration 拆分多个 Agent 协作"
+    },
+    "probe:4f90434833e6c2395d33b193": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:4f90434833e6c2395d33b193",
+      "intent": "考察 Agent 工具调用的安全边界、运行时可靠性与失败自恢复设计",
+      "node_type": "ProbeNode",
+      "presented_count": 0,
+      "presented_session_ids": [],
+      "problem": "Agent 在沙箱里跑生成的 SQL，权限和资源怎么控？如果它拼出一条没走分区键的全表扫描，把数仓打挂了怎么办？超时、重试、降级这套你在 Runtime 层是怎么做的？重试时给模型的反馈里带什么信息它才能改对？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F019488",
+        "question:full-c640d9071cf68022:F022958"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到「Runtime Execution / 沙箱执行生成的 SQL 与代码」"
+    },
+    "probe:534f3aad38414b70a8b1117e": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:534f3aad38414b70a8b1117e",
+      "intent": "考察多 Agent 编排能力：角色拆分、上下文协议、错误传播拦截与仲裁机制，是否具备可落地的 Agent 协作工程经验",
+      "node_type": "ProbeNode",
+      "presented_count": 5,
+      "presented_session_ids": [
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "problem": "你把系统拆成了哪几个 Agent？Planner、SQL 生成、执行、校验、报告这几个角色之间怎么传递上下文？如果 SQL 生成 Agent 理解错了指标口径，下游执行 Agent 已经跑出结果，这个错误怎么在链路里被拦住而不是直接写进最终报告？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F020588",
+        "question:full-c640d9071cf68022:F040592"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到项目采用 Multi-agent Collaboration 做数据分析"
+    },
+    "probe:56376fa083404da7b53f7a31": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:56376fa083404da7b53f7a31",
+      "intent": "考察是否理解数据分析 Agent 与通用代码 Agent 的本质差异，以及自校验机制的设计能力",
+      "node_type": "ProbeNode",
+      "presented_count": 1,
+      "presented_session_ids": [
+        "13"
+      ],
+      "problem": "通用代码 Agent 往往靠编译器报错就能自我纠正，但数据分析里 SQL 跑通不代表结论对。你在设计上做了哪些针对性改造，让 Agent 能发现自己『结果错但没报错』？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F018093"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Chain-of-Thought Prompting 自主规划，或者说可以直接复用通用代码 Agent 的框架"
+    },
+    "probe:6a01402586ee5e4e8a127ee0": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:6a01402586ee5e4e8a127ee0",
+      "intent": "考察 Text-to-SQL 场景下的业务语义对齐与 schema 召回治理，对应数据 Agent 的可信度要求",
+      "node_type": "ProbeNode",
+      "presented_count": 1,
+      "presented_session_ids": [
+        "13"
+      ],
+      "problem": "同一个『GMV』在数仓里有两三张表、口径还不一样，你的 Metadata/Knowledge Graph 里怎么表达这种歧义？检索阶段是把候选表全交给模型自己选，还是有明确的消歧和确认环节？如果选错了，后面的链路怎么补救？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F019488",
+        "question:full-c640d9071cf68022:F022944"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到元数据接入、知识图谱、Metadata Graph 或 schema 召回"
+    },
+    "probe:73dd588f443c1571700fcdd2": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:73dd588f443c1571700fcdd2",
+      "intent": "考察 Agent 在真实业务下的语义对齐、意图澄清与上下文工程能力，而非单纯的 NL2SQL 准确率",
+      "node_type": "ProbeNode",
+      "presented_count": 0,
+      "presented_session_ids": [],
+      "problem": "业务方问的是「上周华东 GMV 为什么掉了」这种模糊问题，甚至指标口径他自己都说不清。你的 Agent 在生成 SQL 之前，怎么把业务语义对齐？如果同一个「活跃用户」在两张表里口径不同，Agent 应该停下来问，还是自己选一个？你怎么设计这个澄清与兜底机制？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F017731",
+        "question:full-c640d9071cf68022:F019488"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到「自然语言直接查数仓 / 业务方输入问题生成 SQL」"
+    },
+    "probe:7ac50ae61071ce48114cbd8e": {
+      "company_scopes": [
+        "bytedance"
+      ],
+      "hit_count": 0,
+      "id": "probe:7ac50ae61071ce48114cbd8e",
+      "intent": "考察知识组织与检索在 Agent 中的实际作用点，以及对 RAG 提示词与 Agent 提示词差异的理解",
+      "node_type": "ProbeNode",
+      "presented_count": 3,
+      "presented_session_ids": [
+        "10",
+        "12",
+        "13"
+      ],
+      "problem": "你的元数据/知识图谱是怎么建起来的，是人工维护还是从库表血缘里抽的？在线推理时这张图谱是怎么被用到的——是当成检索索引做 schema 召回，还是直接序列化进 prompt？这个项目里 RAG 用的提示词和 Agent 决策用的提示词，你在写法上有什么区别？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F015686"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Metadata Graph、Knowledge Graph、Trace Graph 等图谱结构"
+    },
+    "probe:7d8dcf4ba05cbd0bf9a75e3c": {
+      "company_scopes": [
+        "bytedance"
+      ],
+      "hit_count": 0,
+      "id": "probe:7d8dcf4ba05cbd0bf9a75e3c",
+      "intent": "考察对 Function Calling 运行时机制的本质理解（模型只产结构化意图、真正执行在外部）以及错误回环设计能力",
+      "node_type": "ProbeNode",
+      "presented_count": 1,
+      "presented_session_ids": [
+        "10"
+      ],
+      "problem": "你说模型通过 Function Calling 去查库、跑 SQL，那模型到底是怎么'调'这个 API 的？运行时它的输出和你后端的执行器是怎么衔接的？如果工具返回的是执行报错或空结果，你怎么把错误信息组织回上下文让它重试，而不是让它原地复读同一个错误 SQL？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F014771"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Function Calling、工具调用、Runtime Execution"
+    },
+    "probe:85820e35624c2fea0f7aca22": {
+      "company_scopes": [
+        "bytedance"
+      ],
+      "hit_count": 0,
+      "id": "probe:85820e35624c2fea0f7aca22",
+      "intent": "考察 Prompt 调优的方法论与可迁移性、可维护性，判断是否有系统化迭代而非堆规则",
+      "node_type": "ProbeNode",
+      "presented_count": 2,
+      "presented_session_ids": [
+        "10",
+        "12"
+      ],
+      "problem": "你的 CoT 提示词是怎么一步步调出来的？是先手写再按 badcase 改，还是让模型自己生成推理链再筛？调了几轮之后 prompt 越来越长、规则互相打架，你怎么收敛？换一个底座模型，这套 prompt 还能直接迁吗？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F027303"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Chain-of-Thought Prompting、提示词设计与调优"
+    },
+    "probe:8a95613cf37811fcc08c5e17": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:8a95613cf37811fcc08c5e17",
+      "intent": "考察 Agent 规划与执行闭环设计：静态计划 vs 动态重规划、失败感知与步骤级回退",
+      "node_type": "ProbeNode",
+      "presented_count": 5,
+      "presented_session_ids": [
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "problem": "你把用户问题拆成数据提取、清洗、分析、可视化这几步，规划结果是先一次性生成整条计划再执行，还是边执行边重规划？如果中途某一步执行失败或者返回数据为空，你的 CoT 规划怎么感知并调整后续步骤？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F020588"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到用 Chain-of-Thought Prompting 做任务规划/步骤拆解"
+    },
+    "probe:90957394ec45c7becfdc3b98": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:90957394ec45c7becfdc3b98",
+      "intent": "考察多 Agent 编排中的产物约定与错误传递控制，是否具备 Agent Runtime 的可治理设计意识，而非只堆 Prompt",
+      "node_type": "ProbeNode",
+      "presented_count": 0,
+      "presented_session_ids": [],
+      "problem": "你拆出来的多个 Agent 之间，中间产物是自由文本还是结构化契约？如果负责取数的 Agent 交出一条语法正确但业务口径错误的 SQL，下游分析 Agent 怎么识别并且不顺着这个错误继续做？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F019488",
+        "question:full-c640d9071cf68022:F020588"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Multi-agent Collaboration 或规划层把需求拆成取数、清洗、分析子步骤"
+    },
+    "probe:93e6b84b1fb320b035b1805d": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:93e6b84b1fb320b035b1805d",
+      "intent": "考察 Agent 工具调用与执行时的安全隔离、成本控制与故障保护能力",
+      "node_type": "ProbeNode",
+      "presented_count": 1,
+      "presented_session_ids": [
+        "13"
+      ],
+      "problem": "你的沙箱里 Agent 能执行 SQL 和 Python，那权限边界怎么划？面对生产库，你怎么保证只读、限制大表全表扫描、控制单次任务的资源与超时？如果模型生成一段删表或超高开销的语句，是在哪一层被拦住的？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F018093",
+        "question:full-c640d9071cf68022:F020588"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Runtime Execution、Python 代码沙箱或工具调用执行"
+    },
+    "probe:98d15d73462280ed435b576e": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:98d15d73462280ed435b576e",
+      "intent": "考察 Agent 链路的可观测性、失败归因能力和回归评测体系",
+      "node_type": "ProbeNode",
+      "presented_count": 0,
+      "presented_session_ids": [],
+      "problem": "一次任务结果不对，你怎么靠 Trace 快速判断是业务语义没对齐、SQL 写错，还是工具返回被截断？你的评测集是怎么建的，怎么保证改了一版 Prompt 之后不是靠人工抽查来验证效果？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F019486",
+        "question:full-c640d9071cf68022:F019488"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Trace Graph、任务状态、回放审查或链路可观测"
+    },
+    "probe:a59136cf5943e57e6b6688e0": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:a59136cf5943e57e6b6688e0",
+      "intent": "考察推理可解释性、幻觉控制与审计追踪能力",
+      "node_type": "ProbeNode",
+      "presented_count": 4,
+      "presented_session_ids": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "problem": "你用 CoT 让 Agent 做趋势分析、对比分析和异常检测时，怎么防止它编造结论或把相关性当因果？Trace Graph 具体记录哪些推理步骤，才能支持事后回放审查和问题定位？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F019488",
+        "question:full-c640d9071cf68022:F040592"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Chain-of-Thought Prompting 或趋势/对比/异常检测分析"
+    },
+    "probe:a8ece955cd78845c253b1d24": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:a8ece955cd78845c253b1d24",
+      "intent": "考察元数据/知识图谱在检索召回、Schema Linking 与持续一致性维护上的工程落地深度",
+      "node_type": "ProbeNode",
+      "presented_count": 1,
+      "presented_session_ids": [
+        "13"
+      ],
+      "problem": "你的元数据图里节点和边分别是什么？一个跨三张表 join 的问题，Agent 是靠向量检索捞表还是沿图做 schema linking？业务库加了一列、换了字段注释，这张图怎么保证不陈旧？Trace Graph 除了给人看回放，有没有反过来喂给 Agent 做自我修正？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F019486",
+        "question:full-c640d9071cf68022:F019488"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Metadata Graph / Knowledge Graph / Trace Graph 支撑 Agent"
+    },
+    "probe:a9e36e3aeba0ca726ffa85ea": {
+      "company_scopes": [
+        "bytedance"
+      ],
+      "hit_count": 0,
+      "id": "probe:a9e36e3aeba0ca726ffa85ea",
+      "intent": "考察 Text-to-SQL 技术路线选型（schema linking、语义层建模、执行反馈自我修正）与工程落地能力",
+      "node_type": "ProbeNode",
+      "presented_count": 0,
+      "presented_session_ids": [],
+      "problem": "你这条链路里 schema 是怎么喂给模型的？遇到几十张宽表、字段名相似、还有大量 join 路径时，你是靠检索召回表结构，还是把整库 DDL 塞上下文？如果用户问的指标口径在元数据里是模糊的，模型生成的 SQL 语法正确但语义错了，你怎么在生成阶段就拦住？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F018306"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Text-to-SQL、把自然语言问题转成 SQL 执行"
+    },
+    "probe:ae4397fa31044a6c1e823694": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:ae4397fa31044a6c1e823694",
+      "intent": "考察知识/元数据建模质量对 Agent 检索与推理的支撑，以及 CoT 场景下的幻觉约束手段",
+      "node_type": "ProbeNode",
+      "presented_count": 0,
+      "presented_session_ids": [],
+      "problem": "你的元数据图谱里到底存了什么节点和关系？数仓里大量表名是缩写、列注释缺失、还有一堆同义指标，这些是怎么进图的、靠人工还是自动抽取？另外 CoT 推理链一长，模型很容易自己编一个不存在的字段，你怎么让它只在你图谱给出的候选表和列里推理？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F018093",
+        "question:full-c640d9071cf68022:F022944"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到「Metadata / Knowledge Graph 增强，以及用 Chain-of-Thought Prompting 做推理」"
+    },
+    "probe:b02e2b3cd8fcde4cb776754f": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:b02e2b3cd8fcde4cb776754f",
+      "intent": "考察 Agent 的可观测性建设与离线评测体系，能否把效果做成可迭代、可度量的工程闭环",
+      "node_type": "ProbeNode",
+      "presented_count": 0,
+      "presented_session_ids": [],
+      "problem": "上线后业务方说「你给的数不对」，你怎么靠 trace 在几分钟内定位是意图理解错、SQL 生成错还是数据源本身的问题？你有没有沉淀一套回归评测集——比如把历史临时取数需求变成带标准答案的 case，每次改 prompt 或换模型都能跑一遍？现在准确率大概什么水平、怎么量的？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F019488",
+        "question:full-c640d9071cf68022:F022958"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到「Trace Graph / 全链路可观测，或后续从 ChatBI 演进到归因分析」"
+    },
+    "probe:b7446997d600b1ffa47fe38e": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:b7446997d600b1ffa47fe38e",
+      "intent": "考察对 Text-to-SQL 与 Code Interpreter 两种范式的边界认知，以及 Agent 内部工具路由与自纠错设计能力",
+      "node_type": "ProbeNode",
+      "presented_count": 3,
+      "presented_session_ids": [
+        "8",
+        "9",
+        "11"
+      ],
+      "problem": "既然有了代码执行沙箱，为什么还保留 Text-to-SQL？在你的 Agent 里，什么类型的问题走 SQL、什么类型的走代码？这个路由是模型自己判断，还是你用规则/分类器兜的？如果判断错了，运行时怎么纠正？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F007498",
+        "question:full-c640d9071cf68022:F007786"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人同时提到 Text-to-SQL 和 Code Interpreter/代码执行能力"
+    },
+    "probe:c72a071573c5cdfc40be01cd": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:c72a071573c5cdfc40be01cd",
+      "intent": "考察场景适配判断与架构设计取舍",
+      "node_type": "ProbeNode",
+      "presented_count": 2,
+      "presented_session_ids": [
+        "9",
+        "11"
+      ],
+      "problem": "为什么不能直接把通用代码类 Agent 套到 QwenPaw-Data？企业数据分析在数据形态、查询经济性、业务语义对齐和错误反馈上，与代码 Agent 有什么本质差异？你的架构做了哪些针对性设计？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F018093",
+        "question:full-c640d9071cf68022:F043840"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到企业数据分析场景或业务人员自然语言提问"
+    },
+    "probe:c9cd16f6eea28ca75c4c6501": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:c9cd16f6eea28ca75c4c6501",
+      "intent": "恢复",
+      "node_type": "ProbeNode",
+      "presented_count": 3,
+      "presented_session_ids": [
+        "8"
+      ],
+      "problem": "智能体工具如何重试？",
+      "source_chain_count": 74,
+      "source_question_ids": [],
+      "trigger_session_ids": [],
+      "when": "失败"
+    },
+    "probe:cd5d78d7ea0f734461995cfe": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:cd5d78d7ea0f734461995cfe",
+      "intent": "考察多 Agent 编排中的状态传递、Agent 间契约设计与错误传播控制，对应 Agent 开发的核心编排能力",
+      "node_type": "ProbeNode",
+      "presented_count": 0,
+      "presented_session_ids": [],
+      "problem": "这几个 Agent 之间是怎么交接的？中间结果是自然语言、SQL 还是结构化对象？如果取数 Agent 生成了一条逻辑上跑得通但业务上错的 SQL，归因 Agent 接着往下钻，错误就被放大到结论里了——你用什么契约或校验拦住这种级联错误？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F022479",
+        "question:full-c640d9071cf68022:F022958"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到「Multi-agent Collaboration / 取数 Agent、归因 Agent、可视化 Agent 协作」"
+    },
+    "probe:d17345aa943ea904637bf541": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:d17345aa943ea904637bf541",
+      "intent": "考察 Agent 运行时可观测性与可治理性，是否能支撑线上问题归因和迭代闭环",
+      "node_type": "ProbeNode",
+      "presented_count": 0,
+      "presented_session_ids": [],
+      "problem": "一次分析任务跑出来结论是错的，你怎么靠 trace 快速定位是意图理解偏了、schema 召回错了、SQL 生成错了、还是数据本身有问题？你的 trace 里具体记录了哪些字段，能不能支持把一次失败任务原样重放出来复现？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F019486"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Trace Graph、任务状态或 Runtime 可观测"
+    },
+    "probe:d3c53615378d4e944dfe91a8": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:d3c53615378d4e944dfe91a8",
+      "intent": "考察 NL2SQL 工程化提准手段的取舍与效果归因能力，能否说清每种优化对应哪类失败样本",
+      "node_type": "ProbeNode",
+      "presented_count": 5,
+      "presented_session_ids": [
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "problem": "你项目里的 Text-to-SQL 准确率大概什么水平？为了提准确率你具体做了哪几件事——schema linking、字段注释注入、相似问题 few-shot 检索、还是靠执行报错回灌重写？这几种手段你会怎么排序优先级，依据是什么？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F013701",
+        "question:full-c640d9071cf68022:F040592"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Text-to-SQL 是核心链路之一"
+    },
+    "probe:d69c8c73e5df3e2ef0fadb3b": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:d69c8c73e5df3e2ef0fadb3b",
+      "intent": "考察 Text-to-SQL 中 schema linking 的建模与分层评估能力，是否能定位链路瓶颈而非只看最终答案",
+      "node_type": "ProbeNode",
+      "presented_count": 1,
+      "presented_session_ids": [
+        "13"
+      ],
+      "problem": "企业库里上千张表、字段命名还很乱，你的 metadata graph 具体存了什么节点和边？用户问一句『上月华东区退货率』，你怎么从图里把候选表和字段捞出来？如果图召回错了表，导致后面 SQL 全错，你有没有单独评估过 schema 召回这一层的准确率，还是只看端到端结果？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F007786",
+        "question:full-c640d9071cf68022:F019486"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到用 Metadata/Knowledge Graph 做 schema 检索或 schema linking"
+    },
+    "probe:d837605b75e67caf072267c7": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:d837605b75e67caf072267c7",
+      "intent": "考察自主 Agent 的探索边界控制、成本预算与自动化归因的工程落地能力",
+      "node_type": "ProbeNode",
+      "presented_count": 0,
+      "presented_session_ids": [],
+      "problem": "归因分析时 Agent 自己按维度下钻，你怎么定义停止条件？如果不设边界，它可能无限拆维度、每个维度都跑一遍查询，成本和耗时怎么控？你是靠模型自觉收手，还是有显式的预算和剪枝策略？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F019486",
+        "question:full-c640d9071cf68022:F022958"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到从 ChatBI 演进到 Data Agent、做 GMV 下跌自动归因下钻"
+    },
+    "probe:dd0f8b5f01a9c82f33a8f5d4": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:dd0f8b5f01a9c82f33a8f5d4",
+      "intent": "考察 Text-to-SQL 在企业数据分析场景下的语义对齐与正确性保障能力，而非只做语法正确的 SQL 生成",
+      "node_type": "ProbeNode",
+      "presented_count": 0,
+      "presented_session_ids": [],
+      "problem": "企业数据里同一个「活跃用户」在订单表和日志表里口径完全不一样，你的 Agent 生成了一条能跑通但业务上答错的 SQL。你在链路哪一层做指标口径对齐？Metadata 里存什么、怎么让模型在生成 SQL 之前就被约束住，而不是靠后置校验纠错？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F019488",
+        "question:full-c640d9071cf68022:F040592"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到用 Text-to-SQL 把自然语言转成 SQL 查询"
+    },
+    "probe:de96353ea3842075c6a4c900": {
+      "company_scopes": [],
+      "hit_count": 1,
+      "id": "probe:de96353ea3842075c6a4c900",
+      "intent": "考察多 Agent 编排中的职责边界、结果可信性判定与失败收敛机制，对齐数据 Agent 岗位对协作编排的要求",
+      "last_triggered_at": 1795334623.99632,
+      "node_type": "ProbeNode",
+      "presented_count": 1,
+      "presented_session_ids": [
+        "13"
+      ],
+      "problem": "你这几个 Agent 之间谁对最终 SQL 的正确性负责？如果 Executor 生成的 SQL 执行成功但返回空结果，你怎么判断是 SQL 写错了、还是这段时间数据本来就为空？Reviewer Agent 拿什么依据去否决一条 SQL，会不会出现两个 Agent 互相甩锅、反复重试打转的情况？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F020588",
+        "question:full-c640d9071cf68022:F040592"
+      ],
+      "trigger_session_ids": [
+        "11"
+      ],
+      "when": "候选人提到 Multi-agent Collaboration，比如 Planner 拆解、Executor 生成 SQL、Reviewer 校验"
+    },
+    "probe:f6fd962781ab4b4808263027": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:f6fd962781ab4b4808263027",
+      "intent": "考察效果评估体系与数据驱动的迭代能力，是否有可量化的评测集和归因方法而非凭感觉调 prompt",
+      "node_type": "ProbeNode",
+      "presented_count": 0,
+      "presented_session_ids": [],
+      "problem": "你的 Text-to-SQL 准确率是怎么衡量的？有没有自己的 golden set，覆盖多表 join、口径歧义、时间维度这类难例？遇到多表 join 写错的情况，你归因到哪一层、又用什么手段去优化？优化前后端到端准确率涨了多少，这个数字你怎么保证不是过拟合到那几条测试题上？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F007786",
+        "question:full-c640d9071cf68022:F020588"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Chain-of-Thought Prompting 或 Text-to-SQL 准确率提升"
+    },
+    "probe:f71ebdd8f9feed9d2728c822": {
+      "company_scopes": [],
+      "hit_count": 0,
+      "id": "probe:f71ebdd8f9feed9d2728c822",
+      "intent": "考察自主规划的边界控制、幻觉抑制与 Agent 效果评估体系设计能力",
+      "node_type": "ProbeNode",
+      "presented_count": 1,
+      "presented_session_ids": [
+        "12"
+      ],
+      "problem": "数据分析最怕模型一本正经地编结论。你的 CoT 规划在什么条件下必须停下来反问用户而不是继续跑？举例说一个你设计过的「主动澄清」触发点。另外，端到端的答案正确率你怎么评——是评 SQL 执行成功，还是评结论和人工分析师一致？",
+      "source_chain_count": 1,
+      "source_question_ids": [
+        "question:full-c640d9071cf68022:F018093",
+        "question:full-c640d9071cf68022:F020588"
+      ],
+      "trigger_session_ids": [],
+      "when": "候选人提到 Autonomous Agent、Chain-of-Thought 自主规划分析步骤"
+    }
+  },
+  "runs": [
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体甲",
+      "run_id": "generated:8:db103bd342534e6b",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:c9cd16f6eea28ca75c4c6501"
+      ],
+      "project": "商户智能体乙",
+      "run_id": "generated:8:344fb08459cc4aa3",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:534f3aad38414b70a8b1117e",
+        "probe:d3c53615378d4e944dfe91a8",
+        "probe:b7446997d600b1ffa47fe38e",
+        "probe:8a95613cf37811fcc08c5e17",
+        "probe:064df75036994c167db00d47",
+        "probe:1cd0ddd587cbbff3077e495f"
+      ],
+      "project": "QwenPaw-Data",
+      "run_id": "generated:7:57aaa9df53595ff4",
+      "session_id": 7
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:2b7b7a8ce5c27220d2579076",
+        "probe:2096586172f92bcf752a9818",
+        "probe:365b0245ef3d9af05f4c66bc",
+        "probe:42055d143d25b39d30378b85",
+        "probe:a59136cf5943e57e6b6688e0",
+        "probe:c72a071573c5cdfc40be01cd"
+      ],
+      "project": "QwenPaw-Data",
+      "run_id": "generated:8:4a97747555f99cab",
+      "session_id": 8
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:a9e36e3aeba0ca726ffa85ea",
+        "probe:382424cdd1df9402ea540e40",
+        "probe:7d8dcf4ba05cbd0bf9a75e3c",
+        "probe:7ac50ae61071ce48114cbd8e",
+        "probe:85820e35624c2fea0f7aca22",
+        "probe:19159d83b9836c132e48f54e"
+      ],
+      "project": "QwenPaw-Data",
+      "run_id": "generated:9:761f3bfa13cb105b",
+      "session_id": 9
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:dd0f8b5f01a9c82f33a8f5d4",
+        "probe:4cdb2a6a57e6980d707b0d1b",
+        "probe:a8ece955cd78845c253b1d24",
+        "probe:212e3b88548ae6393a4a738d",
+        "probe:f71ebdd8f9feed9d2728c822",
+        "probe:220bf60fc2fec1af51dcccaa"
+      ],
+      "project": "QwenPaw-Data",
+      "run_id": "generated:10:278ba206e18056ba",
+      "session_id": 10
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:d69c8c73e5df3e2ef0fadb3b",
+        "probe:de96353ea3842075c6a4c900",
+        "probe:175b73a09ebb9658867222dd",
+        "probe:d17345aa943ea904637bf541",
+        "probe:194d57ba70d41346471fdc78",
+        "probe:f6fd962781ab4b4808263027"
+      ],
+      "project": "QwenPaw-Data",
+      "run_id": "generated:11:e7c8bd9ef84b8f96",
+      "session_id": 11
+    },
+    {
+      "kind": "observed",
+      "probe_ids": [
+        "probe:de96353ea3842075c6a4c900"
+      ],
+      "run_id": "observed:11:79",
+      "session_id": 11
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:90957394ec45c7becfdc3b98",
+        "probe:6a01402586ee5e4e8a127ee0",
+        "probe:93e6b84b1fb320b035b1805d",
+        "probe:56376fa083404da7b53f7a31",
+        "probe:98d15d73462280ed435b576e",
+        "probe:d837605b75e67caf072267c7"
+      ],
+      "project": "QwenPaw-Data",
+      "run_id": "generated:12:6508a71a6f2f531b",
+      "session_id": 12
+    },
+    {
+      "kind": "generated",
+      "probe_ids": [
+        "probe:370f552fb5f2fdfb7aafa470",
+        "probe:73dd588f443c1571700fcdd2",
+        "probe:cd5d78d7ea0f734461995cfe",
+        "probe:ae4397fa31044a6c1e823694",
+        "probe:4f90434833e6c2395d33b193",
+        "probe:b02e2b3cd8fcde4cb776754f"
+      ],
+      "project": "QwenPaw-Data",
+      "run_id": "generated:13:93d839ae6f3c6529",
+      "session_id": 13
+    }
+  ],
+  "schema_version": 2
+}

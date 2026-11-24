@@ -1,0 +1,8 @@
+[Unit]
+Description=DeepAsk HTTPS and storage health check
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/deepask-healthcheck
+TimeoutStartSec=60

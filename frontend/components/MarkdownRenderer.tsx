@@ -5,6 +5,8 @@ import type { Components } from "react-markdown";
 type Props = {
   content: string;
   className?: string;
+  /** inherit：不设字号，交给父容器；默认 sm = 14px */
+  size?: "sm" | "inherit";
 };
 
 const components: Components = {
@@ -35,9 +37,9 @@ const components: Components = {
 };
 
 /** 题面 / 参考答案 Markdown 渲染（GFM：表格、代码块、列表） */
-export default function MarkdownRenderer({ content, className }: Props) {
+export default function MarkdownRenderer({ content, className, size = "sm" }: Props) {
   return (
-    <div className={`markdown-body text-sm leading-relaxed ${className ?? ""}`}>
+    <div className={`markdown-body leading-relaxed ${size === "inherit" ? "" : "text-sm"} ${className ?? ""}`}>
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
         {content}
       </ReactMarkdown>

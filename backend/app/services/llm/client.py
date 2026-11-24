@@ -1,6 +1,7 @@
 import json
 import re
 import time
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from typing import Callable, Iterator, Optional, Protocol
 
@@ -289,8 +290,13 @@ class UsageSink:
         self._session_id = session_id
         self._db = db
         self._used_platform_key = 1 if used_platform_key else 0
+        self._lock = threading.Lock()
 
     def record(self, provider: str, model: str, inp: int, out: int, cost: float) -> None:
+        with self._lock:
+            self._add_usage(provider, model, inp, out, cost)
+
+    def _add_usage(self, provider, model, inp, out, cost):
         from app.models.llm_usage import LLMUsage
 
         self._db.add(

@@ -1,0 +1,733 @@
+/* 面试页三版方案：共用 token，只换版式 */
+
+.iv-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg);
+}
+
+.iv-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 56px;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.iv-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: var(--t-12);
+}
+
+.iv-back:hover {
+  color: var(--accent);
+}
+
+.iv-top-mid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: var(--t-13);
+  font-weight: 600;
+}
+
+.iv-top-mid .muted {
+  font-weight: 400;
+  font-size: var(--t-12);
+}
+
+.iv-top-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.iv-timer {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: var(--t-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.iv-progress {
+  height: 3px;
+  background: #e6eef6;
+}
+
+.iv-progress i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+
+.iv-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 22px;
+  color: #e0f2fe;
+  background: #075985;
+  font-size: var(--t-11);
+}
+
+.iv-statusbar b {
+  color: #fff;
+  font-family: var(--mono);
+  font-size: var(--t-12);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.iv-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.iv-saved::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7dd3fc;
+  box-shadow: 0 0 0 3px rgb(125 211 252 / 0.18);
+}
+
+.iv-eval {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 22px;
+  color: var(--accent-strong);
+  border-top: 1px solid var(--border);
+  background: var(--accent-soft);
+  font-size: var(--t-12);
+}
+
+.iv-eval[hidden] {
+  display: none;
+}
+
+.iv-input {
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  font-family: var(--sans);
+  font-size: var(--t-14);
+  line-height: 1.75;
+  outline: none;
+  resize: none;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.iv-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(2 132 199 / 0.12);
+}
+
+.iv-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.iv-tools-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--faint);
+  font-size: var(--t-11);
+}
+
+.iv-mic {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: #fff;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.iv-mic:hover {
+  background: var(--accent-strong);
+}
+
+/* ---------------- 方案 A：考卷式 ---------------- */
+
+.exam-wrap {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 30px 24px 28px;
+}
+
+.exam {
+  width: 100%;
+  max-width: 780px;
+}
+
+.exam-paper {
+  padding: 34px 40px 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.exam-meta {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.exam-no {
+  color: var(--accent-border);
+  font-family: var(--mono);
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.exam-topic {
+  padding-bottom: 4px;
+  color: var(--accent-strong);
+  font-size: var(--t-13);
+  font-weight: 600;
+}
+
+.exam-round {
+  margin-left: auto;
+  padding-bottom: 4px;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: var(--t-11);
+  font-variant-numeric: tabular-nums;
+}
+
+.exam-q {
+  margin-top: 22px;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2vw, 27px);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.exam-hint-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  color: var(--faint);
+  font-size: var(--t-11);
+}
+
+.exam-hint-line::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--border);
+}
+
+.exam-answer {
+  min-height: 180px;
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: var(--t-15, 15px);
+  line-height: 1.9;
+  box-shadow: none;
+}
+
+.exam-answer:focus {
+  box-shadow: none;
+}
+
+.exam-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------------- 方案 B：工作台式 ---------------- */
+
+.bench-wrap {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+  padding: 24px;
+}
+
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 296px;
+  gap: 18px;
+  width: 100%;
+  max-width: 1180px;
+  min-height: 0;
+}
+
+.bench-main {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  padding: 24px 26px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.bench-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: var(--t-12);
+}
+
+.bench-meta .badge {
+  font-family: var(--mono);
+}
+
+.bench-q {
+  margin-top: 14px;
+  font-family: var(--serif);
+  font-size: clamp(20px, 1.8vw, 25px);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.bench-answer-wrap {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 20px;
+}
+
+.bench-answer {
+  min-height: 150px;
+  flex: 1;
+  line-height: 1.85;
+}
+
+.bench-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.bench-panel {
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.bench-panel h3 {
+  color: var(--faint);
+  font-size: var(--t-11);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.bench-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.iv-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  flex: none;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) calc(var(--p, 25) * 1%), #e6edf4 0);
+}
+
+.iv-ring::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.iv-ring b {
+  position: relative;
+  font-family: var(--mono);
+  font-size: var(--t-14);
+  font-weight: 600;
+}
+
+.bench-progress-copy b {
+  display: block;
+  font-size: var(--t-13);
+  font-weight: 600;
+}
+
+.bench-progress-copy span {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: var(--t-11);
+}
+
+.bench-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 10px;
+}
+
+.bench-stage {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 0;
+  color: var(--faint);
+  font-size: var(--t-12);
+}
+
+.bench-stage i {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--faint);
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.bench-stage.is-done {
+  color: var(--body);
+}
+
+.bench-stage.is-done i {
+  color: #fff;
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.bench-stage.is-now {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.bench-stage.is-now i {
+  color: var(--accent-strong);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.bench-info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.bench-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: var(--t-12);
+}
+
+.bench-info-row b {
+  color: var(--body);
+  font-weight: 600;
+}
+
+/* ---------------- 方案 C：面试现场式 ---------------- */
+
+.studio-wrap {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+  padding: 20px 24px;
+}
+
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 0;
+  width: 100%;
+  max-width: 1120px;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.interviewer {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  padding: 26px 28px;
+  border-right: 1px solid var(--border);
+  background: linear-gradient(180deg, #f7fcff 0%, #ffffff 62%);
+}
+
+.interviewer-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.iv-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  color: #fff;
+  border-radius: 50%;
+  background: var(--accent);
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.iv-avatar::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  bottom: 2px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #0ea5e9;
+}
+
+.interviewer-name b {
+  display: block;
+  font-size: var(--t-13);
+  font-weight: 600;
+}
+
+.interviewer-name span {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: var(--t-11);
+}
+
+.interviewer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.interviewer-q {
+  margin-top: 16px;
+  font-family: var(--serif);
+  font-size: clamp(21px, 1.9vw, 26px);
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.interviewer-foot {
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--faint);
+  font-size: var(--t-11);
+}
+
+.studio-answer {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  padding: 22px 24px;
+}
+
+.studio-answer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.studio-answer-head h2 {
+  font-size: var(--t-12);
+  font-weight: 600;
+}
+
+.studio-answer-head span {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: var(--t-11);
+}
+
+.studio-textarea {
+  min-height: 160px;
+  flex: 1;
+  margin-top: 12px;
+  line-height: 1.9;
+  resize: none;
+}
+
+/* ---------------- 窄屏 ---------------- */
+
+@media (max-width: 1080px) {
+  .bench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bench-side {
+    display: none;
+  }
+
+  .studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .interviewer {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .interviewer-foot {
+    margin-top: 12px;
+    padding-top: 0;
+  }
+
+  .studio-answer {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .iv-top {
+    padding: 0 14px;
+  }
+
+  .iv-top-mid {
+    font-size: var(--t-12);
+  }
+
+  .iv-timer {
+    display: none;
+  }
+
+  .exam-wrap,
+  .bench-wrap,
+  .studio-wrap {
+    padding: 14px;
+  }
+
+  .exam-paper {
+    padding: 22px 18px 20px;
+  }
+
+  .exam-no {
+    font-size: 36px;
+  }
+
+  .exam-q,
+  .bench-q,
+  .interviewer-q {
+    font-size: 19px;
+  }
+
+  .bench-main {
+    padding: 18px 16px;
+  }
+
+  .interviewer {
+    padding: 18px 16px;
+  }
+
+  .studio-answer {
+    padding: 16px;
+  }
+
+  .iv-statusbar {
+    padding: 8px 14px;
+  }
+
+  .iv-tools-left span {
+    display: none;
+  }
+}
+
+@media print {
+  .iv-top,
+  .iv-progress,
+  .iv-tools,
+  .iv-statusbar,
+  .iv-eval {
+    display: none;
+  }
+}
+/* 题目流式输出 */
+.is-streaming::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: var(--accent);
+  animation: iv-blink 0.9s steps(1) infinite;
+}
+
+@keyframes iv-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.iv-input:disabled {
+  color: var(--faint);
+  background: var(--surface-2);
+  cursor: not-allowed;
+}

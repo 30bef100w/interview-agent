@@ -1,0 +1,11 @@
+[Unit]
+Description=DeepAsk PostgreSQL, uploads and configuration backup
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/deepask-backup
+TimeoutStartSec=600
+Nice=10
+IOSchedulingClass=idle

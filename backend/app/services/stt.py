@@ -49,6 +49,25 @@ def _get_model():
     return _model
 
 
+def _decode_audio(audio_path: Path):
+    """用 PyAV 解码成 16k 单声道 float32，绕开 faster-whisper 对 av 旧接口的依赖。"""
+    import av
+    import numpy as np
+
+    with av.open(str(audio_path)) as container:
+        stream = container.streams.audio[0]
+        resampler = av.AudioResampler(format="s16", layout="mono", rate=16000)
+        chunks = []
+        for frame in container.decode(stream):
+            for out in resampler.resample(frame) or []:
+                chunks.append(out.to_ndarray())
+        for out in resampler.resample(None) or []:
+            chunks.append(out.to_ndarray())
+    if not chunks:
+        return np.zeros(0, dtype=np.float32)
+    return np.concatenate(chunks, axis=1).astype(np.float32).reshape(-1) / 32768.0
+
+
 def transcribe(
     audio_path: Path,
     *,
@@ -58,8 +77,9 @@ def transcribe(
     """转写音频文件；返回空串表示没识别到内容。"""
     model = _get_model()
     hint = (prompt or "").strip() or "以下是一段普通话技术面试口语回答，可能包含 Redis、Kafka、微服务、算法等术语。"
+    audio = _decode_audio(audio_path)
     segments, _ = model.transcribe(
-        str(audio_path),
+        audio,
         language=language or "zh",
         beam_size=5,
         best_of=5,

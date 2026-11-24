@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Read-only inventory for resuming the backend-only 2026-11-13 release.
+set -euo pipefail
+cd /home/ubuntu/face-agent
+
+python3 - <<'PY'
+import json
+import os
+import subprocess
+from pathlib import Path
+
+def docker(*args):
+    return subprocess.check_output(['docker', *args], text=True).strip()
+
+ids = docker('ps', '-aq').splitlines()
+containers = json.loads(docker('inspect', *ids)) if ids else []
+for container in containers:
+    labels = container['Config'].get('Labels') or {}
+    if labels.get('com.docker.compose.project.working_dir') != os.getcwd():
+        continue
+    state = container['State']
+    print(json.dumps({
+        'service': labels.get('com.docker.compose.service'),
+        'container_id': container['Id'],
+        'image': container['Config']['Image'],
+        'image_id': container['Image'],
+        'status': state['Status'],
+        'health': state.get('Health', {}).get('Status'),
+        'compose_files': labels.get('com.docker.compose.project.config_files'),
+    }, ensure_ascii=False))
+
+candidate = 'deepask-backend:local-20261113-1ba27fa'
+try:
+    print('CANDIDATE_IMAGE_ID=' + docker('image', 'inspect', '--format', '{{.Id}}', candidate))
+except subprocess.CalledProcessError:
+    print('CANDIDATE_IMAGE_MISSING')
+
+for root in (Path('/home/ubuntu/face-agent'), Path('/home/ubuntu')):
+    for pattern in ('*backend*20261113*', '*candidate*preflight*', 'preflight_candidate.py'):
+        for path in sorted(root.glob(pattern)):
+            print('RELEASE_FILE=' + str(path))
+backup = Path('/var/backups/deepask/backend-local-20261113-1ba27fa')
+print('BACKUP_DIRECTORY_EXISTS=' + str(backup.is_dir()).lower())
+if backup.is_dir():
+    for path in sorted(backup.iterdir()):
+        print('BACKUP_ENTRY=' + path.name)
+PY

@@ -44,6 +44,8 @@ def engine_setup(monkeypatch, tmp_path):
     monkeypatch.setattr(settings, 'graph_snapshot_path', str(tmp_path))
     monkeypatch.setattr(settings, 'graph_retrieval_enabled', True)
     monkeypatch.setattr(settings, 'graph_rerank_enabled', True)
+    monkeypatch.setattr(settings, 'tg_retrieval_enabled', True)
+    monkeypatch.setattr(settings, 'tg_graph_path', str(tmp_path / 'tg.json'))
     _load_cached.cache_clear()
     engine = InterviewEngine(Model())
     monkeypatch.setattr(engine, '_filter_hits_by_llm', lambda roles, hits, **kw: hits)
@@ -174,3 +176,48 @@ def test_general_material_is_only_added_to_separate_planner_section(engine_setup
     assert '仅供HR题规划' in engine._planner_user(state)
     assert question in engine._planner_user(state)
     assert all(row['question'] != question for row in state.retrieved_questions)
+
+
+def test_original_questions_and_stored_tg_chains_reach_followup_together(engine_setup):
+    """Exercise real graph recall, TG lookup and the follow-up prompt boundary."""
+    from app.services.tg_graph import TraceGraphStore
+
+    engine, state, _ = engine_setup
+    store = TraceGraphStore()
+    stored = store.ingest_chain(
+        {'project': '历史商户智能体', 'chains': [
+            {'intent': '历史幂等判断', 'problem': '如何识别同一工具请求？', 'when': '提到重复请求'},
+            {'intent': '历史故障恢复', 'problem': '请求超时但已执行怎么办？', 'when': '提到超时重试'},
+        ]},
+        concept_anchor_ids=['concept:agent'],
+    )
+    first, second = [node['probe_id'] for node in stored['nodes']]
+    store.record_trigger(first, session_id='historical-session')
+    store.record_trigger(second, session_id='historical-session', previous_probe_id=first)
+
+    engine._plan_retrieval(state, set())
+    assert state.retrieval_diagnostics['backend'] == 'mgkg'
+    assert state.retrieved_questions
+    assert state.project_chains
+    assert state.tg_material
+    assert any(
+        [node['id'] for node in chain] == [first, second]
+        for material in state.tg_material for chain in material['chains']
+    )
+
+    # Session persistence must retain both sources before the next answer arrives.
+    restored = InterviewState.from_dict(state.to_dict())
+    restored.plan = [{'qid': 'q1', 'type': 'project', 'topic': '商户智能体甲',
+                      'text': '工具调用失败时如何恢复？', 'rubric': '说明幂等与恢复边界'}]
+    restored.per_question = {'q1': {'turns': []}}
+    prompt = engine._question_context(restored, 'q1')
+    assert '原始召回题目' in prompt
+    original = next(item for item in restored.retrieved_questions
+                    if item['question'].startswith('智能体工具执行'))
+    assert original['question'] in prompt
+    assert original['canonical_question_id'] in prompt
+    assert 'TG 拷打网络' in prompt
+    assert '历史幂等判断 → 历史故障恢复' in prompt
+    assert first in prompt and second in prompt
+    assert '本项目拷打链' in prompt
+    assert '智能体工具如何重试？' in prompt

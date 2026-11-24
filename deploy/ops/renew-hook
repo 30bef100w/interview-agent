@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd /home/ubuntu/face-agent
+/usr/bin/docker compose exec -T nginx nginx -t
+/usr/bin/docker compose exec -T nginx nginx -s reload

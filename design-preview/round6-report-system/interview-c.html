@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>面试作答 · 方案 C 面试现场式</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="workspace.css" />
+  <link rel="stylesheet" href="interview-variants.css" />
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 8h14M10 3 5 8l5 5" /></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 20.4 20.8 12 3.4 3.6 3.4 10l12 2-12 2v6.4Z" /></symbol>
+</svg>
+
+<div class="iv-page">
+  <header class="iv-top">
+    <a class="iv-back" href="index.html">
+      <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-back" /></svg>
+      工作台
+    </a>
+    <div class="iv-top-mid">
+      <span class="dot-live"></span>
+      后端开发 · 全流程混合面
+      <span class="muted" data-round>第 3 / 8 题</span>
+    </div>
+    <div class="iv-top-right">
+      <span class="iv-timer">18:42</span>
+      <button class="text-btn" type="button">退出</button>
+    </div>
+  </header>
+  <div class="iv-progress"><i data-progress style="width: 25%"></i></div>
+
+  <main class="studio-wrap">
+    <div class="studio">
+      <section class="interviewer">
+        <div class="interviewer-head">
+          <span class="iv-avatar">面</span>
+          <span class="interviewer-name">
+            <b>AI 面试官</b>
+            <span>正在提问 · 项目深挖</span>
+          </span>
+        </div>
+
+        <div class="interviewer-tags">
+          <span class="badge" data-q-no>第 3 题</span>
+          <span class="badge badge-neutral" data-q-topic>项目深挖</span>
+          <span class="badge badge-neutral" data-q-count>03 / 08</span>
+        </div>
+
+        <h1 class="interviewer-q" data-q-text>说说这个幂等校验具体怎么做的？为什么选这个方案，而不是在数据库层加唯一索引？</h1>
+
+        <p class="interviewer-foot">本场题单 8 题 · 目标岗位 后端开发</p>
+      </section>
+
+      <section class="studio-answer">
+        <div class="studio-answer-head">
+          <h2>你的回答</h2>
+          <span data-count>0 字</span>
+        </div>
+        <textarea class="iv-input studio-textarea" data-answer placeholder="先交代场景和请求规模，再讲你的判断和取舍……"></textarea>
+
+        <div class="iv-eval" data-eval hidden>
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+          <span>正在评估你的回答，准备下一问…</span>
+        </div>
+
+        <div class="iv-tools">
+          <div class="iv-tools-left">
+            <button class="iv-mic" type="button" aria-label="语音输入">
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-mic" /></svg>
+            </button>
+            <span>语音输入</span>
+          </div>
+          <button class="btn btn-primary" data-send type="button">
+            <svg class="ic ic-sm ic-fill" viewBox="0 0 24 24"><use href="#i-send" /></svg>
+            提交回答
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="iv-statusbar">
+    <span><b data-answered>已作答 2 题</b> · 共 8 题</span>
+    <span class="iv-saved">草稿已保存</span>
+  </footer>
+</div>
+<script src="interview-variants.js"></script>
+</body>
+</html>

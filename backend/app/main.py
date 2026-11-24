@@ -17,6 +17,7 @@ from app.middleware.trace_middleware import TraceMiddleware
 from app.api import (
     admin,
     auth,
+    daily,
     code,
     feedback,
     feishu,
@@ -87,6 +88,12 @@ async def lifespan(app: FastAPI):
     _validate_settings()
     Base.metadata.create_all(bind=engine)
     ensure_schema()
+    from app.services.interview_operations import release_orphan_operations
+
+    with SessionLocal() as db:
+        released = release_orphan_operations(db)
+        if released:
+            logging.getLogger("app").info("released orphan interview operations: %s", released)
     start_feishu_ws()
     async def recover_loop():
         from app.services.creation_recovery import recover_expired_creations
@@ -126,6 +133,7 @@ if _cors:
     )
 
 app.include_router(auth.router)
+app.include_router(daily.router)
 app.include_router(feedback.router)
 app.include_router(resume.router)
 app.include_router(interview.router)

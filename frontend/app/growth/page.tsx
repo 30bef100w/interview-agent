@@ -218,7 +218,7 @@ export default function GrowthPage() {
     <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-6 py-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">成长档案</h1>
+          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-zinc-900">成长档案</h1>
           <p className="mt-1 max-w-2xl text-sm leading-6 text-zinc-500">
             记录每场独立模拟面试后的能力变化。主路径仍是完整模拟；下方「针对性再练」仅为可选预填，不会自动把历史塞进下一场。
           </p>

@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+curl --fail --silent --show-error --max-time 15 https://deeplyask.online/api/health >/dev/null
+curl --fail --silent --show-error --max-time 15 https://deeplyask.online/ >/dev/null
+docker exec face-agent-postgres-1 sh -c 'pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"' >/dev/null
+test "$(docker exec face-agent-redis-1 redis-cli ping)" = PONG
+openssl x509 -checkend 1209600 -noout \
+  -in /etc/letsencrypt/live/deeplyask.online/fullchain.pem >/dev/null
+if ! find /var/backups/deepask/last-success -mmin -1560 -print | grep -q .; then
+  echo 'No successful backup in the last 26 hours' >&2
+  exit 1
+fi
+used=$(df --output=pcent / | tail -1 | tr -dc '0-9')
+if [ "$used" -ge 85 ]; then echo "disk usage high: $used%" >&2; exit 1; fi

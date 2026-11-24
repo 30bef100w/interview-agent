@@ -1,0 +1,106 @@
+[
+  {
+    "name": "QTrace",
+    "post": "https://tianchi.aliyun.com/forum/postDetail?postId=1096997",
+    "site": "https://qtrace-6ysd733a7kx.qoder.zone/",
+    "screenshot": "qtrace-workspace.png",
+    "category": "优先参考",
+    "note": "题目是主角，场次目录和答疑服从正文。借层级与组织，不照搬全部字号和字体。"
+  },
+  {
+    "name": "追问 · 答辩预演室",
+    "post": "https://tianchi.aliyun.com/forum/postDetail?postId=1092179",
+    "site": "https://followup-defense-room-2u5qpkm1cz6.qoder.zone/",
+    "screenshot": "followup-practice.png",
+    "category": "优先参考",
+    "note": "材料、问题、回答直接形成对照。适合项目深挖，普通题无需常驻半屏简历。"
+  },
+  {
+    "name": "会程 · 组会工作台",
+    "post": "https://tianchi.aliyun.com/forum/postDetail?postId=1092345",
+    "site": "https://huicheng-2u5qpkm1cz6.qoder.zone/",
+    "screenshot": "huicheng-workspace.png",
+    "category": "优先参考",
+    "note": "具体任务概要优先，统计退到辅助位置。保留深问现有左栏，借内容主次。"
+  },
+  {
+    "name": "文献棱镜 PaperPrism",
+    "post": "https://tianchi.aliyun.com/forum/postDetail?postId=1096145",
+    "site": "https://paperprism-46ubrcsjb5n.qoder.zone/",
+    "screenshot": "paperprism-workspace.png",
+    "category": "优先参考",
+    "note": "结果与原文证据并排。可借报告对照，中屏需收起辅助区。"
+  },
+  {
+    "name": "SkillCoach",
+    "post": "https://tianchi.aliyun.com/forum/postDetail?postId=1095498",
+    "site": "https://skillcoach-7ku97kv0b82.qoder.zone/",
+    "screenshot": "skillcoach-feedback.png",
+    "category": "借逻辑",
+    "note": "逐项反馈和下一轮训练形成联系。深色荧光、网格和密集英文不适合深问。"
+  },
+  {
+    "name": "FormulaLens 公式透镜",
+    "post": "https://tianchi.aliyun.com/forum/postDetail?postId=1095000",
+    "site": "https://formula-lens-06im02flerl.qoder.zone/",
+    "screenshot": "formulalens-workspace.png",
+    "category": "借布局",
+    "note": "宽屏用来同时核对文档、公式和校正。深问作答仍应有一个明显主区。"
+  },
+  {
+    "name": "Margin 科研助手",
+    "post": "https://tianchi.aliyun.com/forum/postDetail?postId=1093705",
+    "site": "https://margin-research-copilot-7pzywfi72c7.qoder.zone/",
+    "screenshot": "margin-library.png",
+    "category": "借列表",
+    "note": "实看在线空态，另看帖子有内容书架截图。简历与记录可用规整行列表。"
+  },
+  {
+    "name": "零号审稿人",
+    "post": "https://tianchi.aliyun.com/forum/postDetail?postId=1094364",
+    "site": "https://reviewer-zero-satg5cc7agb.qoder.zone/",
+    "screenshot": "reviewer-zero-workspace.png",
+    "category": "借报告",
+    "note": "先给主结论和关键问题，再放指标和详情。学术印章主题不整套复制。"
+  },
+  {
+    "name": "合同体检",
+    "post": "https://tianchi.aliyun.com/forum/postDetail?postId=1092346",
+    "site": "https://contract-clinic-itjg37zezo7.qoder.zone/",
+    "screenshot": "contract-report.png",
+    "category": "借对照",
+    "note": "目录、原文和解释各有职责。朱砂印章与扫描演出不移植到面试页。"
+  },
+  {
+    "name": "EvoAgent",
+    "post": "https://tianchi.aliyun.com/forum/postDetail?postId=1095671",
+    "site": "https://evoagent-2026-yzyv8zbm0j5.qoder.zone/",
+    "screenshot": "evoagent-workspace.png",
+    "category": "借状态",
+    "note": "历史轨迹、合成样本和真实运行有标记。深问也需要清楚的真实、示例、失败状态。"
+  },
+  {
+    "name": "思脉 MindMesh",
+    "post": "https://tianchi.aliyun.com/forum/postDetail?postId=1096867",
+    "site": "https://mindmesh-workbench-moma5o67a5o.qoder.zone/",
+    "screenshot": "mindmesh-workspace.png",
+    "category": "控制复杂度",
+    "note": "实看首页与案例库。深问无需为展示智能加入节点画布和分叉运行图。"
+  },
+  {
+    "name": "映可 Inko",
+    "post": "https://tianchi.aliyun.com/forum/postDetail?postId=1094279",
+    "site": "https://inko-agent-6q63s21p1yw.qoder.zone/",
+    "screenshot": "inko-web-chat.png",
+    "category": "不借主题",
+    "note": "网页版是星空对话主题，与原生能力描述分开。发光标题和大欢迎区不适合深问。"
+  },
+  {
+    "name": "问底",
+    "post": "https://tianchi.aliyun.com/forum/postDetail?postId=1092053",
+    "site": "https://quaestio-ai-krtzz7phy1t.qoder.zone/",
+    "screenshot": "wendi-reader.png",
+    "category": "借阅读",
+    "note": "实看预置样例阅读。目录和受控正文宽度值得借鉴，居中大问句不必复制。"
+  }
+]

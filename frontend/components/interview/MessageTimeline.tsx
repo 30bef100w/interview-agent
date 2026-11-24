@@ -17,7 +17,7 @@ type Props = {
 };
 
 function kindLabel(kind?: ChatMsg["kind"]) {
-  if (kind === "followup") return "追问";
+
   if (kind === "coding") return "算法";
   if (kind === "hr") return "HR";
   return null;
@@ -47,14 +47,14 @@ export default function MessageTimeline({ messages, ttsAutoPlay, voiceEnabled = 
             className={`flex items-end gap-2 ${m.role === "candidate" ? "justify-end" : "justify-start"}`}
           >
             {m.role === "interviewer" && (
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 to-emerald-600 text-[10px] font-bold text-white shadow-sm">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-600 text-[10px] font-bold text-white shadow-sm">
                 面
               </div>
             )}
             <div
               className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed shadow-sm ${
                 m.role === "candidate"
-                  ? "rounded-br-md bg-gradient-to-br from-sky-600 to-emerald-600 text-white"
+                  ? "rounded-br-md bg-sky-600 text-white"
                   : "rounded-bl-md border border-zinc-200/80 bg-white text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
               }`}
             >

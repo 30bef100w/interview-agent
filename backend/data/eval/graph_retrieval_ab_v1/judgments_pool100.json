@@ -1,0 +1,5174 @@
+[
+  {
+    "pool_id": "0047f73172d829ff",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S7649",
+    "question": "RAG 系统的完整工作流程是怎样的？（离线建库 + 在线检索生成）",
+    "source_file": "2061397201247637633",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "RAG建库和检索生成流程直接可用于客服知识问答。"
+  },
+  {
+    "pool_id": "005be0a03eb16b20",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S3645",
+    "question": "read_file_content 工具支持哪些文件类型？",
+    "source_file": "ai_agents_from_zero/实战项目-深度研搜/13-主智能体搭建与异步执行.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "调研项目文件工具格式支持是相邻工具知识。"
+  },
+  {
+    "pool_id": "00f4ceea72e5c0b7",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S6282",
+    "question": "同一毫秒内机器号大的生成序号小，最后总大小反而大怎么办？雪花算法如何保证全局有序？",
+    "source_file": "28701150493",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "雪花ID全局有序性直接对应唯一ID方案。"
+  },
+  {
+    "pool_id": "013f362306aef22f",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S3249",
+    "question": "谈一下虚函数表的用处",
+    "source_file": "voice_interview_exp/字节跳动后端开发-基础架构实习生面经【已oc】/字节跳动后端开发-基础架构实习生面经【已oc】",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "C++虚函数不是ReactHooks。"
+  },
+  {
+    "pool_id": "01c91c34237f0c1f",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S0581",
+    "question": "ReAct 框架相比传统 CoT 和 Tool Use 有什么优势？",
+    "source_file": "2032388596611691498",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "ReAct与CoT泛范式比较是基础辅助。"
+  },
+  {
+    "pool_id": "01ea85f05b00aa64",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S4543",
+    "question": "Redis 热 key",
+    "source_file": "agent_java_offer/docs/interview_prep/05_项目表达/04_搜索推荐平台/01_核心问答.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "热点key保护可直接用于短链高并发缓存。"
+  },
+  {
+    "pool_id": "0227864b9368c4db",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S5927",
+    "question": "请求量比较大缓存怎么办？",
+    "source_file": "voice_interview_exp/腾讯--TEG1--支付系统后台开发工程师一面面经/腾讯--TEG1--支付系统后台开发工程师一面面经",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "高请求量缓存承压直接对应。"
+  },
+  {
+    "pool_id": "024116027876c657",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S1666",
+    "question": "分库分表：55 亿条如何分片？分片键选自增 ID 还是 short_code？",
+    "source_file": "php_interview_qa/docs/architecture/短链系统设计：唯一短码生成方案的架构权衡.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "短链接分片与short_code设计直接匹配。"
+  },
+  {
+    "pool_id": "03a1d5788182b80a",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S6701",
+    "question": "RAG 的工作原理是什么？请介绍一下工作流程。",
+    "source_file": "2011892440609620590",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确询问RAG完整流程，覆盖检索问答链路。"
+  },
+  {
+    "pool_id": "0442076af177bddc",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S6437",
+    "question": "客服 Agent 的成功率怎么评估？是看 CSAT 还是 deflection rate？",
+    "source_file": "agent_camp/vertical/customer-service.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "客服成功率评估直接检验问题解决与转人工效果。"
+  },
+  {
+    "pool_id": "048d2ae7487c0205",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S7404",
+    "question": "输入到模型的 prompt 由哪些部分组成？哪些部分是必须注入的？",
+    "source_file": "2065731240586745710",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:7416#question",
+        "quote": "你做的 coding agent 和 Claude Code 与 Codex 区别在哪？"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "答案明确编程Agent工具schema、安全策略与审批注入。"
+  },
+  {
+    "pool_id": "04de5122af2276ef",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S6858",
+    "question": "为什么加 Rerank？",
+    "source_file": "2042543469042864972",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "检索重排不涉及指定工具和权限实现。"
+  },
+  {
+    "pool_id": "056bb8648276254a",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S0130",
+    "question": "13.你觉得有哪些方法能增强公司的AI影响力？",
+    "source_file": "aigc_interview_book/开放性问题/AI业务场景问题.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "公司影响力不涉及项目实现。"
+  },
+  {
+    "pool_id": "061c6f1c0e807950",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S0218",
+    "question": "Redis 分布式锁的原理？",
+    "source_file": "684166368",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Redis分布式锁一般原理，未聚焦续期和安全释放。"
+  },
+  {
+    "pool_id": "07b44bf9d9bc86f9",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S6106",
+    "question": "如何实现记忆召回？",
+    "source_file": "2056052651524109554",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "记忆召回一般方法未明确更新冲突。"
+  },
+  {
+    "pool_id": "07f922969cbf631b",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S0566",
+    "question": "ReAct 循环在什么条件下终止？",
+    "source_file": "2013536456132554764",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "ReAct停止条件是相邻Agent控制知识。"
+  },
+  {
+    "pool_id": "08d2ac1cb1a307a0",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S6625",
+    "question": "AWEL 是什么？和 LangChain 的 chain 有什么区别？",
+    "source_file": "2057741084151768011",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "答案确认问数工作流，但主要是编排语言选型。"
+  },
+  {
+    "pool_id": "0985de75e9d329a0",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S7560",
+    "question": "多个 Agent 是否共用一个模型？",
+    "source_file": "2049517180367140326",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "多Agent模型共享是通用架构辅助。"
+  },
+  {
+    "pool_id": "0b79b9b85968d03a",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S3100",
+    "question": "大模型应用中的重任务如何处理？如何设计异步任务编排？",
+    "source_file": "2034775608920642983",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "异步重任务编排不考重排。"
+  },
+  {
+    "pool_id": "0de9ed02d4e25134",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S7452",
+    "question": "能不能用 Skill 替代工具？",
+    "source_file": "2065731240586745710",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:7416#question",
+        "quote": "你做的 coding agent 和 Claude Code 与 Codex 区别在哪？"
+      }
+    ],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "编程场景的Skill与工具边界可辅助客服工具设计。"
+  },
+  {
+    "pool_id": "0e7269776c6a80bb",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S2236",
+    "question": "用户确认机制能被 jailbreak 绕过吗？怎么防？",
+    "source_file": "agent_camp/tools/sandbox.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "用户确认绕过与防护直接对应执行权限。"
+  },
+  {
+    "pool_id": "0e8318a7249582e3",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S6611",
+    "question": "为什么选 DB-GPT，不自研，也不用 Dify？",
+    "source_file": "2057741084151768011",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "答案确认问数场景，但主要考DB-GPT平台选型。"
+  },
+  {
+    "pool_id": "0edb32a44a88bf7a",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S2478",
+    "question": "FastGPT 和 Dify 都能做 RAG，怎么选？",
+    "source_file": "agent_camp/workflow/dify.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG平台选型是辅助。"
+  },
+  {
+    "pool_id": "0ee18f1829a68db4",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S1478",
+    "question": "Kafka 如何保证至少一次、顺序、去重。",
+    "source_file": "agent_java_offer/docs/interview_prep/05_项目表达/06_AIGC内容平台/01_核心问答.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "Kafka消息语义不是Hooks。"
+  },
+  {
+    "pool_id": "0f13929492a17bcc",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S4383",
+    "question": "Redis 场景与穿透/击穿",
+    "source_file": "agent_java_offer/docs/interview_prep/05_项目表达/04_搜索推荐平台/01_核心问答.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "缓存穿透击穿直接匹配高并发保护。"
+  },
+  {
+    "pool_id": "11472404ffa7b6ef",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S8795",
+    "question": "JEP 483: Early Class-File Loading & Linking（提前类加载和链接）",
+    "source_file": "javaguide/docs/java/new-features/java24.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "Java提前类加载特性与短码和缓存无关。"
+  },
+  {
+    "pool_id": "11c5a5622a8a857d",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S7416",
+    "question": "你做的 coding agent 和 Claude Code 与 Codex 区别在哪？",
+    "source_file": "2065731240586745710",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "明确编程Agent产品差异设计。"
+  },
+  {
+    "pool_id": "1213c6ae8674d887",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S5872",
+    "question": "LLM RAG 值得做吗？",
+    "source_file": "2004127366159560905",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG价值讨论是基础辅助。"
+  },
+  {
+    "pool_id": "12145c4222efeaa9",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S0029",
+    "question": "Redis做缓存，怎么用缓存做的优化？",
+    "source_file": "1994498299705710303",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "答案明确热点缓存、旁路缓存和并发一致性，可直接迁移。"
+  },
+  {
+    "pool_id": "1314c694910eda81",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S1997",
+    "question": "如何提升问答准确度？",
+    "source_file": "1994727642969167003",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "答案包含重排，但题干是问答准确度整体优化，非重排专题。"
+  },
+  {
+    "pool_id": "149ca7df8671fa49",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S5416",
+    "question": "MCP 协议相较于 Function Call 的优势？",
+    "source_file": "1998496931626899392",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "MCP与FunctionCall边界是基础辅助。"
+  },
+  {
+    "pool_id": "157961adacac300f",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S7020",
+    "question": "向量数据库部署在哪里？数据是怎么存储的？",
+    "source_file": "2015867200725083830",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:7008#question",
+        "quote": "你们的客服系统用的是什么模型？为什么选这个模型？"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "客服向量库部署与数据存储直接对应知识库实现。"
+  },
+  {
+    "pool_id": "1603fa1e4dfb3766",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S0142",
+    "question": "如何使用Redis来实现分布式锁？",
+    "source_file": "351254893",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Redis锁一般实现，未聚焦超时和安全释放。"
+  },
+  {
+    "pool_id": "1687f758c0c4a3d7",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S2817",
+    "question": "分布式 ID 需要满足哪些要求？",
+    "source_file": "javaguide/docs/distributed-system/distributed-id.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "分布式ID约束直接对应唯一ID设计。"
+  },
+  {
+    "pool_id": "16fbaaa834e1caa2",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S0103",
+    "question": "MySQL:求班级得分表中分数在90分以上的人数占比",
+    "source_file": "83231931",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "SQL统计查询不考锁。"
+  },
+  {
+    "pool_id": "1717ca0160820d94",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S6149",
+    "question": "为什么不直接在原计划上追加，而要重新规划？",
+    "source_file": "2065731240586745710",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:6121#question",
+        "quote": "你做的 coding agent 和 Claude Code 与 Codex 区别在哪？"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "重规划与追加计划的比较可直接迁移到调研任务调整。"
+  },
+  {
+    "pool_id": "17b006200a2d9f8b",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S4756",
+    "question": "Agent体系中Skill、Memory、RAG三大组件分别解决什么核心问题？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/阿里巴巴高频面试题.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Skill记忆RAG边界是基础辅助。"
+  },
+  {
+    "pool_id": "18b6915d86f2f324",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S2478",
+    "question": "FastGPT 和 Dify 都能做 RAG，怎么选？",
+    "source_file": "agent_camp/workflow/dify.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG平台选型属于工程辅助。"
+  },
+  {
+    "pool_id": "18c4ca0de3da712d",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S8459",
+    "question": "PostgreSQL和MySQL的对比有哪些？",
+    "source_file": "2020504176908596450",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "数据库选型不考Redis锁。"
+  },
+  {
+    "pool_id": "19bb25cb58fa1715",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S0696",
+    "question": "RAG 系统的整体架构要怎么优化？",
+    "source_file": "2030949033146062496",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "整体RAG架构优化，非重排专题。"
+  },
+  {
+    "pool_id": "19c2d17303a28f76",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S4719",
+    "question": "缓存穿透和击穿的区别？",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/Java/06-Redis.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "穿透击穿区别直接匹配。"
+  },
+  {
+    "pool_id": "19e399341386c9c7",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S4285",
+    "question": "为什么 type 和 examples 不是直接从配置里来？",
+    "source_file": "ai_agents_from_zero/实战项目-电商问数/8-表与字段信息同步到元数据库.md",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:4285#answer",
+        "quote": "能从系统自动获取的真实信息，就尽量不要让用户手工重复维护"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "答案解释字段类型及示例来自真实数仓，直接用于schema理解。"
+  },
+  {
+    "pool_id": "19f3828393bad055",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S0867",
+    "question": "Redis分布式锁的实现与优缺点",
+    "source_file": "campus_recruitment_questions/读书郎面试题视频讲解/readme.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Redis锁实现与优缺点属于基础辅助。"
+  },
+  {
+    "pool_id": "1a2366190e8a1a7b",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S3021",
+    "question": "错误码文档支撑场景中，如何从全程 RAG（0.74s）优化到 DB 直取（0.010s），实现 78x 提升？",
+    "source_file": "2052879001534869539",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "错误码文档检索改数据库精确查找，直接考文档查询路径优化。"
+  },
+  {
+    "pool_id": "1a3db48eb10fcda4",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S8057",
+    "question": "什么是 RAG？在 Agent 中的应用？",
+    "source_file": "2058501690568053904",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG定义及Agent应用过泛。"
+  },
+  {
+    "pool_id": "1a4b35697074690d",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S1358",
+    "question": "多路召回怎么做权重和评估；",
+    "source_file": "agent_java_offer/docs/interview_prep/05_项目表达/05_大模型应用平台/01_核心问答.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "多路召回权重和评估直接对应结果排序融合。"
+  },
+  {
+    "pool_id": "1a826f43eaf5bfbd",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S5961",
+    "question": "这个项目为什么有用？如果放到企业里，谁会用？成本怎么算？风险在哪里？数据安全怎么处理？怎么规模化部署？",
+    "source_file": "2049517180367140326",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:5729#question",
+        "quote": "智能面试智能体用了什么 Harness？"
+      }
+    ],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "面试Agent价值成本安全部署是同场景辅助，不覆盖指定追问与协作。"
+  },
+  {
+    "pool_id": "1a8e511db861c4ae",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S4710",
+    "question": "其他常考",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/Java/06-Redis.md",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:S4710#answer",
+        "quote": "主从复制：全量同步（RDB + buffer）+ 增量同步（repl_backlog）"
+      },
+      {
+        "locator": "sample.jsonl:S4710#answer",
+        "quote": "哨兵：监控、故障转移、通知"
+      },
+      {
+        "locator": "sample.jsonl:S4710#answer",
+        "quote": "大 key / 热 key 问题"
+      }
+    ],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "答案涵盖Redis复制和集群等泛基础，部分热点内容仅辅助。"
+  },
+  {
+    "pool_id": "1b4e36df86168921",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S8166",
+    "question": "从对话记录中如何自动提取有学习价值的知识信号？",
+    "source_file": "2053516101292667568",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "从对话提取值得保存的知识直接对应写入前筛选。"
+  },
+  {
+    "pool_id": "1b77bf15e5e0f4f5",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S4041",
+    "question": "后续怎么演进？从ChatBI到数据Agent的路径？",
+    "source_file": "2057741084151768011",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "ChatBI演进路线是同场景辅助，未直接考指定实现。"
+  },
+  {
+    "pool_id": "1c2b055e89f6604b",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S0236",
+    "question": "你说 Cache Aside 有毫秒级不一致窗口，如果我的业务不能接受这个窗口，怎么办？",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/Java/课件/0056-cache-3-brothers.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "CacheAside一致性窗口直接对应短链缓存正确性。"
+  },
+  {
+    "pool_id": "1c41944d8a4d6270",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S4502",
+    "question": "Dynamic Workflows 和普通 multi-agent 有什么区别？",
+    "source_file": "agent_camp/industry/anthropic/claude-opus-4-8-dynamic-workflows.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "动态工作流与多Agent区别直接对应协作组织。"
+  },
+  {
+    "pool_id": "1c54ce8fa87c541d",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S5656",
+    "question": "如何为客服和运营两个不同角色设计LLM的Prompt？",
+    "source_file": "1985440236700989009",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "明确考客服角色的Prompt设计。"
+  },
+  {
+    "pool_id": "1d0f514764a79c60",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S8291",
+    "question": "如何设计一个多Agent协作系统？",
+    "source_file": "2028774951369417507",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "多Agent总体设计不考记忆治理。"
+  },
+  {
+    "pool_id": "1e02089e3ded9b30",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S7457",
+    "question": "多 Agent 和单 Agent 的主要区别是什么？",
+    "source_file": "2068378881724256346",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:7493#answer",
+        "quote": "Tech Interviewer 拿到的是 Resume Analyst 输出的「技能缺口 + 面试重点」"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "单多Agent比较且答案明确模拟面试角色分工。"
+  },
+  {
+    "pool_id": "1e9e2d342e9219d0",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S1302",
+    "question": "微调的数据配比，数据来源",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/中科闻歌高频面试题.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "微调数据配比不对应应用层要求。"
+  },
+  {
+    "pool_id": "1f93bf1b77eccec7",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S7337",
+    "question": "用大模型来判断哪些内容最相关，是否可行？",
+    "source_file": "2019474229989516552",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "LLM判断内容相关性可能用于重排，但没有阶段和检索上下文可确认。"
+  },
+  {
+    "pool_id": "2031bdc251b7b0ce",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S0577",
+    "question": "Think、Action、Observation 三步在系统里具体怎么实现的？消息格式是什么结构？",
+    "source_file": "2032388596611691498",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "ReAct消息格式不考记忆治理。"
+  },
+  {
+    "pool_id": "211275d74cb35f02",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S7734",
+    "question": "Harness 怎么设计？有哪些测试集？指标是什么？",
+    "source_file": "2049517180367140326",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Harness测试集评估过泛，只能辅助。"
+  },
+  {
+    "pool_id": "219096165a166abd",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S1913",
+    "question": "为什么用momorepo",
+    "source_file": "campus_recruitment_questions/面经/好未来面经.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "monorepo组织是相邻前端工程辅助。"
+  },
+  {
+    "pool_id": "21e44986bb79ade9",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S1985",
+    "question": "你的 Agent 项目中，任务成功率提升了多少？与人工或脚本相比，效率对比如何？",
+    "source_file": "1957225918016779061",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "任务效率收益不考记忆治理。"
+  },
+  {
+    "pool_id": "22348e746d161de8",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S3891",
+    "question": "销售额有三种口径，模型怎么知道用哪个？",
+    "source_file": "2057741084151768011",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "多种销售额口径直接考指标语义消歧。"
+  },
+  {
+    "pool_id": "22bc999135db075b",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S4370",
+    "question": "RAG 能完全解决幻觉吗？",
+    "source_file": "2030689808020934788",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG幻觉能力边界是基础辅助。"
+  },
+  {
+    "pool_id": "231381d087b9cf90",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S5801",
+    "question": "Harness 是怎么设计的？",
+    "source_file": "2049517180367140326",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:5729#question",
+        "quote": "智能面试智能体用了什么 Harness？"
+      }
+    ],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "Harness设计不考记忆治理。"
+  },
+  {
+    "pool_id": "234b53e5ec2230f8",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S7418",
+    "question": "Linux中的find命令使用大全",
+    "source_file": "aigc_interview_book/计算机基础/操作系统高频知识点.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "Linuxfind命令不是Hooks。"
+  },
+  {
+    "pool_id": "24127d95a12cefdc",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S0293",
+    "question": "RAG系统中经常遇到检索出来的片段（Chunk）互相冲突，Agent该听谁的？",
+    "source_file": "1994727642969167003",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "证据冲突治理是相邻RAG内容，不等于重排。"
+  },
+  {
+    "pool_id": "2541b336e0aca59c",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S1394",
+    "question": "useRequest 是否应该发包？",
+    "source_file": "daily_question/pages/mock/220612.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "useRequest库封装发布是相邻Hooks工程问题。"
+  },
+  {
+    "pool_id": "27e85cd22942ef87",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S2923",
+    "question": "分布式锁如何安全释放？",
+    "source_file": "agent_java_offer/docs/interview_prep/02_后端/02_Redis/01_核心问答.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确考安全释放。"
+  },
+  {
+    "pool_id": "27f48a1ba090bafa",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S4612",
+    "question": "核心内容是什么？",
+    "source_file": "agent_camp/industry/anthropic/code-execution-with-mcp.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "答案明确MCP代码执行和沙箱权限，可直接迁移。"
+  },
+  {
+    "pool_id": "286eb809cd5f67a0",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S1505",
+    "question": "客户 CTO 问你，为什么选你们家的云而不是竞品，你怎么回答？",
+    "source_file": "2022081427286627718",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "云产品商务竞品不考锁。"
+  },
+  {
+    "pool_id": "28c12dd767e9d966",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S8666",
+    "question": "为什么规范文件越写越长，Agent 反而更糊涂？应该如何优化？",
+    "source_file": "2032429109297591459",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Agent规范上下文优化是通用辅助。"
+  },
+  {
+    "pool_id": "292e179834244c82",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S0502",
+    "question": "为什么 cache hit rate 上线后会悄悄下降？怎么监控？",
+    "source_file": "agent_camp/context/caching.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "缓存命中率监控是辅助观测。"
+  },
+  {
+    "pool_id": "29444707fc0457b1",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S2192",
+    "question": "为什么 path traversal 在 LLM Agent 场景比传统 Web 更危险？",
+    "source_file": "agent_camp/tools/sandbox.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "路径穿越风险是相邻安全问题。"
+  },
+  {
+    "pool_id": "29c219c4a12c2b56",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S6479",
+    "question": "Text-to-SQL 在生产里成功率多少？最常见的失败模式是什么？",
+    "source_file": "agent_camp/vertical/data-analysis.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "Text2SQL生产成功率和失败模式直接匹配。"
+  },
+  {
+    "pool_id": "2a6f5148ea1ca718",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S2141",
+    "question": "一个典型具身智能系统如何从指令执行到动作？",
+    "source_file": "aigc_interview_book/具身智能基础/01_具身智能核心基础知识.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "具身动作执行不属于调研报告。"
+  },
+  {
+    "pool_id": "2adac35c952dbca7",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S5817",
+    "question": "DeepSearch 项目的奖励是怎么设计的？",
+    "source_file": "2049517180367140326",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:5817#answer",
+        "quote": "引用质量（引用是否真实、是否支持结论）、工具成功率"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "DeepSearch奖励明确包括引用真实性和报告证据质量。"
+  },
+  {
+    "pool_id": "2afcc35dc1c32c6d",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S4633",
+    "question": "RAG 幻觉治理怎么做",
+    "source_file": "agent_java_offer/docs/interview_prep/05_项目表达/04_搜索推荐平台/01_核心问答.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG幻觉治理是相邻内容。"
+  },
+  {
+    "pool_id": "2b33cbc01ab17cfe",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S0582",
+    "question": "如何用Vue3的Composition API或React Hooks封装可复用的AI状态逻辑（如useChat、useCompletion）？",
+    "source_file": "2032157571897930718",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "可复用AI状态Hooks封装是相邻状态设计，未明确依赖闭包清理。"
+  },
+  {
+    "pool_id": "2b6a22aec98ce3c6",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S8976",
+    "question": "什么是多轮工具调用（Multi-turn Tool Use）？",
+    "source_file": "2025530306627643091",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "多轮工具调用直接对应执行流程。"
+  },
+  {
+    "pool_id": "2b8bbfa9d40e1f43",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S8997",
+    "question": "Agent 项目中状态怎么保存？",
+    "source_file": "2042543469042864972",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Agent状态持久化是相邻工程。"
+  },
+  {
+    "pool_id": "2bd082fdb418316c",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S3531",
+    "question": "如何使用意图识别组合多个工作流？",
+    "source_file": "1927013827951714787",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "意图识别工作流组合是相邻编排知识。"
+  },
+  {
+    "pool_id": "2e0ce212ed0ed2fe",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S0421",
+    "question": "Native RAG 的主要步骤有哪些？",
+    "source_file": "1959613387756504671",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确要求描述RAG步骤。"
+  },
+  {
+    "pool_id": "2ff29427d75b2a58",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S5600",
+    "question": "Agent里有哪些可以缓存的内容？",
+    "source_file": "2060274124220584905",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "Agent可缓存内容不对应短码业务缓存。"
+  },
+  {
+    "pool_id": "30cacd2596d7b3b0",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S5149",
+    "question": "最后给一个学习顺序？",
+    "source_file": "javaguide/docs/roadmap/full-stack-roadmap.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "学习路线不是Hooks实现。"
+  },
+  {
+    "pool_id": "315e63638011df20",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S1552",
+    "question": "TopK、相似度阈值、chunk size 怎么调？",
+    "source_file": "agent_camp/rag/rag-selection-interview.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "检索参数和分块调优直接用于客服知识库。"
+  },
+  {
+    "pool_id": "31c63ec36819510c",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S7091",
+    "question": "Agent 如何拆分任务、选择下一步行动？",
+    "source_file": "2060371899364925588",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "任务拆分与下一步选择直接对应调研规划。"
+  },
+  {
+    "pool_id": "31ca58bd21063501",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S7032",
+    "question": "你们项目里为了提升准确性和性能做了哪些措施？",
+    "source_file": "2015867200725083830",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:7008#question",
+        "quote": "你们的客服系统用的是什么模型？为什么选这个模型？"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "上下文确认客服项目的准确性和性能优化。"
+  },
+  {
+    "pool_id": "328427abffd2e84e",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S8532",
+    "question": "介绍项目？项目的难点和痛点？说一说你在这个项目中你发挥的作用？什么引起而不同？",
+    "source_file": "701739262",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "项目指代缺少Redis锁上下文。"
+  },
+  {
+    "pool_id": "32ee2174dd579a6b",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S1897",
+    "question": "约定命名规范",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/Java/课件/0065-springboot-autoconfig.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "Spring自动配置命名规范无关。"
+  },
+  {
+    "pool_id": "353d1ca69b2de00f",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S2721",
+    "question": "采用分库分表性能提升了多少知道吗？",
+    "source_file": "540679702",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "分库分表收益是相邻数据库性能。"
+  },
+  {
+    "pool_id": "35add13b20d45657",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S6128",
+    "question": "上下文压缩是怎么做的？",
+    "source_file": "2065731240586745710",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:6121#question",
+        "quote": "你做的 coding agent 和 Claude Code 与 Codex 区别在哪？"
+      }
+    ],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "编程Agent上下文压缩是通用辅助。"
+  },
+  {
+    "pool_id": "36075ea8abd66cfb",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S0215",
+    "question": "HTTP 响应码除了 200、404 还有哪些？表示什么含义？",
+    "source_file": "381376287",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "HTTP状态码不对应指定缓存和库存实现。"
+  },
+  {
+    "pool_id": "3647f54e5b9fb75c",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S0205",
+    "question": "可以介绍一下用 Redis 实现高可用集群的模式吗？这种模式如何支持 Redis 分布式锁？",
+    "source_file": "1894057516251447612",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "高可用集群支持分布式锁属于相邻可靠性原理。"
+  },
+  {
+    "pool_id": "36ae9519c56116ac",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S2554",
+    "question": "高并发锁：秒杀 / 超卖 / 幂等 / 限流",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/README.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "材料明确覆盖秒杀、超卖、幂等和限流。"
+  },
+  {
+    "pool_id": "37094f510bdf9fd8",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S0735",
+    "question": "main.py 的作用是什么？",
+    "source_file": "ai_agents_from_zero/实战项目-电商问数/16-查询接口实现与依赖组装.md",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:735#source_file",
+        "quote": "ai_agents_from_zero/实战项目-电商问数/16-查询接口实现与依赖组装.md"
+      }
+    ],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "来源确认问数，但main.py仅是通用FastAPI组装。"
+  },
+  {
+    "pool_id": "375477af7fbe2abc",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S4700",
+    "question": "针对excel表格, rag召回质量不好, 有什么好的改进方法?",
+    "source_file": "agent_java_offer/docs/interview_prep/05_项目表达/04_搜索推荐平台/01_核心问答.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "表格召回质量优化未聚焦重排。"
+  },
+  {
+    "pool_id": "3a64860d5bcda0a4",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S3136",
+    "question": "向量数据库检索出来的历史信息，如果语义相关但时间太久，能直接用吗？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/快手高频面试题.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "旧历史信息时效处理直接匹配。"
+  },
+  {
+    "pool_id": "3ab5bcffb1ef924d",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S0206",
+    "question": "数据不一致和死锁问题怎么解决？",
+    "source_file": "1986767254763889906",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "答案为Java原子性和死锁处理，属于相邻并发基础。"
+  },
+  {
+    "pool_id": "3babc0bcaf6fcfbd",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S6720",
+    "question": "Agent Memory 项目中上下文窗口是怎么被撑爆的,你是怎么做压缩的?",
+    "source_file": "2041316824831317415",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "记忆项目上下文压缩是辅助。"
+  },
+  {
+    "pool_id": "3bc7c3d4dfb41334",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S5706",
+    "question": "什么时候必须用多 Agent？什么时候单 Agent 反而更好？",
+    "source_file": "agent_camp/multi-agent/patterns.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "多Agent不是ReactHooks。"
+  },
+  {
+    "pool_id": "3cb1c7abfffed51b",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S4691",
+    "question": "高并发智能搜索服务如何做缓存、队列、监控和降级",
+    "source_file": "agent_java_offer/docs/interview_prep/05_项目表达/04_搜索推荐平台/01_核心问答.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "搜索系统整体缓存队列方案可辅助，未聚焦跳转和ID。"
+  },
+  {
+    "pool_id": "3d34664d81f21da9",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S8792",
+    "question": "介绍一下你做大模型 RAG 的实习项目。",
+    "source_file": "20054884193",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG实习介绍缺少具体实现内容，只有领域相关。"
+  },
+  {
+    "pool_id": "3da773e568133cb9",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S7464",
+    "question": "工具调用时模型用了几次？Skill 用了几次？",
+    "source_file": "2065731240586745710",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:7416#question",
+        "quote": "你做的 coding agent 和 Claude Code 与 Codex 区别在哪？"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "答案明确读代码、写接口、测试、修bug的工具调用链路。"
+  },
+  {
+    "pool_id": "3deea0300d9c8344",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S5825",
+    "question": "你的项目用什么显卡、跑了几天？",
+    "source_file": "2049517180367140326",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:5729#question",
+        "quote": "智能面试智能体用了什么 Harness？"
+      }
+    ],
+    "grade": 0,
+    "scene_match": 1,
+    "reason": "面试Agent训练硬件时长不对应应用层要求。"
+  },
+  {
+    "pool_id": "3e54d3ff72aea587",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S0700",
+    "question": "LLM 网关中的语义缓存是如何实现的？与普通缓存的区别是什么？",
+    "source_file": "2063916355716437702",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "LLM语义缓存不是短链键值缓存。"
+  },
+  {
+    "pool_id": "3ef1a3862cb3e4a3",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S3409",
+    "question": "分布式id算法了解吗？(回答了个Raft）",
+    "source_file": "voice_interview_exp/字节跳动国际化电商日常实习面经汇总（一二三四面 已OC）/字节跳动国际化电商日常实习面经汇总（一二三四面 已OC）",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "分布式ID算法直接对应唯一ID方案。"
+  },
+  {
+    "pool_id": "3f0ddb4e875fde16",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S7886",
+    "question": "Agent 如何避免把错误经验固化为长期知识？",
+    "source_file": "aigc_interview_book/AI Agent基础/09_自进化Agent与多平台运行时高频考点.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "防止错误经验长期固化直接对应写入治理。"
+  },
+  {
+    "pool_id": "3f4f2c49648c691f",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S0362",
+    "question": "国内几个 Agent 平台有什么区别和特点?",
+    "source_file": "2000544119890657315",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Agent平台选型是辅助。"
+  },
+  {
+    "pool_id": "40c217969b5e7380",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S1347",
+    "question": "数据返回的查询top",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/中科闻歌高频面试题.md",
+    "context_refs": [
+      {
+        "locator": "/Users/xuyongqi/Desktop/knowledge_base.zip!/knowledge_base/questions_dedup.jsonl:11017#question",
+        "quote": "Embedding用的什么模型，是分块Embedding吗"
+      },
+      {
+        "locator": "/Users/xuyongqi/Desktop/knowledge_base.zip!/knowledge_base/questions_dedup.jsonl:11018#question",
+        "quote": "数据怎么分块"
+      }
+    ],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "上下文为embedding分块和查询返回，不对应工具权限。"
+  },
+  {
+    "pool_id": "40dc00d040063960",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S7412",
+    "question": "Linux系统和Windows系统的区别？",
+    "source_file": "aigc_interview_book/计算机基础/操作系统高频知识点.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "操作系统差异不是Hooks。"
+  },
+  {
+    "pool_id": "4271eb4225605a3f",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S0461",
+    "question": "LLM 和 Agent 有什么区别？",
+    "source_file": "2072428919635105604",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "LLM和Agent区别是基础辅助。"
+  },
+  {
+    "pool_id": "42883faa71d04793",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S6858",
+    "question": "为什么加 Rerank？",
+    "source_file": "2042543469042864972",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确考加入Rerank的原因。"
+  },
+  {
+    "pool_id": "428c846bd367f9dd",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S2416",
+    "question": "2.拷打项目:针对长短期记忆，讲讲你是如何设计记忆的提取、压缩与冲突更新机制的？如果检测到用户存在极端情绪，你的Agent如何在不中断对话流的前提下进行干预？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/字节跳动高频面试题.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确考记忆提取、压缩及冲突更新。"
+  },
+  {
+    "pool_id": "430018245fe14020",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S1632",
+    "question": "请介绍字符串与高级数据结构在AI工程中的应用。",
+    "source_file": "aigc_interview_book/数据结构&算法基础/readme.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "字符串数据结构通用应用不对应知识库链路。"
+  },
+  {
+    "pool_id": "43fa33367fafc700",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S1313",
+    "question": "skills / MCP / RAG 各自解决什么问题；",
+    "source_file": "agent_java_offer/docs/interview_prep/05_项目表达/05_大模型应用平台/01_核心问答.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "技术边界比较是辅助基础，未具体考察文档、检索、引用或权限。"
+  },
+  {
+    "pool_id": "448c3dd95c17127a",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S8231",
+    "question": "多Agent如何共享上下文？",
+    "source_file": "2051969819885549035",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "多Agent上下文共享直接对应协作。"
+  },
+  {
+    "pool_id": "4558e362d41fc1a0",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S7361",
+    "question": "LLM 是如何实现 Function Calling 的？底层原理是什么？",
+    "source_file": "2065467369087039200",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "FunctionCalling底层实现直接对应业务工具调用。"
+  },
+  {
+    "pool_id": "45797680f834f5d6",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S0700",
+    "question": "LLM 网关中的语义缓存是如何实现的？与普通缓存的区别是什么？",
+    "source_file": "2063916355716437702",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "LLM语义缓存与优惠券库存缓存语义不同。"
+  },
+  {
+    "pool_id": "45ebf904fc49937f",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S7835",
+    "question": "后端岗 JD 没写 AI，为什么面试仍在考察 RAG / Agent 能力？",
+    "source_file": "2061397201247637633",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "岗位面试趋势不是平台实现。"
+  },
+  {
+    "pool_id": "46565f8124d592d6",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S6402",
+    "question": "编程 Agent 在生产里最常见的失败模式是什么？怎么缓解？",
+    "source_file": "agent_camp/vertical/coding-agent.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "编程Agent生产失败和缓解直接匹配。"
+  },
+  {
+    "pool_id": "46f2f76eb10d3092",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S0357",
+    "question": "企业数据智能体落地时通常会遇到哪些核心问题？",
+    "source_file": "2056842840961972096",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "答案明确表结构、口径、SQL越权和可复查。"
+  },
+  {
+    "pool_id": "49497cf4567fdcbc",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S8996",
+    "question": "为什么 RAG 能抑制幻觉？",
+    "source_file": "2025530306627643091",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG抑制幻觉动机是基础辅助。"
+  },
+  {
+    "pool_id": "49c5f24474a0a6e1",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S0038",
+    "question": "Redis 分布式锁如何实现，使用什么命令？",
+    "source_file": "472907070",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Redis锁命令和实现属于基础辅助。"
+  },
+  {
+    "pool_id": "4a268c4a6950b2fc",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S5656",
+    "question": "如何为客服和运营两个不同角色设计LLM的Prompt？",
+    "source_file": "1985440236700989009",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "客服运营角色Prompt不是问数实现。"
+  },
+  {
+    "pool_id": "4a34de2044fed1de",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S3356",
+    "question": "长期记忆可以按需检索召回，具体在什么情况下需要检索？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/月之暗面高频面试题.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "记忆检索触发时机是相邻记忆基础。"
+  },
+  {
+    "pool_id": "4ab6b8ecb3bd4c96",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S0168",
+    "question": "数据库号段模式如何生成分布式 ID？",
+    "source_file": "javaguide/docs/distributed-system/distributed-id.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "数据库号段直接对应短码ID生成。"
+  },
+  {
+    "pool_id": "4b5934217f766a91",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S4033",
+    "question": "短链系统：生成、冲突、跳转链路",
+    "source_file": "agent_java_offer/docs/interview_prep/03_系统设计/06_增长与邀请码系统/01_核心问答.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "明确覆盖短码生成、碰撞和跳转。"
+  },
+  {
+    "pool_id": "4b9a6a2a1c2cf204",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S0294",
+    "question": "如何设计一个基于RAG的AI面试系统？",
+    "source_file": "1971540523425732447",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "AI面试RAG属于不同业务，只有知识问答可借鉴。"
+  },
+  {
+    "pool_id": "4c432a1ce68943db",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S1366",
+    "question": "超卖防护：选了最终一致，库存扣减如何做到不超卖？",
+    "source_file": "php_interview_qa/docs/architecture/单体拆分微服务后的分布式事务选型.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "库存超卖和一致性直接匹配。"
+  },
+  {
+    "pool_id": "4c6e26d6b0e3dfdd",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S1026",
+    "question": "系统的整体工作流 / 执行范式是如何设计的？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/vivo高频面试题.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "工作流指代不清且答案为通用套话，只能辅助。"
+  },
+  {
+    "pool_id": "4cb0a5818dba8ce4",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S6677",
+    "question": "什么是 RAG？",
+    "source_file": "2011892440609620590",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG定义是基础辅助。"
+  },
+  {
+    "pool_id": "4d4b06d2560bb104",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S4061",
+    "question": "你们做 Agent 踩过什么坑？怎么解决的？",
+    "source_file": "2032429109297591459",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Agent踩坑泛题只能辅助，未明确治理。"
+  },
+  {
+    "pool_id": "4d8b0e96d3e3c64e",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S5513",
+    "question": "你在实际项目中是如何使用 Function Calling 或构建 Agent 技能的？具体接入了哪些工具？",
+    "source_file": "2017792209949312647",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "Function Calling工具接入直接适用于业务工具调用。"
+  },
+  {
+    "pool_id": "4d9485cffe805cf6",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S5976",
+    "question": "在 Agent 的设计中，\"规划能力\"至关重要。请谈谈目前有哪些主流方法可以赋予 LLM 规划能力？（例如 CoT, ToT, GoT 等）",
+    "source_file": "2015923261037356436",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "LLM规划方法直接对应任务规划。"
+  },
+  {
+    "pool_id": "4db7a6239b09bf5d",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S4053",
+    "question": "如果让我设计一个邀请码系统，我会先把它当成一个增长中台能力，而不是单次活动接口。因为它后面可能会服务注册拉新、交易返佣、活动裂变等多个场景。所以我会把核心链路拆成五段：邀请码生成、邀请码下发、邀请码验证、邀请关系绑定、邀请奖励发放。这里我会坚持一个原则：绑定关系必须强一致，奖励发放可以最终一致，这样既能保证业务正确性，也能把高并发压力拆开。",
+    "source_file": "agent_java_offer/docs/interview_prep/03_系统设计/06_增长与邀请码系统/01_核心问答.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "邀请码系统包含生成但主要是增长链路，属于相邻项目。"
+  },
+  {
+    "pool_id": "4e5df1759d9211ad",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S8019",
+    "question": "你们要的线上 GC 问题案例来啦 - 编了个程 - 2021",
+    "source_file": "javaguide/docs/java/jvm/jvm-in-action.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "GC案例不涉及指定ID或缓存实现。"
+  },
+  {
+    "pool_id": "4ec654e6c173e044",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S2530",
+    "question": "混合检索之后为什么还要Rerank？",
+    "source_file": "2043062286747685961",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确考混合检索之后的重排。"
+  },
+  {
+    "pool_id": "4f1d19d0c6efbae9",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S2239",
+    "question": "Agent（智能体）到底是什么、适合解决什么问题，以及它与 Tool、Function Calling、RAG、MCP 的关系？",
+    "source_file": "ai_agents_from_zero/21-Agent智能体.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Agent与其他组件关系总览过泛。"
+  },
+  {
+    "pool_id": "503065af16ea952d",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S4586",
+    "question": "如何避免模型回复过度依赖检索到的外部知识，导致回答生硬、缺乏共情能力，提升对话自然度？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/阿里巴巴高频面试题.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "共情与对话自然度不考重排。"
+  },
+  {
+    "pool_id": "503e9b8a0c415cbd",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S2432",
+    "question": "现在再让你设计 text2sql 你会怎么做？（replan）",
+    "source_file": "1928735725647562675",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "Text2SQL重新设计直接匹配。"
+  },
+  {
+    "pool_id": "512d6ec4b6069996",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S4145",
+    "question": "WebSocket 负责实时推送的流程是怎样的？",
+    "source_file": "ai_agents_from_zero/实战项目-深度研搜/8-项目总览与工程初始化.md",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:4145#answer",
+        "quote": "前端用 thread_id 建立 WebSocket 连接"
+      }
+    ],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "调研项目WebSocket推送是同场景工程辅助。"
+  },
+  {
+    "pool_id": "5165f375ccff490f",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S8527",
+    "question": "最近这几年很火的 GraalVM 是什么？和 HotSpot 相比有什么优势和劣势？",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/Java/课件/0030-jvm-overview.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "GraalVM选型不涉及指定实现。"
+  },
+  {
+    "pool_id": "51c159334633f8e6",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S5489",
+    "question": "聊一下你在腾讯的实习项目。",
+    "source_file": "423120827",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "实习项目指代缺少锁上下文。"
+  },
+  {
+    "pool_id": "531050abd9c453df",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S7700",
+    "question": "记忆检索有哪些主流策略？",
+    "source_file": "aigc_interview_book/AI Agent基础/05_Agent记忆与上下文工程高频考点.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "记忆检索策略未聚焦冲突与更新。"
+  },
+  {
+    "pool_id": "5390d0d05dd22719",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S6001",
+    "question": "Agent 的长期记忆是如何实现的？",
+    "source_file": "2065524726974485232",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "长期记忆实现直接匹配。"
+  },
+  {
+    "pool_id": "539ecef62335bf0c",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S3565",
+    "question": "为什么主智能体需要文件类工具？",
+    "source_file": "ai_agents_from_zero/实战项目-深度研搜/13-主智能体搭建与异步执行.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "答案明确上传资料与报告Markdown/PDF交付工具。"
+  },
+  {
+    "pool_id": "53c439c387a58804",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S1437",
+    "question": "Qwen2.5 vl架构",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/中科闻歌高频面试题.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "视觉模型架构不对应工具执行。"
+  },
+  {
+    "pool_id": "5420499fc58c1a6b",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S1257",
+    "question": "系统推理延迟（首 Token 延迟）大概多少？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/vivo高频面试题.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "首Token延迟属于通用性能辅助。"
+  },
+  {
+    "pool_id": "551d139cf62cdc5a",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S0663",
+    "question": "在Agent系统架构中，RAG检索获取的外部知识，是如何精准输入给模型，同时避免无关知识对模型输出产生干扰的？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/阿里巴巴高频面试题.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "检索知识注入和干扰治理是相邻上下文问题。"
+  },
+  {
+    "pool_id": "552326daebbb8739",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S0440",
+    "question": "什么是 PV 和 PVC？两者关系？",
+    "source_file": "2033814202603795448",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "Kubernetes存储卷不考锁。"
+  },
+  {
+    "pool_id": "55575439dd38a660",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S2201",
+    "question": "在 Re-rank（重排序）环节，你如何设计一个轻量级的交叉编码器（Cross-encoder）来过滤那些看起来相关但实际无用的“检索噪声”？",
+    "source_file": "2042987288578224801",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确考CrossEncoder重排去噪。"
+  },
+  {
+    "pool_id": "555ebcb585dbf20b",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S4255",
+    "question": "为什么要做成“配置驱动”？",
+    "source_file": "ai_agents_from_zero/实战项目-电商问数/7-元数据知识库总览与构建入口.md",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:4255#answer",
+        "quote": "脚本负责“怎么做”、配置负责“做哪些内容”"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "答案解释问数表范围和字段暴露的配置治理。"
+  },
+  {
+    "pool_id": "569ae2befdde245d",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S3521",
+    "question": "如何构建统计分析 Agent？",
+    "source_file": "1927013827951714787",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "统计分析Agent是相邻数据应用。"
+  },
+  {
+    "pool_id": "57f767ac2790c872",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S7548",
+    "question": "项目是不是只是 Agent 应用？",
+    "source_file": "2049517180367140326",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "项目指代缺失，答案为空，无法判断考点。"
+  },
+  {
+    "pool_id": "582e175dccd9577a",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S3973",
+    "question": "如何设计一个信息流系统（朋友圈/微博首页）？",
+    "source_file": "agent_java_offer/docs/interview_prep/03_系统设计/04_搜索推荐与聊天/01_核心问答.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "信息流产品总体设计不对应商户优惠券系统。"
+  },
+  {
+    "pool_id": "58ad0828ccf31b77",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S7626",
+    "question": "为什么要拆这么多 Agent？一个模型不也能做吗？",
+    "source_file": "2049517180367140326",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "多Agent拆分设计直接匹配。"
+  },
+  {
+    "pool_id": "58db3ad109bc2ab8",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S6604",
+    "question": "介绍一下你这个 AI 项目？",
+    "source_file": "2057741084151768011",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "答案明确问数元数据、SQL校验和权限链路。"
+  },
+  {
+    "pool_id": "5a109d917dd8d021",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S0194",
+    "question": "Redis 分布式锁如何实现？用什么命令？",
+    "source_file": "472907070",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Redis锁命令和实现属于基础辅助。"
+  },
+  {
+    "pool_id": "5a88761d6230d745",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S0439",
+    "question": "你的 RAG 系统中使用了向量数据库，底层的索引算法选的是什么，为什么？",
+    "source_file": "2002377099198083115",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG向量索引是相邻检索基础，不直接考schema和SQL。"
+  },
+  {
+    "pool_id": "5b55a9d3f0e2258f",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S6407",
+    "question": "针对通用的 RAG，你觉得还有哪些改进点？",
+    "source_file": "1904226143072159397",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "RAG改进直接用于客服知识检索。"
+  },
+  {
+    "pool_id": "5dc48bf25b9c9c48",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S0421",
+    "question": "Native RAG 的主要步骤有哪些？",
+    "source_file": "1959613387756504671",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "一般RAG流程不是记忆治理。"
+  },
+  {
+    "pool_id": "5df087f8590367c5",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S1090",
+    "question": "SFT 的训练目标是什么？数据集如何构建？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/vivo高频面试题.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "SFT训练目标不是应用层要求。"
+  },
+  {
+    "pool_id": "5e3106cad62eba8a",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S0337",
+    "question": "普通工具和子智能体的选择边界是什么？",
+    "source_file": "ai_agents_from_zero/实战项目-深度研搜/3-子智能体进阶与异步执行.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "工具与子Agent边界直接涉及调用组织。"
+  },
+  {
+    "pool_id": "5e4d7986c22f232d",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S8291",
+    "question": "如何设计一个多Agent协作系统？",
+    "source_file": "2028774951369417507",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "多Agent协作系统设计直接匹配。"
+  },
+  {
+    "pool_id": "5e55118fb13682b0",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S1364",
+    "question": "封装 hooks 时，react-query 和 swr 有什么区别？",
+    "source_file": "daily_question/pages/mock/220612.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "react-query与swr库比较是相邻Hooks基础。"
+  },
+  {
+    "pool_id": "5ef45f17195e731b",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S7044",
+    "question": "如果用现有的云端模型，你们如何确保数据安全性？",
+    "source_file": "2015867200725083830",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:7008#question",
+        "quote": "你们的客服系统用的是什么模型？为什么选这个模型？"
+      }
+    ],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "客服云模型数据安全是同场景辅助治理。"
+  },
+  {
+    "pool_id": "5f97ccd1228298c2",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S0597",
+    "question": "如何用 LangGraph 构建 ReAct 智能体，把一次大模型调用升级成会自主联网查资料的 AI Agent？",
+    "source_file": "2073045631388628125",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "LangGraph联网ReAct实现不考记忆治理。"
+  },
+  {
+    "pool_id": "5fc621ce766a6fe4",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S4882",
+    "question": "多 Agent 系统为什么会放大 containment 难度？",
+    "source_file": "agent_camp/industry/anthropic/how-we-contain-claude.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "多Agent隔离安全是协作治理辅助。"
+  },
+  {
+    "pool_id": "6019cf22e06f0d4b",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S1973",
+    "question": "怎么测试 LLM 是否能正确使用你的工具？单元测试够吗？",
+    "source_file": "agent_camp/tools/custom-tools.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "工具正确使用测试直接对应调用可靠性。"
+  },
+  {
+    "pool_id": "60ea58c03b65969d",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S0044",
+    "question": "Agent 项目中，如何解决 prompt 膨胀和文件反复读取的问题？",
+    "source_file": "2042056307520295309",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Prompt膨胀与重复读文件是辅助工程。"
+  },
+  {
+    "pool_id": "617cffa333e6ddc7",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S1351",
+    "question": "补偿事务：库存已扣但支付失败，如何触发反向 Saga 回补库存？",
+    "source_file": "php_interview_qa/docs/architecture/单体拆分微服务后的分布式事务选型.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "支付失败库存补偿直接匹配。"
+  },
+  {
+    "pool_id": "618d9b7f4e79b886",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S1381",
+    "question": "幂等保障：消息队列 at-least-once 投递，库存服务如何防止重复扣减？",
+    "source_file": "php_interview_qa/docs/architecture/单体拆分微服务后的分布式事务选型.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "库存重复扣减幂等直接对应防超卖。"
+  },
+  {
+    "pool_id": "61f2fe9ec5782e67",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S6893",
+    "question": "滑动窗口和令牌桶相比有什么缺点？用 Redis 的什么数据结构实现？",
+    "source_file": "1995634423647995797",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Redis限流算法比较可辅助高并发，非指定核心链路。"
+  },
+  {
+    "pool_id": "61f4fcf214c80eb2",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S8375",
+    "question": "RAG 中的文档切分策略有哪些？切分策略会如何影响检索效果？",
+    "source_file": "1962941558333632556",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "文档切分及检索效果直接匹配。"
+  },
+  {
+    "pool_id": "62624bd7fe332157",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S7600",
+    "question": "Redis缓存击穿、穿透、雪崩及其解决方法",
+    "source_file": "voice_interview_exp/腾讯一面面经（二）/腾讯一面面经",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "Redis缓存故障保护直接匹配。"
+  },
+  {
+    "pool_id": "626286266f4696c2",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S6078",
+    "question": "如何设计一个合理的 Memory 架构？",
+    "source_file": "2056052651524109554",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "Memory架构直接匹配。"
+  },
+  {
+    "pool_id": "62776c611e9088dd",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S7103",
+    "question": "面对海量外部知识、历史状态和业务数据，Agent 如何准确找到当前最需要的信息？",
+    "source_file": "2060371899364925588",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "按任务准确检索外部知识直接覆盖知识问答。"
+  },
+  {
+    "pool_id": "636133b3990cf95f",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S0390",
+    "question": "如何在 RAGFlow 页面添加通义千问模型供应商？",
+    "source_file": "ai_agents_from_zero/实战项目-深度研搜/12-RAGFlow子智能体与知识库准备.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAGFlow供应商配置是部署辅助，未直接考核心检索和文档能力。"
+  },
+  {
+    "pool_id": "6395fb857a57c1e6",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S1602",
+    "question": "请介绍数据结构与算法基础在AI工程中的整体地图。",
+    "source_file": "aigc_interview_book/数据结构&算法基础/readme.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "算法知识地图不对应编程助手执行实现。"
+  },
+  {
+    "pool_id": "639b549611c9f457",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S6646",
+    "question": "多表 join 准确率低怎么优化？",
+    "source_file": "2057741084151768011",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "多表join生成准确率直接对应SQL正确性。"
+  },
+  {
+    "pool_id": "63c432c034d0c684",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S6556",
+    "question": "Deep Research 在哪些场景明显比普通搜索强？哪些场景反而更糟？",
+    "source_file": "agent_camp/vertical/deep-research.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "DeepResearch与搜索的适用边界直接对应调研方法。"
+  },
+  {
+    "pool_id": "652bd0d150c46ef8",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S5513",
+    "question": "你在实际项目中是如何使用 Function Calling 或构建 Agent 技能的？具体接入了哪些工具？",
+    "source_file": "2017792209949312647",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "FunctionCalling接入是通用辅助。"
+  },
+  {
+    "pool_id": "66f9385c2f3916c6",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S4033",
+    "question": "短链系统：生成、冲突、跳转链路",
+    "source_file": "agent_java_offer/docs/interview_prep/03_系统设计/06_增长与邀请码系统/01_核心问答.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "短码生成和跳转不是优惠券业务需求。"
+  },
+  {
+    "pool_id": "67dbeae0ba0e4546",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S8033",
+    "question": "Agent 的记忆系统如何设计？",
+    "source_file": "2058501690568053904",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "Agent记忆设计直接匹配。"
+  },
+  {
+    "pool_id": "68a0f8481ee5dd44",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S4335",
+    "question": "Meta Repository 和 Mapper 到底负责什么？",
+    "source_file": "ai_agents_from_zero/实战项目-电商问数/8-表与字段信息同步到元数据库.md",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:4335#answer",
+        "quote": "整条写库链路是"
+      }
+    ],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "元数据库实体映射实现是工程辅助，未直接考语义或生成正确性。"
+  },
+  {
+    "pool_id": "6a22df7a3da3a622",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S6127",
+    "question": "为什么大模型需要外挂(向量)知识库？",
+    "source_file": "681436465",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "外部知识库动机是基础辅助。"
+  },
+  {
+    "pool_id": "6c118abac049b567",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S8004",
+    "question": "你之前的实习经历都是在媒体,那你为什么选择腾讯呢?",
+    "source_file": "36030361",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "选择雇主的动机不是技术题。"
+  },
+  {
+    "pool_id": "6c2debfc4e074d7b",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S6660",
+    "question": "考虑过微调吗？什么时候该微调？",
+    "source_file": "2057741084151768011",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "微调时机题缺少问数上下文，只能作为通用模型辅助。"
+  },
+  {
+    "pool_id": "6c66e0d6951a2860",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S1542",
+    "question": "11.如何保持数据持续稳定的支持业务？",
+    "source_file": "aigc_interview_book/开放性问题/AI业务场景问题.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "业务数据质量治理是相邻辅助，未明确问数语义。"
+  },
+  {
+    "pool_id": "6d08726fe777ab33",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S0033",
+    "question": "怎么做能使得查询不需要3次io？",
+    "source_file": "655572324",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "答案为数据库索引节点缓存，只能辅助理解IO优化。"
+  },
+  {
+    "pool_id": "6f98031352a8ad74",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S3117",
+    "question": "用 Nacos 做降级开关时要注意什么？",
+    "source_file": "javaguide/docs/high-availability/fallback-and-circuit-breaker.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "服务降级开关是高可用工程辅助。"
+  },
+  {
+    "pool_id": "706b8c8d919f20fa",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S0086",
+    "question": "Agent 工具调用为什么需要超时控制？",
+    "source_file": "2036463028460328241",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "通用工具超时控制是可靠性辅助。"
+  },
+  {
+    "pool_id": "70dc64cb15afe803",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S5266",
+    "question": "多个 Codex 并行工作时，如何避免互相覆盖？",
+    "source_file": "agent_camp/industry/openai/open-source-codex-orchestration-symphony.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "多个Agent并行避免覆盖的方法可直接迁移到协作状态。"
+  },
+  {
+    "pool_id": "7173dafae046d6d3",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S0299",
+    "question": "RAG 整体工作流程是怎样的？",
+    "source_file": "2037155651323941660",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG整体流程不是重排专题。"
+  },
+  {
+    "pool_id": "72281c7c90596712",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S4376",
+    "question": "知识检索如何提升回答正确率？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/阿里巴巴高频面试题.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "检索提升正确率整体问题，答案含重排但题干不聚焦。"
+  },
+  {
+    "pool_id": "7290a1f8518a3fcb",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S3642",
+    "question": "一个 coding harness 至少要有什么？",
+    "source_file": "agent_camp/engineering/harness.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "codingHarness文件、命令、测试、权限和恢复直接匹配。"
+  },
+  {
+    "pool_id": "72e7601f634f43b8",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S7470",
+    "question": "多 Agent 编排具体是怎么做的？",
+    "source_file": "2065731240586745710",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:7416#question",
+        "quote": "你做的 coding agent 和 Claude Code 与 Codex 区别在哪？"
+      }
+    ],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "编程Agent多Agent编排只有通用协作借鉴。"
+  },
+  {
+    "pool_id": "731a61b2f72387e5",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S0116",
+    "question": "设计题：秒杀系统、高并发",
+    "source_file": "voice_interview_exp/百度 C++-PHP研发 一面二面/百度 C++-PHP研发 一面二面",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "秒杀系统高并发设计直接匹配。"
+  },
+  {
+    "pool_id": "73e3b8a532082235",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S1417",
+    "question": "Hybrid Search 是分数相加，还是结果融合？",
+    "source_file": "agent_camp/rag/hybrid-search.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "混合检索分数与结果融合直接匹配。"
+  },
+  {
+    "pool_id": "7423bd54a554ebd7",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S2965",
+    "question": "如果接口返回异常，你会如何判断是工作流没发布、鉴权错误、入参错误，还是事件解析错误？",
+    "source_file": "ai_agents_from_zero/4-Python调用Dify平台工作流.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "工作流API异常排查是通用工程辅助。"
+  },
+  {
+    "pool_id": "745b90b1ea6d1597",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S6756",
+    "question": "你说你的 Agent 能自动调研论文，那如果中间一篇论文抓取失败、另一篇摘要格式错了、第三篇需要重新检索，你的系统怎么保证最后不跑偏？",
+    "source_file": "2064455046058730417",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "论文调研失败治理是相邻Agent可靠性应用。"
+  },
+  {
+    "pool_id": "7540d0ca7aabb609",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S7470",
+    "question": "多 Agent 编排具体是怎么做的？",
+    "source_file": "2065731240586745710",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:7416#question",
+        "quote": "你做的 coding agent 和 Claude Code 与 Codex 区别在哪？"
+      }
+    ],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "编程Agent多Agent编排属于同场景辅助，未明确工具与权限。"
+  },
+  {
+    "pool_id": "76265011576c04b2",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S7781",
+    "question": "面试官质疑\"连 Agent 项目都没有还敢投 AI 开发 / 字节\"，如何证明自己的 Agent 工程素养与项目落地能力？",
+    "source_file": "2061397201247637633",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "证明Agent工程素养是相邻项目表达辅助。"
+  },
+  {
+    "pool_id": "76b132b7b61ff476",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S1621",
+    "question": "一致性：短链写入 MySQL 成功但 Redis 异步写入失败（服务宕机），读请求如何保证正确？",
+    "source_file": "php_interview_qa/docs/architecture/短链系统设计：唯一短码生成方案的架构权衡.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "虽是短链场景，数据库缓存失败一致性可直接迁移。"
+  },
+  {
+    "pool_id": "76d0eade1159eab8",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S4355",
+    "question": "为什么事务要放在 Service 层统一管理？",
+    "source_file": "ai_agents_from_zero/实战项目-电商问数/8-表与字段信息同步到元数据库.md",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:4355#answer",
+        "quote": "它们要么一起成功，要么一起失败"
+      }
+    ],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "问数项目里的Service事务组织是通用工程辅助。"
+  },
+  {
+    "pool_id": "772d966ce98fab18",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S4692",
+    "question": "缓存雪崩",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/Java/06-Redis.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "缓存雪崩治理直接匹配。"
+  },
+  {
+    "pool_id": "7744161c139f5a66",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S1716",
+    "question": "Redis 缓存击穿、穿透、雪崩分别怎么处理？",
+    "source_file": "agent_java_offer/docs/interview_prep/05_项目表达/06_AIGC内容平台/01_核心问答.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "缓存故障治理直接匹配。"
+  },
+  {
+    "pool_id": "77830a5e8d726089",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S6444",
+    "question": "Klarna 说 AI 客服处理 2/3 请求，剩下 1/3 为什么不行？",
+    "source_file": "agent_camp/vertical/customer-service.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "客服可覆盖业务比例是场景边界辅助，未具体考实现。"
+  },
+  {
+    "pool_id": "77f475f39ec3b4ae",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S3072",
+    "question": "Planner 的输出应该是自然语言清单，还是结构化任务图？",
+    "source_file": "agent_camp/agent/plan-execute.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "Planner任务图输出直接对应任务规划。"
+  },
+  {
+    "pool_id": "77f7f8bb689b7a67",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S0438",
+    "question": "如何优化数据库的数据查询，另外应用层上还能如何优化？",
+    "source_file": "60639120",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "数据库与应用优化较泛，缓存只是答案一部分。"
+  },
+  {
+    "pool_id": "7828d06c4a23fdf2",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S0925",
+    "question": "什么时候考虑 LoRA / QLoRA，什么时候只做 prompt + RAG 就够？",
+    "source_file": "agent_java_offer/docs/interview_prep/05_项目表达/02_交易Agent与风控平台/01_核心问答.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "微调与RAG选型是辅助。"
+  },
+  {
+    "pool_id": "784eea85a2b214c8",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S1179",
+    "question": "拿 `SELECT * FROM users WHERE id = 1` 举例，从我在客户端按下回车开始，MySQL 内部完整走了什么？",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/Java/课件/0042-sql-execution.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "MySQL执行流程是相邻数据库基础。"
+  },
+  {
+    "pool_id": "788a7ed77759f29d",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S3080",
+    "question": "大模型后端架构中缓存策略有哪些？",
+    "source_file": "2034775608920642983",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "答案为LLM精确语义和Prompt缓存，不对应库存业务缓存。"
+  },
+  {
+    "pool_id": "78dfdacef183cea0",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S5496",
+    "question": "LLM Wiki 会取代传统 RAG 技术吗？",
+    "source_file": "2046653346946274084",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Wiki与RAG技术替代关系是选型辅助。"
+  },
+  {
+    "pool_id": "79416373a1584d50",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S1542",
+    "question": "11.如何保持数据持续稳定的支持业务？",
+    "source_file": "aigc_interview_book/开放性问题/AI业务场景问题.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "业务数据持续性治理过泛，不对应文档问答指定环节。"
+  },
+  {
+    "pool_id": "7949cc511f9feca8",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S0934",
+    "question": "AP vs CP：Eureka与ZooKeeper的注册中心选型对比",
+    "source_file": "php_interview_qa/docs/architecture/APvsCP：Eureka与ZooKeeper的注册中心选型对比.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "注册中心AP/CP不涉及指定实现。"
+  },
+  {
+    "pool_id": "79991e500610cae2",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S1182",
+    "question": "强化学习是优化端到端结果，还是优化单步决策？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/vivo高频面试题.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "强化学习训练目标不对应应用层要求。"
+  },
+  {
+    "pool_id": "7b0cbf2a09aeff51",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S1677",
+    "question": "请介绍LeetCode Hot100在算法学习中的作用。",
+    "source_file": "aigc_interview_book/数据结构&算法基础/readme.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "LeetCode学习作用不是编程助手实现。"
+  },
+  {
+    "pool_id": "7bd5a5a05c8ea055",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S7656",
+    "question": "怎么判断答案好不好？",
+    "source_file": "2049517180367140326",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "答案好坏缺少任务上下文且无原始答案。"
+  },
+  {
+    "pool_id": "7c89c430ea80a73f",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S5073",
+    "question": "你用的是 UDP 还是 TCP？",
+    "source_file": "56187227",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "TCPUDP不考锁。"
+  },
+  {
+    "pool_id": "7cc0fdd6c8bff101",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S4272",
+    "question": "深度精读中，文章表面上讲什么，实际上适用于什么？",
+    "source_file": "agent_camp/industry/anthropic/ai-resistant-technical-evaluations.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "答案为招聘工程评测，不涉及编程助手工具实现。"
+  },
+  {
+    "pool_id": "7d6cee918765deb4",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S4183",
+    "question": "医疗场景下如何有效降低LLM幻觉？你们Workflow里具体用了哪些技术？",
+    "source_file": "agent_java_offer/docs/interview_prep/05_项目表达/03_垂直写作与审阅平台/01_核心问答.md",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:4183#answer",
+        "quote": "技术栈：RAG（实时抓PubMed）+ Tool Calling（调用真实数据库）+ Reflection Loop"
+      }
+    ],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "医疗幻觉治理是相邻AI应用，可辅助可靠性。"
+  },
+  {
+    "pool_id": "7daba309e1b72ff9",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S0363",
+    "question": "数据查询分析工作流为什么比 RAG 工作流复杂？",
+    "source_file": "1927013827951714787",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "数据查询分析工作流与RAG差异直接考问数链路。"
+  },
+  {
+    "pool_id": "7df244a5b737f40f",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S6163",
+    "question": "能不能用 Skill 替代工具？",
+    "source_file": "2065731240586745710",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:6121#question",
+        "quote": "你做的 coding agent 和 Claude Code 与 Codex 区别在哪？"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "工具读文件命令与Skill边界直接对应执行设计。"
+  },
+  {
+    "pool_id": "7fd41e32ce9971cf",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S0162",
+    "question": "死锁的产生条件及避免方法？",
+    "source_file": "1943273681183826498",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "死锁条件是相邻并发基础，并非Redis锁续期。"
+  },
+  {
+    "pool_id": "834349db1390556f",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S0025",
+    "question": "你怎么评估这个 Agent 好不好？",
+    "source_file": "2052429512655352958",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Agent通用轨迹评估是辅助，非调研证据特定评估。"
+  },
+  {
+    "pool_id": "834be8b0a52aef3b",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S6337",
+    "question": "RAG 技术体系的总体思路是什么？",
+    "source_file": "1904226143072159397",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "RAG技术总体流程直接覆盖知识库实现。"
+  },
+  {
+    "pool_id": "836609624e3c92dc",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S0511",
+    "question": "工具调用的监督数据（GT）是如何获取的？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/vivo高频面试题.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "工具监督数据获取是相邻Agent模型工程辅助。"
+  },
+  {
+    "pool_id": "845f42e86e277335",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S2541",
+    "question": "你工作阶段的目标是怎么定的?",
+    "source_file": "206681269",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "个人工作目标不考技术实现。"
+  },
+  {
+    "pool_id": "84b2d3f29c992bde",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S6407",
+    "question": "针对通用的 RAG，你觉得还有哪些改进点？",
+    "source_file": "1904226143072159397",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "RAG改进直接涉及知识检索优化。"
+  },
+  {
+    "pool_id": "851b14455cfb8245",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S3801",
+    "question": "为什么选DB-GPT，不自研，也不用Dify？",
+    "source_file": "2057741084151768011",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "DB-GPT问数平台选型属于辅助。"
+  },
+  {
+    "pool_id": "85e3f3a1a604d0c0",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S2471",
+    "question": "8.为什么在初筛召回之后，还要加一个Rerank模型？它能解决向量搜索的哪些局限？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/字节跳动高频面试题.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确考Rerank弥补向量检索局限。"
+  },
+  {
+    "pool_id": "8700298448d02122",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S8123",
+    "question": "为什么现在 AI 都急着去做 Agent？",
+    "source_file": "2028131515859576051",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Agent商业趋势是背景辅助。"
+  },
+  {
+    "pool_id": "87c2219b67847065",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S4028",
+    "question": "SPA 场景下 localStorage 真的无法接受吗？有没有缓解措施？",
+    "source_file": "php_interview_qa/docs/security/JWT存储位置安全权衡.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "SPA令牌存储是相邻前端知识。"
+  },
+  {
+    "pool_id": "87dc876fd43fdd38",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S4245",
+    "question": "同步脚本 build_meta_knowledge.py 的整体流程是什么？",
+    "source_file": "ai_agents_from_zero/实战项目-电商问数/7-元数据知识库总览与构建入口.md",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:4245#answer",
+        "quote": "同步脚本是总调度器，负责初始化客户端、创建仓储对象、创建服务对象"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "问数元数据知识库构建流程直接支撑schema理解。"
+  },
+  {
+    "pool_id": "885fef6fe092f3d7",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S0438",
+    "question": "如何优化数据库的数据查询，另外应用层上还能如何优化？",
+    "source_file": "60639120",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "数据库与应用层整体优化过泛。"
+  },
+  {
+    "pool_id": "88c8cb1396f1fde0",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S4315",
+    "question": "为什么字段示例值要一列一查？",
+    "source_file": "ai_agents_from_zero/实战项目-电商问数/8-表与字段信息同步到元数据库.md",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:4315#answer",
+        "quote": "因为示例值的查询粒度是“按字段”"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "答案解释真实字段示例采样和元数据写入。"
+  },
+  {
+    "pool_id": "8a386c163e17dc4f",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S8601",
+    "question": "RAG 系统怎么搭建？",
+    "source_file": "2033054777731438208",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "RAG系统搭建直接可迁移。"
+  },
+  {
+    "pool_id": "8a594bb75e6214f2",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S1516",
+    "question": "如何识别一个限界上下文内存在\"模型腐烂\"（大泥球）的信号？",
+    "source_file": "php_interview_qa/docs/architecture/微服务服务边界划分：业务能力与DDD限界上下文.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "DDD模型腐烂不考锁。"
+  },
+  {
+    "pool_id": "8ab31bf37b512aad",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S2157",
+    "question": "量化方案怎么选？量化后精度下降，如何评估和恢复？",
+    "source_file": "2039673415901106968",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "模型量化方案不涉及指定应用逻辑。"
+  },
+  {
+    "pool_id": "8abea73ac70cce76",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S0521",
+    "question": "安全防御和Agent能力之间如何平衡？你如何在设计阶段做\"最小权限原则\"的具体落地？",
+    "source_file": "2060049949409260712",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "最小权限原则直接匹配。"
+  },
+  {
+    "pool_id": "8b950988d8336186",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S6472",
+    "question": "Code Interpreter 的中间结果（图表、表格）怎么反馈给 LLM？纯文本就够吗？",
+    "source_file": "agent_camp/vertical/data-analysis.md",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:6465#question",
+        "quote": "数据分析 Agent 的核心范式是 Code Interpreter，为什么不是 Text-to-SQL？"
+      }
+    ],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "数据分析代码解释器结果反馈是相邻工具应用。"
+  },
+  {
+    "pool_id": "8be43a9eaa958adc",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S4619",
+    "question": "3.mysql四种隔离级别，几种特性，存储引擎的区别、联合索引、分库分表",
+    "source_file": "voice_interview_exp/搜狗电话面试/搜狗电话面试",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "数据库事务索引分片总览是相邻基础。"
+  },
+  {
+    "pool_id": "8bfb1671c264853e",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S2352",
+    "question": "HTTP/2 与 HTTP/3 的核心改进与底层原理",
+    "source_file": "php_interview_qa/docs/network/HTTP2与HTTP3核心改进与底层原理.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "HTTP协议改进不考Hooks机制。"
+  },
+  {
+    "pool_id": "8bfba2d8a46b90c8",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S3011",
+    "question": "如何通过语义缓存将查询从 9.92s/1491 Token 优化到 0.38s/0 Token（26x 提升、0 成本）？",
+    "source_file": "2052879001534869539",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "LLM语义缓存的token成本优化不适用于本业务库存缓存。"
+  },
+  {
+    "pool_id": "8ca8b0752f8c171c",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S6977",
+    "question": "怎么系统性提升 RAG 问答准确率？",
+    "source_file": "2054979820685981470",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG问答准确率整体优化未聚焦重排。"
+  },
+  {
+    "pool_id": "8cb010195333a55b",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S2302",
+    "question": "schema 改了能热更新吗？已经跑着的对话怎么办？",
+    "source_file": "agent_camp/tools/schema-design.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "工具schema变更与运行中对话兼容直接影响调用。"
+  },
+  {
+    "pool_id": "8cca6a9988d06734",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S3339",
+    "question": "多叉树深度优先搜索",
+    "source_file": "voice_interview_exp/字节跳动后端开发-基础架构实习生面经【已oc】/字节跳动后端开发-基础架构实习生面经【已oc】",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "树DFS不是Hooks。"
+  },
+  {
+    "pool_id": "8da431497a8d541a",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S4636",
+    "question": "解释重排序（Rerank）技术的定义，它在Agent检索链路中，对提升模型最终决策准确性起到哪些关键作用？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/阿里巴巴高频面试题.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确考Rerank定义和作用。"
+  },
+  {
+    "pool_id": "8db170c3bf6b4549",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S2782",
+    "question": "RAG 效果差应该先查切分、召回、重排还是生成？",
+    "source_file": "agent_camp/README.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG分阶段故障定位是辅助，重排只是选项之一。"
+  },
+  {
+    "pool_id": "8f422af4d8587a19",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S5642",
+    "question": "如果让你自己做一个\"AI 软件公司\"，你会怎么改进 MetaGPT/ChatDev 的设计？",
+    "source_file": "agent_camp/multi-agent/metagpt-chatdev.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "多Agent软件公司不是ReactHooks。"
+  },
+  {
+    "pool_id": "90aff86e60395229",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S8219",
+    "question": "多Agent之间如何通信？",
+    "source_file": "2051969819885549035",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "多Agent通用通信是辅助。"
+  },
+  {
+    "pool_id": "90b033e885b6fac9",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S6683",
+    "question": "为什么需要 RAG？",
+    "source_file": "2011892440609620590",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG必要性是基础辅助。"
+  },
+  {
+    "pool_id": "91aae5d49f4ba5ed",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S6852",
+    "question": "RAG 做过哪些优化？",
+    "source_file": "2042543469042864972",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG整体优化未聚焦重排。"
+  },
+  {
+    "pool_id": "932f7234041bbd31",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S1409",
+    "question": "debounce 在 hooks 中如何实现？",
+    "source_file": "daily_question/pages/mock/220612.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "Hooks中防抖实现直接涉及回调时序、依赖及清理。"
+  },
+  {
+    "pool_id": "93377dea2f05498a",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S2493",
+    "question": "10.在RAG的生成阶段，如何在Prompt中设定边界条件来防止模型在没搜到内容时产生幻觉？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/字节跳动高频面试题.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "生成阶段拒答和Prompt边界是相邻RAG内容。"
+  },
+  {
+    "pool_id": "93bcd7632276fc3e",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S1537",
+    "question": "为什么生产 RAG 往往要混合检索和 rerank？",
+    "source_file": "agent_camp/rag/rag-selection-interview.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确考混合检索和rerank必要性。"
+  },
+  {
+    "pool_id": "9402e4aefde4f5e4",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S0732",
+    "question": "Prompt 评估自动化怎么做？LLM-as-judge 的坑在哪？",
+    "source_file": "agent_camp/prompt/templates.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Prompt评测是通用辅助。"
+  },
+  {
+    "pool_id": "945e413d61e16053",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S2289",
+    "question": "你如何设计和评估一个 Agent（智能体）？",
+    "source_file": "2048400972997834360",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "泛Agent设计评估未具体考记忆和协作。"
+  },
+  {
+    "pool_id": "9490b9848f4ad331",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S6737",
+    "question": "滑动窗口、摘要记忆、向量检索的混合策略怎么处理？",
+    "source_file": "2062637529636124587",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "混合记忆架构是辅助，未明确治理。"
+  },
+  {
+    "pool_id": "9543b8a71e3cf33b",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S0671",
+    "question": "经验如何从一次任务沉淀为 Memory、Skill 和 Policy？",
+    "source_file": "aigc_interview_book/AI Agent基础/09_自进化Agent与多平台运行时高频考点.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "答案明确经验筛选、去重、写入、合并归档流程。"
+  },
+  {
+    "pool_id": "963c324f19f640b1",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S7460",
+    "question": "Agent 为什么需要 Human-in-the-loop？",
+    "source_file": "aigc_interview_book/AI Agent基础/01_AIGC时代AI Agent基础高频考点.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "HITL删除覆盖和工具审批直接对应权限。"
+  },
+  {
+    "pool_id": "98157eaf7977b217",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S0223",
+    "question": "秒杀系统要考虑什么，保险品退保返保费要注意什么？",
+    "source_file": "campus_recruitment_questions/阿里/readme.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "题目明确含秒杀设计，虽同时询问保险退费仍有直接内容。"
+  },
+  {
+    "pool_id": "9845e1212843af2b",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S7442",
+    "question": "Function Calling、Tool Use、Structured Output 有什么区别？",
+    "source_file": "aigc_interview_book/AI Agent基础/01_AIGC时代AI Agent基础高频考点.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "FunctionCalling和结构化输出边界是基础辅助。"
+  },
+  {
+    "pool_id": "9954f40ea78e23fa",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S0923",
+    "question": "多 Agent 架构智能在哪里？",
+    "source_file": "2040834441451459515",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "多Agent架构原理直接对应协作。"
+  },
+  {
+    "pool_id": "9ad426d88317cfa5",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S1627",
+    "question": "典型 reranking pipeline 怎么设计？top-50、top-100 怎么选？",
+    "source_file": "agent_camp/rag/reranking.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "重排pipeline及TopK成本直接匹配。"
+  },
+  {
+    "pool_id": "9c2ae154bd5585e3",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S0511",
+    "question": "工具调用的监督数据（GT）是如何获取的？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/vivo高频面试题.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "工具监督数据获取属于相邻训练辅助。"
+  },
+  {
+    "pool_id": "9c80c75533deee2a",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S1146",
+    "question": "介绍一下你做大模型 RAG 的实习经历。",
+    "source_file": "20054884193",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "实习经历提问缺少具体实现内容，只有RAG领域可确认。"
+  },
+  {
+    "pool_id": "9cba94716ae92067",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S0409",
+    "question": "Agent 中的 SKILL、Memory、Function Call、RAG 分别是什么？",
+    "source_file": "2033317241983350603",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Agent组件总览是基础辅助。"
+  },
+  {
+    "pool_id": "9d94fac88093a170",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S3377",
+    "question": "什么是死信队列？如何导致的？",
+    "source_file": "javaguide/docs/high-performance/message-queue/rabbitmq-questions.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "死信队列不是Hooks。"
+  },
+  {
+    "pool_id": "9e4165da542a35b6",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S2893",
+    "question": "缓存穿透如何处理？",
+    "source_file": "agent_java_offer/docs/interview_prep/02_后端/02_Redis/01_核心问答.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "缓存穿透保护可直接迁移到短链访问。"
+  },
+  {
+    "pool_id": "9eed1582bb25de39",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S3831",
+    "question": "AWEL是什么？和LangChain的chain有什么区别？",
+    "source_file": "2057741084151768011",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "问数工作流编排语言比较是辅助。"
+  },
+  {
+    "pool_id": "9f7fe1f06431ca52",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S2524",
+    "question": "Redis：数据结构 / 持久化 / 缓存三兄弟 / 分布式锁",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/README.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Redis综合提纲仅部分涉及分布式锁基础。"
+  },
+  {
+    "pool_id": "a12135c36527c6b8",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S7676",
+    "question": "Memory 和 RAG 的本质区别是什么？",
+    "source_file": "aigc_interview_book/AI Agent基础/05_Agent记忆与上下文工程高频考点.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Memory和RAG边界是基础辅助。"
+  },
+  {
+    "pool_id": "a1d71817f06ae9bb",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S1497",
+    "question": "8.如何扩展已有业务？",
+    "source_file": "aigc_interview_book/开放性问题/AI业务场景问题.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "业务扩展策略过泛。"
+  },
+  {
+    "pool_id": "a2a2d47cabafbbf5",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S4737",
+    "question": "分布式锁的 key 什么时候会提前失效？",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/Java/06-Redis.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确考锁失效，答案包含过期与看门狗续期。"
+  },
+  {
+    "pool_id": "a3512a65b18ba303",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S5017",
+    "question": "对哪一些协议比较熟悉，讲一下。",
+    "source_file": "364316154",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:5017#answer",
+        "quote": "主要是讲 ASIC 里面的 AXI 协议和仲裁"
+      }
+    ],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "ASICAXI协议不属于Agent记忆。"
+  },
+  {
+    "pool_id": "a36f2c16429f379a",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S6305",
+    "question": "反射在主流框架里到底怎么用？",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/Java/课件/0006-reflection.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "框架反射不是指定实现。"
+  },
+  {
+    "pool_id": "a3ba1784b47404b4",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S6514",
+    "question": "Deep Research 和普通 RAG 有什么本质区别？不就是\"检索多几次\"吗？",
+    "source_file": "agent_camp/vertical/deep-research.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "DeepResearch与RAG流程差异直接考调研链路。"
+  },
+  {
+    "pool_id": "a3edd661176e4a86",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S0076",
+    "question": "一个完整的RAG流水线包含哪些关键步骤？请从数据准备到最终生成，详细描述整个过程。",
+    "source_file": "2014503030167451362",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "完整RAG流程，非重排专题。"
+  },
+  {
+    "pool_id": "a44abd472203ef0d",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S6738",
+    "question": "Agent Memory 压缩方案会不会丢失信息?什么时候该压缩,什么时候该保留?",
+    "source_file": "2041316824831317415",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "记忆压缩与保留属于辅助。"
+  },
+  {
+    "pool_id": "a44e4be839328364",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S0863",
+    "question": "请描述「电商问数」项目的整体架构，包括核心模块、基础服务以及它们之间的关系。",
+    "source_file": "ai_agents_from_zero/实战项目-电商问数/2-项目整体架构与智能体流程.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "电商问数总体架构直接覆盖需求链路。"
+  },
+  {
+    "pool_id": "a4e476b8135c8c6b",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S3810",
+    "question": "MosaicLeaks 这种 query 泄露，应该归到输入护栏还是输出护栏？",
+    "source_file": "2052384579370104084",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "搜索query隐私护栏是附加安全问题，非指定核心要求。"
+  },
+  {
+    "pool_id": "a4f10168c1ae8f59",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S1677",
+    "question": "请介绍LeetCode Hot100在算法学习中的作用。",
+    "source_file": "aigc_interview_book/数据结构&算法基础/readme.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "LeetCode学习作用不是模拟面试平台实现。"
+  },
+  {
+    "pool_id": "a541a40bf41b0260",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S2239",
+    "question": "Agent（智能体）到底是什么、适合解决什么问题，以及它与 Tool、Function Calling、RAG、MCP 的关系？",
+    "source_file": "ai_agents_from_zero/21-Agent智能体.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Agent及协议组件总览是基础辅助。"
+  },
+  {
+    "pool_id": "a5822a2b500880a1",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S1475",
+    "question": "某银行想用大模型做智能客服，你怎么设计？",
+    "source_file": "2022081427286627718",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "银行客服总体方案可能包含知识库，但题干和答案未明确。"
+  },
+  {
+    "pool_id": "a701e25b2fa3fa14",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S7694",
+    "question": "Memory CRUD 在 Agent 系统中如何设计？",
+    "source_file": "aigc_interview_book/AI Agent基础/05_Agent记忆与上下文工程高频考点.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "MemoryCRUD直接对应写入更新删除。"
+  },
+  {
+    "pool_id": "a70d8d7ea3365f95",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S7481",
+    "question": "开发多 Agent 系统时，为什么要先用 mock 工具？",
+    "source_file": "2068378881724256346",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:7493#answer",
+        "quote": "Tech Interviewer 拿到的是 Resume Analyst 输出的「技能缺口 + 面试重点」"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "模拟面试Agent协作开发与mock工具测试直接匹配。"
+  },
+  {
+    "pool_id": "a74887f3686a124f",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S8946",
+    "question": "Tool Calling 流程是什么？",
+    "source_file": "2025530306627643091",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "ToolCalling流程直接匹配。"
+  },
+  {
+    "pool_id": "a7e8592a57b334ac",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S7674",
+    "question": "用了什么 GPU？跑了多久？CPU、内存、并发压力如何？",
+    "source_file": "2049517180367140326",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "GPU及并发资源压力是工程辅助。"
+  },
+  {
+    "pool_id": "a88ec9ffe2e388be",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S0375",
+    "question": "RLAIF 是什么，与 RLHF 的关系如何？在工具调用训练中如何应用？",
+    "source_file": "2063916355716437702",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "RLAIF训练方法不对应应用执行。"
+  },
+  {
+    "pool_id": "a9c3c9abd75c89b4",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S2212",
+    "question": "当 Agent 面临长路径任务（如“帮我调研 10 家公司并写一份 PPT”）时，如何防止 Error Propagation（错误累积）？",
+    "source_file": "2042987288578224801",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "明确长路径调研报告任务与错误累积控制。"
+  },
+  {
+    "pool_id": "aa1c3097911437d6",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S0055",
+    "question": "useMemo 和 useCallback 在实际开发中的作用有哪些？",
+    "source_file": "720057626",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "useMemo与useCallback一般用途属于基础辅助，未聚焦依赖闭包清理。"
+  },
+  {
+    "pool_id": "aaf238d53f477c5e",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S0090",
+    "question": "字符串查询怎么增加查询效率？",
+    "source_file": "15555815037",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "字符串查询效率不考锁。"
+  },
+  {
+    "pool_id": "ad2b3de8729f0bf7",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S4404",
+    "question": "三级缓存为什么存 ObjectFactory？",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/Java/04-Spring.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "Spring三级缓存是Bean生命周期，不是短链业务缓存。"
+  },
+  {
+    "pool_id": "ae16bd08e218b337",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S7650",
+    "question": "为什么要引用溯源？",
+    "source_file": "2049517180367140326",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "引用溯源直接对应可追溯证据要求。"
+  },
+  {
+    "pool_id": "ae5101415bc76c02",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S1462",
+    "question": "Hybrid Search 后还需要 reranker 吗？",
+    "source_file": "agent_camp/rag/hybrid-search.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确比较混合检索后是否仍需要reranker。"
+  },
+  {
+    "pool_id": "ae628f4f8384392e",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S4576",
+    "question": "向量库检索出的用户长期画像数据，与当前实时会话状态产生冲突时，整套系统的处理逻辑和解决方案是什么？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/阿里巴巴高频面试题.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "长期画像和实时会话冲突处理直接匹配。"
+  },
+  {
+    "pool_id": "b03f4a532bd87771",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S6632",
+    "question": "你说的二次开发，具体改了什么？",
+    "source_file": "2057741084151768011",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "答案是问数元数据及SQL权限二开，属于相邻知识应用。"
+  },
+  {
+    "pool_id": "b1192a23149d638d",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S3366",
+    "question": "每轮对话都要注入记忆吗？长短期记忆是同时注入吗？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/月之暗面高频面试题.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "记忆注入策略是相邻基础。"
+  },
+  {
+    "pool_id": "b1ef900aa36cbe65",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S3851",
+    "question": "准确率60%到85%是怎么做上去的？",
+    "source_file": "2057741084151768011",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "答案明确schema召回、fewshot和SQL自校验。"
+  },
+  {
+    "pool_id": "b2c4b6ed269a0df0",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S6275",
+    "question": "雪花算法如何保证全局有序性？",
+    "source_file": "28701150493",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "雪花全局有序ID设计直接匹配。"
+  },
+  {
+    "pool_id": "b43639216ea78509",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S1448",
+    "question": "Redis 缓存击穿、雪崩、双写一致性怎么处理。",
+    "source_file": "agent_java_offer/docs/interview_prep/05_项目表达/06_AIGC内容平台/01_核心问答.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "缓存故障保护及一致性直接可迁移。"
+  },
+  {
+    "pool_id": "b4b3fda2a139ea9d",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S7784",
+    "question": "Agent 产品如何设计 Human-in-the-loop？",
+    "source_file": "aigc_interview_book/AI Agent基础/07_企业级Agent平台与产品落地高频考点.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "产品工具审批和diff审查直接对应权限执行。"
+  },
+  {
+    "pool_id": "b4e8d27885f56934",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S7937",
+    "question": "LLM Agent 在企业应用中的典型场景有哪些？",
+    "source_file": "30772276091",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "企业Agent场景枚举是背景辅助。"
+  },
+  {
+    "pool_id": "b5a97f9499db911b",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S3015",
+    "question": "Coze Studio、Dify、Coze Loop 三者如果都能本地跑，为什么仍然不能混成一个工具理解？",
+    "source_file": "ai_agents_from_zero/6-Coze与Dify的Windows平台部署.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "平台部署与选型是通用辅助。"
+  },
+  {
+    "pool_id": "b66da77e49ae25fe",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S1709",
+    "question": "Cache 的 `redis`/`file`/`database` Driver 为什么是适配器模式而非策略模式？",
+    "source_file": "php_interview_qa/docs/design-pattern/Laravel框架特性与GoF设计模式的对应关系.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "缓存驱动适配器设计是相邻工程模式。"
+  },
+  {
+    "pool_id": "b7488e70e24b9a81",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S2903",
+    "question": "缓存雪崩如何处理？",
+    "source_file": "agent_java_offer/docs/interview_prep/02_后端/02_Redis/01_核心问答.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "缓存雪崩治理直接匹配。"
+  },
+  {
+    "pool_id": "b88c025b07bde919",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S5809",
+    "question": "介绍一下 DeepSearch 项目。",
+    "source_file": "2049517180367140326",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:5817#answer",
+        "quote": "引用质量（引用是否真实、是否支持结论）、工具成功率"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "明确介绍DeepSearch项目。"
+  },
+  {
+    "pool_id": "b8eb159986b43ae0",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S1118",
+    "question": "Q0.2 查询缓存 8.0 被移除的最根本理由是什么？",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/Java/课件/0042-sql-execution.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "MySQL查询缓存移除是相邻原理。"
+  },
+  {
+    "pool_id": "b9056e8e6ba86554",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S0273",
+    "question": "RAG 系统性能优化有哪些手段？",
+    "source_file": "2037479855579779752",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG整体性能优化是辅助。"
+  },
+  {
+    "pool_id": "ba668a4444fd50e2",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S2479",
+    "question": "CrewAI、AutoGen、Ragflow 适合什么阶段？",
+    "source_file": "agent_java_offer/docs/interview_prep/01_AI/08_框架协议与工程化/01_核心问答.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "框架阶段选型是辅助。"
+  },
+  {
+    "pool_id": "ba95002d6bd880fb",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S6548",
+    "question": "RL 阶段用什么算法？奖励函数怎么设计？GRPO 和 PPO 最核心的区别是什么？",
+    "source_file": "2017996923244659208",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "RL算法比较不属于查询指定的应用链路。"
+  },
+  {
+    "pool_id": "bb6c40a6d79d18cf",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S4237",
+    "question": "反射有什么优缺点？",
+    "source_file": "javaguide/docs/java/basis/java-basic-questions-03.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "反射语言机制无关。"
+  },
+  {
+    "pool_id": "bbf5e38411530381",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S0318",
+    "question": "如何提升RAG知识检索阶段的质量？",
+    "source_file": "1959613387756504671",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "直接考察知识检索质量。"
+  },
+  {
+    "pool_id": "bc2bf63c70eb6137",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S0361",
+    "question": "上下文窗口突破 200k 甚至 1M 后，是否还需要 RAG？",
+    "source_file": "1994463393139151039",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "长上下文与RAG必要性是基础辅助。"
+  },
+  {
+    "pool_id": "bd27b0d1272918af",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S3022",
+    "question": "Agent 的“自主性”应该怎么限制？",
+    "source_file": "agent_camp/agent/definition.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "工具白名单、权限、幂等与补偿直接匹配。"
+  },
+  {
+    "pool_id": "bd33a3f3e9e92eae",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S1926",
+    "question": "如何实现的按需引入和全局引入",
+    "source_file": "campus_recruitment_questions/面经/好未来面经.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "组件按需引入是相邻前端工程。"
+  },
+  {
+    "pool_id": "bd5841b0bfaf7f5c",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S4801",
+    "question": "详细说说之前实习中最有难点的需求。",
+    "source_file": "2032765436375331651",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "实习困难缺少锁上下文。"
+  },
+  {
+    "pool_id": "bd8b8639d5457460",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S1685",
+    "question": "针对Agent的Memory模块，请详细说明：短期记忆、长期记忆的存储方式、更新策略、检索机制分别是什么；如何优化Memory的检索效率和准确性，适配长上下文场景；如何避免Memory冗余，提升Agent的推理连贯性。",
+    "source_file": "2012104506419209792",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确含记忆更新和避免冗余。"
+  },
+  {
+    "pool_id": "bdde66254e7fe1a4",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S2652",
+    "question": "一个复杂的 RAG + 生成 + 审核的管线，怎么用这四种模式组合？",
+    "source_file": "agent_camp/workflow/patterns.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "RAG生成审核管线直接对应知识问答流程。"
+  },
+  {
+    "pool_id": "be77d9873a25da89",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S0005",
+    "question": "虚拟线程实践注意事项：小心 `ThreadLocal` 缓存大对象",
+    "source_file": "javaguide/docs/java/concurrent/virtual-thread.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "虚拟线程ThreadLocal对象不是业务缓存保护。"
+  },
+  {
+    "pool_id": "be7bf4f2233df649",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S5777",
+    "question": "多个 Agent 是否共用一个模型？怎么隔离？",
+    "source_file": "2049517180367140326",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:5729#question",
+        "quote": "智能面试智能体用了什么 Harness？"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "多个Agent模型共用与隔离直接属于协作设计。"
+  },
+  {
+    "pool_id": "bef96b9054287e7b",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S2621",
+    "question": "这里提到的一个数据一致性的问题,能简单讲一下这个问题的背景是什么,然后就是怎么解决的?",
+    "source_file": "2033154560982824098",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "这里的数据一致性缺少上下文且无答案。"
+  },
+  {
+    "pool_id": "bf0bac6a2ec5b19b",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S4810",
+    "question": "有效 harness 如何把长任务变成可管理的状态？",
+    "source_file": "agent_camp/industry/anthropic/effective-harnesses-for-long-running-agents.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "长任务Harness状态管理是相邻工程。"
+  },
+  {
+    "pool_id": "bf3abf95195dd0f0",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S6090",
+    "question": "什么是序列化和反序列化？",
+    "source_file": "javaguide/docs/java/basis/serialization.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "序列化基础不对应指定实现。"
+  },
+  {
+    "pool_id": "bf4f292dc205736f",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S1606",
+    "question": "短链系统设计：唯一短码生成方案的架构权衡",
+    "source_file": "php_interview_qa/docs/architecture/短链系统设计：唯一短码生成方案的架构权衡.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "短链唯一码方案及答案发号器选型直接匹配。"
+  },
+  {
+    "pool_id": "c15621548c689eba",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S5745",
+    "question": "项目中遇到的最大困难是什么？",
+    "source_file": "2049517180367140326",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:5729#question",
+        "quote": "智能面试智能体用了什么 Harness？"
+      }
+    ],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "上下文确认面试项目，但困难提问无具体考点及答案。"
+  },
+  {
+    "pool_id": "c199751fb42453f9",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S1206",
+    "question": "Agent 是怎么实现的，大模型的 API 是怎么调的，RAG 和 MCP 呢？",
+    "source_file": "2002377474739306893",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Agent和API及MCP概述偏泛，RAG只是一部分。"
+  },
+  {
+    "pool_id": "c1c1dba4c387dd90",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S2847",
+    "question": "UUID 方案如何生成分布式 ID？",
+    "source_file": "javaguide/docs/distributed-system/distributed-id.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "UUID分布式ID方案直接匹配。"
+  },
+  {
+    "pool_id": "c2a82352b1877669",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S7476",
+    "question": "每个子 Agent 的区别是什么？",
+    "source_file": "2065731240586745710",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:7416#question",
+        "quote": "你做的 coding agent 和 Claude Code 与 Codex 区别在哪？"
+      }
+    ],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "编程Agent子角色分工主要是协作辅助。"
+  },
+  {
+    "pool_id": "c3f7b07c18fc5be7",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S2054",
+    "question": "一个更贴近生产环境的增强版 RAG 流程是怎样的？",
+    "source_file": "ai_agents_from_zero/19-RAG检索增强生成.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "增强RAG整体流程，非重排专题。"
+  },
+  {
+    "pool_id": "c56310f92eb08f2a",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S6347",
+    "question": "先用一分钟解释一下代理模式是什么，我们为什么需要它？",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/Java/课件/0007-proxy.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "代理模式基础不对应指定实现。"
+  },
+  {
+    "pool_id": "c5988a887de90ef4",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S2552",
+    "question": "用 LangGraph 做一个 RAG + 条件路由的系统，画出 graph 结构。",
+    "source_file": "agent_camp/workflow/langgraph.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "RAG条件路由图属于知识问答流程实现。"
+  },
+  {
+    "pool_id": "c61471bd356a36ef",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S0469",
+    "question": "Agent 如何处理外部信息的实时刷新？",
+    "source_file": "1983274112102205322",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "外部工单实时刷新与记忆时效相邻，但非记忆治理本身。"
+  },
+  {
+    "pool_id": "c6552d1b3b7eb9ca",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S1182",
+    "question": "强化学习是优化端到端结果，还是优化单步决策？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/vivo高频面试题.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "强化学习优化目标不对应应用执行。"
+  },
+  {
+    "pool_id": "c6a3d3a8684cada6",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S1662",
+    "question": "请介绍三语言代码模板在AI场景实现中的重要性。",
+    "source_file": "aigc_interview_book/数据结构&算法基础/readme.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "算法模板学习材料不是编程Agent实现。"
+  },
+  {
+    "pool_id": "c6d114a0d1fc358e",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S4295",
+    "question": "为什么要专门有一个 DW Repository？",
+    "source_file": "ai_agents_from_zero/实战项目-电商问数/8-表与字段信息同步到元数据库.md",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:4295#answer",
+        "quote": "这部分职责就落在 DWMySQLRepository 上"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "答案说明数仓字段类型和示例获取，直接用于元数据构建。"
+  },
+  {
+    "pool_id": "c7a67db3ea082254",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S0058",
+    "question": "项目中数据库有没有分库分表的场景？",
+    "source_file": "campus_recruitment_questions/阿里/readme.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "分库分表场景是相邻数据库能力。"
+  },
+  {
+    "pool_id": "cb40ae90619590e1",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S5738",
+    "question": "多 Agent 串行调用比单 Agent 慢得多，怎么优化延迟？",
+    "source_file": "agent_camp/multi-agent/patterns.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "多Agent延迟与串行协作优化直接匹配。"
+  },
+  {
+    "pool_id": "cbd599c52f5b242e",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S7182",
+    "question": "工具调用失败了怎么办？",
+    "source_file": "2036463028460328241",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "工具调用失败处理直接匹配。"
+  },
+  {
+    "pool_id": "ccd8a028e9c97420",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S7223",
+    "question": "为什么用 Agent 而不是普通 RAG？",
+    "source_file": "2070907247006314522",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Agent与普通RAG选型是辅助。"
+  },
+  {
+    "pool_id": "cd3835ed71c03070",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S3854",
+    "question": "缓存穿透 / 击穿 / 雪崩 & 解决方案",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/Java/00-学习路线图.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "缓存故障保护直接可迁移。"
+  },
+  {
+    "pool_id": "cd3f18c102823ffc",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S1003",
+    "question": "你们的Agent能调用哪些工具？",
+    "source_file": "2069569987933738952",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "泛Agent工具枚举是辅助，未明确搜集与规划。"
+  },
+  {
+    "pool_id": "cd43a8cb1d90e193",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S3933",
+    "question": "分布式服务接口请求的顺序性如何保证？",
+    "source_file": "agent_java_offer/docs/interview_prep/03_系统设计/01_高并发系统/01_核心问答.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "分布式接口顺序性是相邻并发问题。"
+  },
+  {
+    "pool_id": "cd6aa67ad01cd6ef",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S5513",
+    "question": "你在实际项目中是如何使用 Function Calling 或构建 Agent 技能的？具体接入了哪些工具？",
+    "source_file": "2017792209949312647",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "通用FunctionCalling接入是辅助。"
+  },
+  {
+    "pool_id": "cd75a08439b489f3",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S7866",
+    "question": "这里提到的数据一致性问题，能简单讲一下问题背景和解决方案吗？",
+    "source_file": "2033154560982824098",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "这里的数据一致性缺少上下文且无答案。"
+  },
+  {
+    "pool_id": "ce19c3634e7c98e9",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S0208",
+    "question": "Redis 实现分布式锁为什么使用 setnx？或者说 set 和 setnx 有什么区别？",
+    "source_file": "267877591",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "SETNX命令原理属于基础辅助。"
+  },
+  {
+    "pool_id": "cf6c53140f723484",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S7692",
+    "question": "训练用什么显卡，跑了多长时间？",
+    "source_file": "2049517180367140326",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "训练显卡与时长不对应调研应用实现。"
+  },
+  {
+    "pool_id": "d02100ffce366d2e",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S4688",
+    "question": "构建推荐系统：LLM如何融入？",
+    "source_file": "1981387722473116577",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "推荐系统LLM融合未明确RAG重排。"
+  },
+  {
+    "pool_id": "d110b5a51777cf5c",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S8220",
+    "question": "Agent的长短期记忆系统怎么做的？记忆是怎么存的？粒度是多少？怎么用的？",
+    "source_file": "2057201052085121729",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "长短期记忆存储和使用总览，未明确治理。"
+  },
+  {
+    "pool_id": "d255a9887a0453e5",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S1452",
+    "question": "2.AI算法如何赋能传统工业？",
+    "source_file": "aigc_interview_book/开放性问题/AI业务场景问题.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "工业业务赋能不对应本项目。"
+  },
+  {
+    "pool_id": "d277b5ae0225f8a3",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S5729",
+    "question": "智能面试智能体用了什么 Harness？",
+    "source_file": "2049517180367140326",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "面试Agent的Harness工作环境直接涉及平台流程。"
+  },
+  {
+    "pool_id": "d32a373052743e7c",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S7530",
+    "question": "用什么显卡？",
+    "source_file": "2049517180367140326",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "显卡提问缺少上下文和答案。"
+  },
+  {
+    "pool_id": "d3789fe52b8a7a75",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S4602",
+    "question": "这篇文章解决什么问题？",
+    "source_file": "agent_camp/industry/anthropic/code-execution-with-mcp.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "答案为MCP代码执行计算，属于相邻工具应用。"
+  },
+  {
+    "pool_id": "d3efee97b2833e76",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S2827",
+    "question": "数据库主键自增方案如何生成分布式 ID？",
+    "source_file": "javaguide/docs/distributed-system/distributed-id.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "主键发号器直接对应ID生成。"
+  },
+  {
+    "pool_id": "d4517ac4d72acd5c",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S3217",
+    "question": "Half-Open 和 Warm Up 不是一回事",
+    "source_file": "javaguide/docs/high-availability/fallback-and-circuit-breaker.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "熔断半开与预热是高可用辅助。"
+  },
+  {
+    "pool_id": "d47abcfc5d3631cf",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S5721",
+    "question": "RL 框架用的是什么？",
+    "source_file": "2049517180367140326",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:5729#question",
+        "quote": "智能面试智能体用了什么 Harness？"
+      }
+    ],
+    "grade": 0,
+    "scene_match": 1,
+    "reason": "面试Agent强化学习框架不对应应用层要求。"
+  },
+  {
+    "pool_id": "d4a7018dfa54708a",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S0098",
+    "question": "你对 MySQL 优化了解多少，你都采取过哪些优化方法？",
+    "source_file": "83231931",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "通用MySQL优化是相邻基础。"
+  },
+  {
+    "pool_id": "d4a7a69c409745e3",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S0350",
+    "question": "解释多 Agent 的联邦学习（Federated Learning）应用场景。",
+    "source_file": "2013066841401099455",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "多Agent联邦学习是相邻领域，非面试角色协作。"
+  },
+  {
+    "pool_id": "d683cda242bef2a4",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S7758",
+    "question": "日常对接的企业数据量级是多少？",
+    "source_file": "2053283206334518476",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "企业数据规模是容量背景辅助。"
+  },
+  {
+    "pool_id": "d6ead02282a0f30c",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S3691",
+    "question": "你们缓存用的什么？为什么使用 Tair？Tair 和 Redis 的区别是什么？",
+    "source_file": "701739262",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Tair与Redis选型是缓存基础辅助。"
+  },
+  {
+    "pool_id": "d785733b6fa66587",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S0104",
+    "question": "数据库的事务隔离机制有哪些？",
+    "source_file": "162730381",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "数据库事务隔离不是Redis锁续期。"
+  },
+  {
+    "pool_id": "d824c2547baa269a",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S4352",
+    "question": "多 Agent 并行何时比单 Agent 更有效？",
+    "source_file": "agent_camp/industry/anthropic/building-c-compiler.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "多Agent并行适用条件直接对应协作。"
+  },
+  {
+    "pool_id": "d85c7d42fdaeb5a2",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S3162",
+    "question": "反思内容应该怎么存？存自然语言还是结构化字段？",
+    "source_file": "agent_camp/agent/reflexion.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "反思写入memory及ttl、置信度、长期写入审核直接对应治理。"
+  },
+  {
+    "pool_id": "d876a89dfa541626",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S4661",
+    "question": "和应届生相比,你作为一个另外行业多年经验的老销售如何获得字节跳动的认可?",
+    "source_file": "365372456",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "销售求职认可不是技术题。"
+  },
+  {
+    "pool_id": "d89945abdf644a88",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S7632",
+    "question": "为什么要任务拆解？",
+    "source_file": "2049517180367140326",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "任务拆解直接对应查询要求的规划。"
+  },
+  {
+    "pool_id": "d90fb015f5dae6d1",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S7625",
+    "question": "什么是 Function Calling？运行时原理与流程是怎样的？为什么说\"大模型自己不会去调 API\"？",
+    "source_file": "2061397201247637633",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "Function Calling运行时流程直接匹配。"
+  },
+  {
+    "pool_id": "d96d19ba0554634e",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S7913",
+    "question": "BabyAGI 如何进行任务管理？",
+    "source_file": "30772276091",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "BabyAGI任务管理可直接用于规划与任务调整。"
+  },
+  {
+    "pool_id": "da89b524cb0e103b",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S6646",
+    "question": "多表 join 准确率低怎么优化？",
+    "source_file": "2057741084151768011",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "SQL多表join优化不是文档知识问答要求。"
+  },
+  {
+    "pool_id": "da90ef4a510f9fa8",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S3195",
+    "question": "一个任务什么时候该查网络，什么时候该查数据库，什么时候该查知识库；",
+    "source_file": "ai_agents_from_zero/实战项目-深度研搜/0-前言.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "来源明确调研项目，多源资料路由正中需求。"
+  },
+  {
+    "pool_id": "daefb5578b23e10d",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S8951",
+    "question": "LLM 工具调用失败常见原因？",
+    "source_file": "2025530306627643091",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "工具失败原因不考记忆治理。"
+  },
+  {
+    "pool_id": "dbbe698f15b235d2",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S0207",
+    "question": "语义缓存是什么，如何实现，与普通缓存有何区别？",
+    "source_file": "2063916355716437702",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "LLM语义缓存与优惠券业务缓存语义不同。"
+  },
+  {
+    "pool_id": "dbf65123671d8fc9",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S0021",
+    "question": "多服务器节点下 Session-Cookie 方案如何做？",
+    "source_file": "javaguide/docs/system-design/security/basis-of-authority-certification.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Session缓存属于相邻应用。"
+  },
+  {
+    "pool_id": "dc3ff5162e20712d",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S3854",
+    "question": "缓存穿透 / 击穿 / 雪崩 & 解决方案",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/Java/00-学习路线图.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "缓存穿透击穿雪崩保护直接匹配。"
+  },
+  {
+    "pool_id": "dd781953eb52e7ab",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S0697",
+    "question": "LangChain 和 LangGraph 有什么区别？",
+    "source_file": "2052788684676674120",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "LangChain与LangGraph选型对比是相邻框架基础。"
+  },
+  {
+    "pool_id": "dddd59298fdd37bb",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S4432",
+    "question": "如何把一个大开发任务拆给 Agent？",
+    "source_file": "agent_camp/industry/anthropic/claude-code-best-practices.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "大型任务分解方法可直接迁移到调研规划。"
+  },
+  {
+    "pool_id": "dded1a0d33f391a9",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S0390",
+    "question": "如何在 RAGFlow 页面添加通义千问模型供应商？",
+    "source_file": "ai_agents_from_zero/实战项目-深度研搜/12-RAGFlow子智能体与知识库准备.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAGFlow供应商配置只属部署辅助。"
+  },
+  {
+    "pool_id": "de5efa36251483c3",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S7484",
+    "question": "OpenAI Agents SDK 的核心能力有哪些？",
+    "source_file": "aigc_interview_book/AI Agent基础/01_AIGC时代AI Agent基础高频考点.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "SDK能力枚举是框架基础辅助。"
+  },
+  {
+    "pool_id": "dea2676776f09f8c",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S7131",
+    "question": "如何保证变量的可见性？",
+    "source_file": "javaguide/docs/java/concurrent/java-concurrent-questions-02.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "变量可见性不涉及指定缓存或ID设计。"
+  },
+  {
+    "pool_id": "df1c88507fa738f8",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S1672",
+    "question": "ColBERT / late interaction 和普通 cross-encoder reranker 有什么区别？",
+    "source_file": "agent_camp/rag/reranking.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "lateInteraction与CrossEncoder重排比较直接匹配。"
+  },
+  {
+    "pool_id": "df23b4a80c8bcca8",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S1636",
+    "question": "热点：某条短链被明星转发，瞬间 QPS 达 100 万，如何防止单个 Redis Key 被打穿？",
+    "source_file": "php_interview_qa/docs/architecture/短链系统设计：唯一短码生成方案的架构权衡.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "短链热点Key保护可直接迁移到业务高并发缓存。"
+  },
+  {
+    "pool_id": "dff25b9cbccb9ffe",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S0087",
+    "question": "多轮对话 Agent 的记忆系统如何设计？",
+    "source_file": "2023542136117699915",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "记忆分层整体设计，只能辅助本专题。"
+  },
+  {
+    "pool_id": "e1f4bf998ec2ae96",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S8063",
+    "question": "RAG 生产落地中有哪些痛点？",
+    "source_file": "2058501690568053904",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "答案明确文档分块、检索、重排和引用痛点。"
+  },
+  {
+    "pool_id": "e1fa263b058232c3",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S0701",
+    "question": "Redis 和 Lua 脚本在项目里怎么用的？",
+    "source_file": "1974864573036266183",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RedisLua一般用法可能涉及库存，但无上下文和答案确认。"
+  },
+  {
+    "pool_id": "e294c0ab9f15e8f9",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S3740",
+    "question": "你觉得 Deep Research Agent 为什么会泄密？",
+    "source_file": "2052384579370104084",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "调研Agent搜索泄密是可借鉴的安全辅助。"
+  },
+  {
+    "pool_id": "e32afa00151ad183",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S1467",
+    "question": "3.黑盒系统如何去强约束与强优化？",
+    "source_file": "aigc_interview_book/开放性问题/AI业务场景问题.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "黑盒AI系统约束优化是通用辅助。"
+  },
+  {
+    "pool_id": "e4ee5ade94b961a4",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S0320",
+    "question": "Elasticsearch 为什么要有 minimum 主节点数？",
+    "source_file": "260416898",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "ES主节点数量不是Redis锁。"
+  },
+  {
+    "pool_id": "e56f8126620d31ca",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S6086",
+    "question": "Text-to-SQL 应用经验？",
+    "source_file": "2044963291714294662",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:6072#question",
+        "quote": "你们数仓 AI 这块有哪些探索？"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "明确问数仓Text2SQL应用经验。"
+  },
+  {
+    "pool_id": "e607327b049db609",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S4013",
+    "question": "微信朋友圈这样的社交系统，应该如何设计？",
+    "source_file": "agent_java_offer/docs/interview_prep/03_系统设计/04_搜索推荐与聊天/01_核心问答.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "朋友圈社交系统架构不是优惠券项目需求。"
+  },
+  {
+    "pool_id": "e607c4f1c92323f9",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S4342",
+    "question": "system prompt 调整会怎样影响工具使用行为？",
+    "source_file": "agent_camp/industry/anthropic/april-23-postmortem.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "Prompt对工具调用行为的影响直接相关。"
+  },
+  {
+    "pool_id": "e62f3844ea19a221",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S6906",
+    "question": "在集群环境下使用 Redis 加本地缓存，怎么保障本地缓存的数据一致性？",
+    "source_file": "2002377474739306893",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "多级缓存一致性直接可迁移。"
+  },
+  {
+    "pool_id": "e66a3391ef6e6462",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S2257",
+    "question": "RAG 的 Token 成本怎么控制？",
+    "source_file": "2029999895302628181",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Token成本是辅助指标，未明确检索和文档实现。"
+  },
+  {
+    "pool_id": "e7f54dbab1af08f2",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S3105",
+    "question": "Agent vs 多智能体 的区别是什么？",
+    "source_file": "ai_agents_from_zero/全书术语表.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "单多Agent定义直接对应架构协作选择。"
+  },
+  {
+    "pool_id": "e80ce1b7c42dcb47",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S0080",
+    "question": "LangChain 如何实现 Agentic 行为？",
+    "source_file": "1953848273824641638",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "LangChainAgent框架实现过泛。"
+  },
+  {
+    "pool_id": "e895719fb0714502",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S6756",
+    "question": "你说你的 Agent 能自动调研论文，那如果中间一篇论文抓取失败、另一篇摘要格式错了、第三篇需要重新检索，你的系统怎么保证最后不跑偏？",
+    "source_file": "2064455046058730417",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "明确考论文调研失败、重检索和不跑偏。"
+  },
+  {
+    "pool_id": "e9918b20d3c4627a",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S4666",
+    "question": "什么是人在回路（Human-in-the-loop）机制？在Agent系统开发中，如何合理设计人工审批断点，保障系统运行可靠性？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/阿里巴巴高频面试题.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "Agent人工审批断点直接对应工具权限。"
+  },
+  {
+    "pool_id": "ea50799da4eae147",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S8207",
+    "question": "现代 LLM 时代的 Agent 包含哪些核心能力？",
+    "source_file": "1999160608529072176",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "Agent核心能力总览离治理过远。"
+  },
+  {
+    "pool_id": "ea738b6621c711de",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S7325",
+    "question": "如果检索返回了很多相关的内容，如何选择最相关的？",
+    "source_file": "2019474229989516552",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确在检索结果中选择最相关内容，直接对应重排序。"
+  },
+  {
+    "pool_id": "eadc9db557bce219",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S8453",
+    "question": "你觉得RAG和微调在实际应用中应该如何选择？或者说什么时候两者结合会更好？",
+    "source_file": "2020504176908596450",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG与微调选型是辅助。"
+  },
+  {
+    "pool_id": "eafc948d8b7fb878",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S5176",
+    "question": "复杂 Agent 的最佳知识管理方案是什么？",
+    "source_file": "2062255639963898580",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "原始答案明确结构化知识与原始文档检索分流，可用于知识库组织。"
+  },
+  {
+    "pool_id": "ed38b4a5e46467c6",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S7706",
+    "question": "记忆冲突、过期和遗忘机制如何处理？",
+    "source_file": "aigc_interview_book/AI Agent基础/05_Agent记忆与上下文工程高频考点.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确考冲突、过期和遗忘。"
+  },
+  {
+    "pool_id": "edbb201e11cad02b",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S0080",
+    "question": "LangChain 如何实现 Agentic 行为？",
+    "source_file": "1953848273824641638",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "LangChainAgent框架行为是通用辅助。"
+  },
+  {
+    "pool_id": "edf14f17e275b824",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S7482",
+    "question": "为什么这么设计？能不能所有的子 Agent 共享工具？",
+    "source_file": "2065731240586745710",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:7416#question",
+        "quote": "你做的 coding agent 和 Claude Code 与 Codex 区别在哪？"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "多Agent工具隔离与共享直接对应协作边界。"
+  },
+  {
+    "pool_id": "ee085f512528b1bd",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S6409",
+    "question": "为什么客服是 LLM 应用第一个跑出 ROI 的赛道？什么场景特性让它适合？",
+    "source_file": "agent_camp/vertical/customer-service.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "客服赛道ROI原因是场景背景辅助。"
+  },
+  {
+    "pool_id": "ee200b5abc860301",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S6423",
+    "question": "客服 Agent 的\"人工升级\"什么时候触发？怎么交接才不让用户重复一遍问题？",
+    "source_file": "agent_camp/vertical/customer-service.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "客服转人工与交接直接对应异常恢复。"
+  },
+  {
+    "pool_id": "eed00a0e4b2a7736",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S7584",
+    "question": "介绍 DeepSearch 项目。",
+    "source_file": "2049517180367140326",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "明确介绍DeepSearch项目。"
+  },
+  {
+    "pool_id": "ef19ea880cf58457",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S7637",
+    "question": "RAG 到底是什么？它主要用来解决 LLM 的哪些核心问题？",
+    "source_file": "2061397201247637633",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "RAG定义与动机是基础辅助。"
+  },
+  {
+    "pool_id": "ef37c325240b62d6",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S2870",
+    "question": "针对通用的RAG，你觉得还有哪些改进点？",
+    "source_file": "686761933",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "答案明确query改写和层次索引等检索改进。"
+  },
+  {
+    "pool_id": "ef4f0fe4c01d9188",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S6506",
+    "question": "IterResearch 怎么解决上下文爆炸问题的？它的状态管理机制是什么？什么叫「常量工作空间」？",
+    "source_file": "2017996923244659208",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "调研系统上下文压缩是相邻状态工程。"
+  },
+  {
+    "pool_id": "ef6b9285327d1dcf",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S8400",
+    "question": "Code Agent 为什么需要 pip install 能力？",
+    "source_file": "1983274112102205322",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "CodeAgent依赖安装能力直接对应命令执行与环境管理。"
+  },
+  {
+    "pool_id": "efbe30435ad35ee6",
+    "query_id": "enterprise_qa",
+    "question_id": "question:2026-10-28-batch4-10000:S0697",
+    "question": "LangChain 和 LangGraph 有什么区别？",
+    "source_file": "2052788684676674120",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "框架选型是辅助。"
+  },
+  {
+    "pool_id": "efff6ec911c761f5",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S8381",
+    "question": "常见的向量数据库有哪些？它们有什么区别？",
+    "source_file": "1962941558333632556",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "向量数据库选型是记忆存储基础辅助。"
+  },
+  {
+    "pool_id": "f033c01685f525b5",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S7225",
+    "question": "CopyOnWriteArrayList 适合什么场景？",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/Java/课件/0016-copyonwritearraylist.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "CopyOnWriteArrayList不涉及指定实现。"
+  },
+  {
+    "pool_id": "f06fb26e505e802d",
+    "query_id": "memory_governance",
+    "question_id": "question:2026-10-28-batch4-10000:S4764",
+    "question": "Agent记忆模块如何迭代更新，新旧经验冲突时该怎样取舍留存？",
+    "source_file": "aigc_interview_book/大厂高频面试题（实时更新）/阿里巴巴高频面试题.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确考迭代更新和新旧冲突取舍。"
+  },
+  {
+    "pool_id": "f1cc7713213dc06a",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S2257",
+    "question": "RAG 的 Token 成本怎么控制？",
+    "source_file": "2029999895302628181",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Token成本治理是相邻性能辅助。"
+  },
+  {
+    "pool_id": "f26988b8c0f1a9d9",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S0035",
+    "question": "你用过分布式锁吗？用的哪种实现？Redis 还是 ZooKeeper？遇到过锁失效问题吗？怎么排查的？",
+    "source_file": "2036138531840643363",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确包含锁失效与排查。"
+  },
+  {
+    "pool_id": "f27456a642b35679",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S5913",
+    "question": "评分标准怎么设计？",
+    "source_file": "2049517180367140326",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:5729#question",
+        "quote": "智能面试智能体用了什么 Harness？"
+      }
+    ],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "面试评分设计是同场景辅助，未指定追问与记忆实现。"
+  },
+  {
+    "pool_id": "f286aafe8038a97d",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S2424",
+    "question": "如何避免工具调用越权？",
+    "source_file": "agent_java_offer/docs/interview_prep/01_AI/08_框架协议与工程化/01_核心问答.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "工具越权防护直接匹配。"
+  },
+  {
+    "pool_id": "f29bbd9f51408c0a",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S8826",
+    "question": "LLM 为什么不能直接当 Agent 用？",
+    "source_file": "2025530306627643091",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "LLM与Agent边界是基础辅助。"
+  },
+  {
+    "pool_id": "f29cce32c44632ce",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S3861",
+    "question": "数仓几百张表，schema全塞prompt放不下怎么办？",
+    "source_file": "2057741084151768011",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "大量表schema筛选直接对应数据库结构理解。"
+  },
+  {
+    "pool_id": "f2c25d3c67d4a1bc",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S1572",
+    "question": "16.如何针对AI业务的优先级进行轻重缓急排序？",
+    "source_file": "aigc_interview_book/开放性问题/AI业务场景问题.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "公司AI业务优先级不对应实现。"
+  },
+  {
+    "pool_id": "f34ec4bc360161da",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S6702",
+    "question": "Agent 系统中遇到外部业务知识与自定义 Prompt 指令冲突时如何处理？",
+    "source_file": "1983274112102205322",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "外部业务知识与指令冲突直接影响知识问答行为。"
+  },
+  {
+    "pool_id": "f39ba8f68278c7ab",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S0307",
+    "question": "Redis常用数据结构？",
+    "source_file": "655572324",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Redis常用结构是基础辅助，没有具体库存与缓存保护。"
+  },
+  {
+    "pool_id": "f3b39d9a46bb49ee",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S4265",
+    "question": "配置里的表和字段，如何变成业务实体？",
+    "source_file": "ai_agents_from_zero/实战项目-电商问数/8-表与字段信息同步到元数据库.md",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:4265#answer",
+        "quote": "Mapper 负责在业务实体和 ORM 模型之间做转换"
+      }
+    ],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "问数业务实体映射是工程辅助。"
+  },
+  {
+    "pool_id": "f4495a281be29206",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S6803",
+    "question": "在介绍 Agent 项目时，除了跑通主流程，面试官最期待听到什么？",
+    "source_file": "2060785188943164764",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "项目表达期待是相邻面试表达辅助。"
+  },
+  {
+    "pool_id": "f5c10d17075e2240",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S0518",
+    "question": "大模型应用面临哪些安全风险？如何应对？",
+    "source_file": "2034775608920642983",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "AI应用安全总体问题是辅助，未聚焦工具执行。"
+  },
+  {
+    "pool_id": "f69cbce48a5254bc",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S0144",
+    "question": "Redis 可以做加锁吗？如果加了锁之后服务挂了，别的实例拿不到锁了，怎么办？",
+    "source_file": "17320705535",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "进程宕机导致锁无法释放直接考释放及过期安全。"
+  },
+  {
+    "pool_id": "f6a57b5f82f86b26",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S0313",
+    "question": "为什么工业 RAG 需要 Hybrid Search？",
+    "source_file": "2037814816308516539",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "题干聚焦HybridSearch必要性，非重排本身。"
+  },
+  {
+    "pool_id": "f6c5cc86119f16e9",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S3365",
+    "question": "如何实现 get_table_data 工具？",
+    "source_file": "ai_agents_from_zero/实战项目-深度研搜/11-数据库查询子智能体与MySQL工具.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "调研项目数据库表读取工具偏内部数据，非网页与报告核心。"
+  },
+  {
+    "pool_id": "f71b183b4be98c28",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S8147",
+    "question": "Agent 的记忆怎么设计？",
+    "source_file": "2024857901227885757",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "Agent记忆设计直接匹配。"
+  },
+  {
+    "pool_id": "f7290722131be2e5",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S3991",
+    "question": "准确率怎么定义的？评测集哪来的？",
+    "source_file": "2057741084151768011",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "答案明确SQL执行结果一致性和历史取数工单评测。"
+  },
+  {
+    "pool_id": "f74c60b59ccc780e",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S5840",
+    "question": "为什么用Server-Sent Events而不是WebSocket做流式输出？",
+    "source_file": "1971540523425732447",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "流式通信协议是平台工程辅助。"
+  },
+  {
+    "pool_id": "f7bd3900dd503a62",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S1404",
+    "question": "String 有几种底层编码？分别什么时候用？",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/Java/课件/0052-redis-basic-types.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Redis字符串编码属于基础辅助。"
+  },
+  {
+    "pool_id": "f7e576fb637b3080",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S3042",
+    "question": "Agent 架构里的 memory、planning、reflection 分别解决什么问题？",
+    "source_file": "agent_camp/agent/definition.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "记忆规划反思组件总览是基础辅助。"
+  },
+  {
+    "pool_id": "f953504021398322",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S2182",
+    "question": "你如何定义基于 LLM 的 Agent？核心组件有哪些？软件 Agent 与具身 Agent 有何不同？",
+    "source_file": "agent_java_offer/docs/interview_prep/01_AI/01_Agent基础/01_核心问答.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Agent定义及具身边界是基础辅助。"
+  },
+  {
+    "pool_id": "fa2d48c4e2ec1353",
+    "query_id": "react_hooks",
+    "question_id": "question:2026-10-28-batch4-10000:S2392",
+    "question": "在你的项目中，如何处理高并发场景下的限流问题？请结合具体实现说明。",
+    "source_file": "ai_agent_interview_240/skills/project-mock-interview/SKILL.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "并发限流不考Hooks。"
+  },
+  {
+    "pool_id": "fa72c0f72eaea28c",
+    "query_id": "chatbi",
+    "question_id": "question:2026-10-28-batch4-10000:S0083",
+    "question": "LazyLLM 中如何实现 text2SQL 功能？",
+    "source_file": "1927013827951714787",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "明确考Text2SQL实现。"
+  },
+  {
+    "pool_id": "facc63138e4af5c5",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S8289",
+    "question": "JEP 310: 应用程序类数据共享（扩展 CDS 功能）",
+    "source_file": "javaguide/docs/java/new-features/java10.md",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "JVM类数据共享不是业务缓存设计。"
+  },
+  {
+    "pool_id": "fae32f9334f08bf1",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S6528",
+    "question": "Deep Research 用的是 reasoning model（o3/Claude Opus Thinking）还是普通 model？为什么？",
+    "source_file": "agent_camp/vertical/deep-research.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 1,
+    "reason": "调研模型选型是同场景辅助。"
+  },
+  {
+    "pool_id": "faf3a2181acd3326",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S0405",
+    "question": "LazyLLM 中如何配置 RAG 的召回、重排、生成 pipeline？",
+    "source_file": "1927013827951714787",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "RAG召回重排生成配置明确包含重排实现。"
+  },
+  {
+    "pool_id": "fb3d5be7d4acaf30",
+    "query_id": "customer_service",
+    "question_id": "question:2026-10-28-batch4-10000:S7002",
+    "question": "介绍一下你之前做过的 AI 项目，重点讲讲业务背景和技术架构。",
+    "source_file": "2015867200725083830",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:7008#question",
+        "quote": "你们的客服系统用的是什么模型？为什么选这个模型？"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "上下文确认客服项目架构介绍，可直接用于场景准备。"
+  },
+  {
+    "pool_id": "fdb2c87da8e20beb",
+    "query_id": "short_url",
+    "question_id": "question:2026-10-28-batch4-10000:S2837",
+    "question": "MongoDB ObjectId 方案如何生成分布式 ID？",
+    "source_file": "javaguide/docs/distributed-system/distributed-id.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "ObjectId分布式ID方案直接匹配。"
+  },
+  {
+    "pool_id": "fdf6fd5b3f0cf5e4",
+    "query_id": "local_life",
+    "question_id": "question:2026-10-28-batch4-10000:S7855",
+    "question": "项目里什么时候你会主动选 ReentrantLock 而不是 synchronized？",
+    "source_file": "ai_agent_interview_240/docs/02-语言八股/Java/课件/0024-reentrantlock.md",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Java锁选型属于相邻并发基础。"
+  },
+  {
+    "pool_id": "fdfceb9970216123",
+    "query_id": "coding_agent",
+    "question_id": "question:2026-10-28-batch4-10000:S6121",
+    "question": "你做的 coding agent 和 Claude Code 与 Codex 区别在哪？",
+    "source_file": "2065731240586745710",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "明确编程Agent产品差异设计。"
+  },
+  {
+    "pool_id": "fe6f3285677efd84",
+    "query_id": "ai_interview",
+    "question_id": "question:2026-10-28-batch4-10000:S7493",
+    "question": "在多 Agent 协作中，如何保证上下游 Agent 之间的数据契约？",
+    "source_file": "2068378881724256346",
+    "context_refs": [
+      {
+        "locator": "sample.jsonl:7493#answer",
+        "quote": "Tech Interviewer 拿到的是 Resume Analyst 输出的「技能缺口 + 面试重点」"
+      }
+    ],
+    "grade": 2,
+    "scene_match": 1,
+    "reason": "答案明确简历分析到技术面试官的数据契约。"
+  },
+  {
+    "pool_id": "fe9584f1bf00875d",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S1657",
+    "question": "BGE-reranker、Cohere Rerank、Jina、Voyage 这类方案怎么选？",
+    "source_file": "agent_camp/rag/reranking.md",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确考多个reranker方案选型。"
+  },
+  {
+    "pool_id": "fe95e4e9f4df50b1",
+    "query_id": "rag_rerank_focus",
+    "question_id": "question:2026-10-28-batch4-10000:S0685",
+    "question": "Rerank的作用是什么？全链路性能怎么优化？",
+    "source_file": "2053528876014482452",
+    "context_refs": [],
+    "grade": 2,
+    "scene_match": 0,
+    "reason": "明确考重排作用和性能优化。"
+  },
+  {
+    "pool_id": "feb83cfaeed9e70d",
+    "query_id": "research_report",
+    "question_id": "question:2026-10-28-batch4-10000:S8207",
+    "question": "现代 LLM 时代的 Agent 包含哪些核心能力？",
+    "source_file": "1999160608529072176",
+    "context_refs": [],
+    "grade": 1,
+    "scene_match": 0,
+    "reason": "Agent核心能力概述过泛。"
+  },
+  {
+    "pool_id": "ffc244c093ec5d5c",
+    "query_id": "redis_lock",
+    "question_id": "question:2026-10-28-batch4-10000:S2561",
+    "question": "你在项目中使用过哪些设计模式？",
+    "source_file": "2017585012644525513",
+    "context_refs": [],
+    "grade": 0,
+    "scene_match": 0,
+    "reason": "设计模式不考Redis锁。"
+  }
+]

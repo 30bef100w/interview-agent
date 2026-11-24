@@ -1,4 +1,5 @@
 from app.models.admin import QuotaGrant, SystemLog
+from app.models.daily import DailyQuestion
 from app.models.feedback import UserFeedback
 from app.models.interview import (
     Answer,
@@ -16,6 +17,7 @@ from app.models.user import User
 __all__ = [
     "Answer",
     "CodeSubmission",
+    "DailyQuestion",
     "InterviewSession",
     "InterviewOperation",
     "LLMUsage",

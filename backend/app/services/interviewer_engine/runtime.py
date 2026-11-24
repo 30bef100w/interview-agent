@@ -418,10 +418,16 @@ class RuntimeMixin:
             "严禁把多个问点串成一长串；"
             "若本题考点不在白名单内，禁止说简历提到过，直接按目标岗位提问即可"
         )
-        streaming_ask = hasattr(self.llm, "emit_tokens")
+        streaming_ask = hasattr(self.llm, "emit_tokens") and hasattr(self.llm, "chat_stream")
         raw: dict = {}
         if streaming_ask:
-            question = self.llm.chat_text(ASK_QUESTION_STREAM_SYSTEM, user)
+            chunks: list[str] = []
+            for delta in self.llm.chat_stream(ASK_QUESTION_STREAM_SYSTEM, user):
+                if not delta:
+                    continue
+                chunks.append(delta)
+                self._stream_interviewer_message(delta)
+            question = "".join(chunks).strip()
             ref_answer = ""
         else:
             raw = self.llm.chat_json(ASK_QUESTION_SYSTEM, user)

@@ -1,4 +1,5 @@
 import json
+import logging
 import uuid
 from pathlib import Path
 
@@ -61,7 +62,7 @@ def _to_out(r: Resume) -> ResumeOut:
 
 def _get_owned_resume(db: Session, resume_id: int, user_id: int) -> Resume:
     resume = db.get(Resume, resume_id)
-    if resume is None or resume.user_id != user_id:
+    if resume is None or resume.user_id != user_id or resume.deleted_at is not None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="简历不存在")
     return resume
 
@@ -73,7 +74,7 @@ def list_resumes(
 ) -> list[ResumeOut]:
     resumes = db.scalars(
         select(Resume)
-        .where(Resume.user_id == current_user.id)
+        .where(Resume.user_id == current_user.id, Resume.deleted_at.is_(None))
         .order_by(Resume.created_at.desc())
     ).all()
     return [_to_out(r) for r in resumes]
@@ -174,23 +175,25 @@ def delete_resume(
     db: Session = Depends(get_db),
 ) -> None:
     resume = _get_owned_resume(db, resume_id, current_user.id)
-    # 若仍有关联面试会话则拒绝删除，避免外键/孤儿数据
+    # 保留面试引用的简历快照，从列表移除，不级联删除历史面试。
     from app.models import InterviewSession
 
     used = db.scalars(
         select(InterviewSession.id).where(InterviewSession.resume_id == resume_id).limit(1)
     ).first()
     if used is not None:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="该简历已用于面试，无法删除。可保留并上传新简历。",
-        )
+        resume.deleted_at = datetime.now(timezone.utc)
+        db.commit()
+        return
     stored = (getattr(resume, "stored_path", None) or "").strip()
-    if stored:
-        (UPLOAD_DIR / Path(stored).name).unlink(missing_ok=True)
     db.execute(delete(ResumeBulletNote).where(ResumeBulletNote.resume_id == resume_id))
     db.delete(resume)
     db.commit()
+    if stored:
+        try:
+            (UPLOAD_DIR / Path(stored).name).unlink(missing_ok=True)
+        except OSError:
+            logging.getLogger(__name__).warning("resume file cleanup failed after deletion")
 
 
 @router.get("/{resume_id}/file")
@@ -217,6 +220,66 @@ def download_resume_file(
         media_type="application/pdf",
         filename=resume.filename or path.name,
         content_disposition_type="inline",
+    )
+
+
+@router.get("/{resume_id}/pages")
+def resume_page_count(
+    resume_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """返回 PDF 页数，供前端图片预览分页。"""
+    resume = _get_owned_resume(db, resume_id, current_user.id)
+    stored = (getattr(resume, "stored_path", None) or "").strip()
+    if not stored:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="该简历没有可预览的 PDF")
+    path = UPLOAD_DIR / Path(stored).name
+    if not path.is_file():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="PDF 文件已丢失，请重新上传")
+    try:
+        import fitz
+
+        with fitz.open(path) as doc:
+            pages = doc.page_count
+    except Exception:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="PDF 无法打开，请重新上传")
+    return {"pages": pages}
+
+
+@router.get("/{resume_id}/page/{page_no}")
+def resume_page_image(
+    resume_id: int,
+    page_no: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """把 PDF 指定页渲染成 PNG，避免依赖浏览器 PDF 插件。"""
+    from fastapi.responses import Response
+
+    resume = _get_owned_resume(db, resume_id, current_user.id)
+    stored = (getattr(resume, "stored_path", None) or "").strip()
+    if not stored:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="该简历没有可预览的 PDF")
+    path = UPLOAD_DIR / Path(stored).name
+    if not path.is_file():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="PDF 文件已丢失，请重新上传")
+    try:
+        import fitz
+
+        with fitz.open(path) as doc:
+            if page_no < 1 or page_no > doc.page_count:
+                raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="页码超出范围")
+            pix = doc[page_no - 1].get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
+            data = pix.tobytes("png")
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="PDF 页面渲染失败")
+    return Response(
+        content=data,
+        media_type="image/png",
+        headers={"Cache-Control": "private, max-age=300"},
     )
 
 

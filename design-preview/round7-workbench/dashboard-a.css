@@ -1,0 +1,145 @@
+/* A 版精简：保留刊头，只调整内容密度，不影响 B / C。 */
+.wb-refined .wb-head {
+  align-items: center;
+  padding-top: 22px;
+}
+
+.wb-refined .wb-head h2 {
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.wb-refined .wb-kpis { margin-top: 18px; }
+.wb-refined .wb-kpi { padding: 16px 20px 18px; }
+.wb-refined .wb-kpi-label { font-size: 12px; }
+.wb-refined .wb-live-card { padding: 18px 22px; }
+.wb-refined .wb-live-main > span { margin-top: 6px; }
+.wb-refined .wb-layout {
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+.wb-refined .wb-table th,
+.wb-refined .wb-table td { padding-left: 14px; padding-right: 14px; }
+.wb-refined .wb-table td { padding-top: 16px; padding-bottom: 16px; }
+.wb-refined .wb-table th:nth-child(2) { width: 37%; }
+.wb-refined .wb-table td:first-child,
+.wb-refined .wb-table td:nth-child(4),
+.wb-refined .wb-table td:last-child { white-space: nowrap; }
+.wb-refined .wb-resume-name { overflow-wrap: anywhere; }
+.wb-refined .wb-resume-meta { margin-top: 7px; color: var(--muted); }
+.wb-refined .wb-feishu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.wb-refined .wb-activity { margin-top: 0; }
+.wb-refined .wb-activity .wb-bars { padding: 20px 30px 18px; }
+.wb-refined .side-nav button.side-link {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.wb-refined .side-nav button.side-link:hover { background: var(--accent-soft); }
+.wb-refined :is(a, button):focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1200px) {
+  .wb-refined .wb-layout { grid-template-columns: minmax(0, 1fr); }
+  .wb-refined .wb-layout > aside { gap: 14px; }
+}
+
+@media (max-width: 768px) {
+  .wb-refined .wb-masthead-side {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    width: 100%;
+    gap: 10px;
+    padding-bottom: 0;
+  }
+  .wb-refined .wb-masthead-side > span { margin-right: auto; }
+  .wb-refined .wb-head { padding-top: 18px; }
+  .wb-refined .wb-head h2 { font-size: 22px; }
+  .wb-refined .wb-kpi { padding: 14px 16px; }
+  .wb-refined .wb-live-card { flex-wrap: wrap; gap: 14px; padding: 16px; }
+  .wb-refined .wb-live-card > .btn { width: 100%; }
+  .wb-refined .wb-ring { width: 54px; height: 54px; }
+  .wb-refined .wb-table th,
+  .wb-refined .wb-table td { padding: 13px 10px; }
+  .wb-refined .wb-table th:nth-child(3),
+  .wb-refined .wb-table td:nth-child(3) { display: none; }
+  .wb-refined .wb-table td:first-child { white-space: normal; }
+  .wb-refined .wb-panel-head { padding: 14px 16px; }
+  .wb-refined .wb-activity .wb-bars { gap: 8px; padding: 20px 16px 16px; }
+}
+
+/* 刊头花纹：极浅斜纹纸底 + 右上涟漪圈 + 大问号水印 + 底部刻度线 */
+.wb-refined .wb-masthead {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 22px 16px;
+  border: 1px solid var(--border);
+  border-bottom: 3px double var(--fg);
+  background:
+    repeating-linear-gradient(45deg, rgb(2 132 199 / 0.035) 0 1px, transparent 1px 14px),
+    linear-gradient(180deg, #fbfdff 0%, #ffffff 100%);
+}
+
+/* 大问号水印 */
+.wb-refined .wb-masthead::before {
+  content: "?";
+  position: absolute;
+  top: -52px;
+  right: 150px;
+  color: rgb(2 132 199 / 0.05);
+  font-family: var(--serif);
+  font-size: 200px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 右上涟漪圈 */
+.wb-refined .wb-masthead::after {
+  content: "";
+  position: absolute;
+  top: -96px;
+  right: -84px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  border: 1px solid rgb(2 132 199 / 0.1);
+  box-shadow:
+    0 0 0 24px rgb(2 132 199 / 0.028),
+    0 0 0 48px rgb(2 132 199 / 0.022),
+    0 0 0 72px rgb(2 132 199 / 0.016);
+  pointer-events: none;
+}
+
+/* 底部刻度线 */
+.wb-refined .wb-masthead-top {
+  position: relative;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgb(15 23 42 / 0.14);
+}
+
+.wb-refined .wb-masthead-main {
+  position: relative;
+}
+
+.wb-refined .wb-masthead-brand,
+.wb-refined .wb-masthead-side {
+  position: relative;
+  z-index: 1;
+}

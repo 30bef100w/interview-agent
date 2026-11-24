@@ -448,3 +448,15 @@ body {
     display: none;
   }
 }
+
+/* 工作空间沿用浅蓝渐变，给白色内容区留出清楚的层次。 */
+.app-canvas {
+  background: linear-gradient(150deg, #e9f5ff, #f7fbff 65%, #edf6fc);
+  background-attachment: fixed;
+}
+
+@media (prefers-color-scheme: dark) {
+  .app-canvas {
+    background: linear-gradient(150deg, #13273b, #101b2b);
+  }
+}

@@ -54,6 +54,7 @@ def ensure_schema() -> None:
         )
         _add_column(conn, "resumes", "analysis_json", "analysis_json TEXT")
         _add_column(conn, "resumes", "review_tree_json", "review_tree_json TEXT")
+        _add_column(conn, "resumes", "deleted_at", "deleted_at TIMESTAMP")
         _add_column(
             conn,
             "resumes",

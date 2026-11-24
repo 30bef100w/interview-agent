@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>深问 · 工作台 · 蓝白示例</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="workspace.css" />
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 4v4h4M12 7v5l3 2" /></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l3.5-4.5 3 2.5L17 7" /></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8l-4-5Z" /><path d="M14 3v5h5M9.5 13h5M9.5 17h5" /></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 7 3 7 3 7H3s3 0 3-7M10 19a2 2 0 0 0 4 0" /></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2.5" /><circle cx="8" cy="17" r="2.5" /></symbol>
+  <symbol id="i-report" viewBox="0 0 24 24"><path d="M4 20V5a1 1 0 0 1 1-1h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z" /><path d="M8.5 12h7M8.5 15.5h4" /></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z" /><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" /></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8V14" /><circle cx="12" cy="17" r="0.8" /></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6M3 17l6.5-5M21 17l-6.5-5" /></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0 4 4m-4-4L8 8" /><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" /></symbol>
+  <symbol id="i-notebook" viewBox="0 0 24 24"><path d="M7 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" /><path d="M9 7h7M9 11h7M9 15h4" /></symbol>
+</svg>
+
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark serif">深</span>
+      <span>
+        <span class="brand-name">深问</span>
+        <span class="brand-sub">DEEPASK</span>
+      </span>
+    </a>
+
+    <a class="side-cta" href="setup.html">
+      <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-mic" /></svg>
+      开始面试
+    </a>
+
+    <nav class="side-nav">
+      <a class="side-link is-active" href="index.html">
+        <svg class="ic" viewBox="0 0 24 24"><use href="#i-target" /></svg>工作台
+      </a>
+      <a class="side-link" href="#">
+        <svg class="ic" viewBox="0 0 24 24"><use href="#i-history" /></svg>面试记录
+      </a>
+      <a class="side-link" href="#">
+        <svg class="ic" viewBox="0 0 24 24"><use href="#i-chart" /></svg>成长档案
+      </a>
+      <a class="side-link" href="#">
+        <svg class="ic" viewBox="0 0 24 24"><use href="#i-file" /></svg>我的简历
+      </a>
+    </nav>
+
+    <div class="side-tools">
+      <p class="side-tools-label">工具</p>
+      <div class="tool-grid">
+        <a class="tool-link" href="#">
+          <svg class="ic" viewBox="0 0 24 24"><use href="#i-bell" /></svg>通知<span class="tool-dot">2</span>
+        </a>
+        <a class="tool-link" href="#">
+          <svg class="ic" viewBox="0 0 24 24"><use href="#i-sliders" /></svg>模型设置
+        </a>
+        <a class="tool-link" href="#">
+          <svg class="ic" viewBox="0 0 24 24"><use href="#i-report" /></svg>用量查询
+        </a>
+        <a class="tool-link" href="#">
+          <svg class="ic" viewBox="0 0 24 24"><use href="#i-chat" /></svg>飞书面试
+        </a>
+        <a class="tool-link" href="#">
+          <svg class="ic" viewBox="0 0 24 24"><use href="#i-help" /></svg>帮助
+        </a>
+        <a class="tool-link" href="style-guide.html"><svg class="ic" viewBox="0 0 24 24"><use href="#i-report" /></svg>设计规范</a>
+      </div>
+    </div>
+
+    <div class="side-bottom">
+      <div class="account">
+        <span class="avatar">X</span>
+        <span>
+          <span class="account-name">xuyongqi</span>
+          <span class="account-role">个人账号</span>
+        </span>
+      </div>
+      <div class="side-bottom-links">
+        <button class="text-btn" type="button">设置</button>
+        <button class="text-btn" type="button">退出</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="mobile-bar">
+      <div class="mobile-left">
+        <button class="menu-btn" id="menu-toggle" type="button" aria-label="打开导航">☰</button>
+        <a class="brand" href="index.html">
+          <span class="brand-mark serif">深</span>
+          <span class="brand-name">深问</span>
+        </a>
+      </div>
+      <a class="btn btn-primary btn-sm" href="setup.html">开始面试</a>
+    </div>
+
+    <div class="content">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">面试工作台</p>
+          <h1>下午好，xuyongqi</h1>
+          <p class="sub">多练一场，面试多一分把握。今天想练点什么？</p>
+        </div>
+        <div class="head-actions">
+          <a class="btn btn-primary" href="setup.html">
+            开始一场面试
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-arrow" /></svg>
+          </a>
+          <a class="btn btn-ghost" href="#">管理简历</a>
+        </div>
+      </header>
+
+      <section class="focus-card">
+        <div class="focus-main">
+          <div class="focus-topline">
+            <p class="card-kicker">继续上次练习</p>
+            <span class="focus-badge">进行中</span>
+          </div>
+          <h2>后端开发 · 全流程混合面</h2>
+          <p class="focus-meta">
+            <span>2026-11-16 14:22 开始</span>
+            <span>已回答 2 轮</span>
+            <span>题单 8 题</span>
+          </p>
+          <div class="focus-progress">
+            <div class="bar"><i style="width: 25%"></i></div>
+            <span>第 3 / 8 轮</span>
+          </div>
+        </div>
+        <div class="focus-actions">
+          <a class="btn btn-primary" href="interview.html">继续面试 →</a>
+          <a class="btn btn-ghost" href="#">回看已答内容</a>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="stat">
+          <span class="stat-value">24</span>
+          <span class="stat-label">累计面试</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">18</span>
+          <span class="stat-label">已出报告</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">1</span>
+          <span class="stat-label">进行中</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">78<small>/100</small></span>
+          <span class="stat-label">最近评分</span>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>最近面试</h2>
+            <a href="#">全部记录 →</a>
+          </div>
+
+          <div class="session-row">
+            <span class="session-icon">
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-mic" /></svg>
+            </span>
+            <div class="session-main">
+              <div class="session-title">后端开发 · 全流程混合面 <span class="pill">进行中</span></div>
+              <div class="session-sub">2026-11-16 14:22 · 已回答 2 / 8 轮</div>
+            </div>
+            <a class="session-go" href="interview.html">继续面试 →</a>
+          </div>
+
+          <div class="session-row">
+            <span class="session-icon">
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-mic" /></svg>
+            </span>
+            <div class="session-main">
+              <div class="session-title">Java 后端专项 · 项目深挖 <span class="pill pill-done">已结束</span></div>
+              <div class="session-sub">2026-11-15 20:10 · 8 轮回答</div>
+            </div>
+            <div class="session-score">
+              <b>82</b>
+              <span>查看报告</span>
+            </div>
+          </div>
+
+          <div class="session-row">
+            <span class="session-icon">
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-mic" /></svg>
+            </span>
+            <div class="session-main">
+              <div class="session-title">算法专场 · 数组与哈希 <span class="pill pill-done">已结束</span></div>
+              <div class="session-sub">2026-11-14 19:30 · 5 轮回答</div>
+            </div>
+            <div class="session-score">
+              <b>76</b>
+              <span>查看报告</span>
+            </div>
+          </div>
+
+          <div class="session-row">
+            <span class="session-icon">
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-mic" /></svg>
+            </span>
+            <div class="session-main">
+              <div class="session-title">HR 行为面 <span class="pill pill-warn">已退出</span></div>
+              <div class="session-sub">2026-11-13 21:05 · 已回答 4 轮</div>
+            </div>
+            <a class="session-go" href="setup.html">再练一场 →</a>
+          </div>
+        </section>
+
+        <aside class="side-stack">
+          <section class="panel quick">
+            <h2 class="panel-title">快捷入口</h2>
+            <a class="quick-link" href="#">
+              <span class="quick-icon">
+                <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-upload" /></svg>
+              </span>
+              <span class="quick-main">
+                <b>上传 / 管理简历</b>
+                <small>更新后作为下一场的提问依据</small>
+              </span>
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-arrow" /></svg>
+            </a>
+            <a class="quick-link" href="#">
+              <span class="quick-icon">
+                <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-notebook" /></svg>
+              </span>
+              <span class="quick-main">
+                <b>简历复盘</b>
+                <small>按项目逐条检查可讲深度</small>
+              </span>
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-arrow" /></svg>
+            </a>
+            <a class="quick-link" href="#">
+              <span class="quick-icon">
+                <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-sliders" /></svg>
+              </span>
+              <span class="quick-main">
+                <b>模型设置</b>
+                <small>调整轮次、去重与语音</small>
+              </span>
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-arrow" /></svg>
+            </a>
+            <a class="quick-link" href="#">
+              <span class="quick-icon">
+                <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-report" /></svg>
+              </span>
+              <span class="quick-main">
+                <b>用量查询</b>
+                <small>查看本月的面试与模型消耗</small>
+              </span>
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><use href="#i-arrow" /></svg>
+            </a>
+          </section>
+
+          <section class="panel tips">
+            <h2 class="panel-title">回答小贴士</h2>
+            <ul>
+              <li>先交代背景和你个人负责的部分。</li>
+              <li>讲清楚权衡：为什么选这个方案。</li>
+              <li>用数据或现象说明结果，避免只说“提升了”。</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <p class="page-foot">本地设计示例 · 页面内为示例数据，未连接生产服务</p>
+    </div>
+  </main>
+  <div class="sidebar-scrim" id="sidebar-scrim"></div>
+</div>
+<script src="preview.js"></script>
+</body>
+</html>

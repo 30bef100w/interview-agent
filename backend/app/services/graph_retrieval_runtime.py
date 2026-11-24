@@ -6,6 +6,7 @@ remains immutable; callers own the legacy fallback when preparation fails.
 from __future__ import annotations
 
 from dataclasses import replace
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 import random
@@ -175,11 +176,25 @@ class GraphRetrievalRuntime:
         role_set = set(roles)
         asked_norms, asked_question_ids = tuple(asked_norms), tuple(asked_question_ids)
         per_project = max(1, material_limit // max(1, len(projects)))
-        for index, project in enumerate(projects):
+        # Seed resolution reads an immutable graph/catalog. Resolve independent
+        # projects concurrently, then consume in their original order so graph
+        # quotas, cross-project deduplication and reranking stay deterministic.
+        progress = getattr(self, "on_progress", None)
+        def report(step, index, fraction=0):
+            if callable(progress):
+                progress(step, index, len(projects), fraction)
+        report("graph_seed_resolution", 0)
+        def resolve_seed(index, project):
             started = time.perf_counter()
             resolution = self.resolver.resolve(project, self.llm, project_id=f"p{index + 1}",
                                                company=company, focus=focus)
-            seed_ms = (time.perf_counter() - started) * 1000
+            return resolution, (time.perf_counter() - started) * 1000
+        with ThreadPoolExecutor(max_workers=max(1, min(3, len(projects)))) as pool:
+            pending = [pool.submit(resolve_seed, i, project) for i, project in enumerate(projects)]
+            resolved = [future.result() for future in pending]
+        for index, project in enumerate(projects):
+            resolution, seed_ms = resolved[index]
+            report("graph_project_retrieve", index)
             domains.extend(resolution.query.concept_ids)
             started = time.perf_counter()
             result = self.retriever.project_retrieve(
@@ -198,6 +213,7 @@ class GraphRetrievalRuntime:
             shortlist_n = max(limit, min(100, max(1, settings.graph_rerank_shortlist)))
             shortlist = select_quota(rows, replace(cfg, final_limit=shortlist_n), has_scene)
             rank_status = "disabled"; rank_error = ""; started = time.perf_counter()
+            report("graph_project_rerank", index, .5)
             if settings.graph_rerank_enabled and len(shortlist) > 1:
                 try:
                     shortlist = rerank(shortlist, self.llm, project_text=resolution.query.project_text,
@@ -232,6 +248,7 @@ class GraphRetrievalRuntime:
                 "rerank_ms": round(rerank_ms, 3), "rerank_status": rank_status, "rerank_error": rank_error,
                 "trace": result["meta"]["trace"],
             })
+            report("graph_project_done", index, 1)
         # Round-robin so a limited planner prompt still contains every project.
         ordered = []
         for offset in range(max((len([h for h in hits if h["graph_project_id"] == m["project_id"]]) for m in meta), default=0)):

@@ -1,0 +1,11 @@
+.shell { display: flex; flex: 1; min-width: 0; min-height: 100dvh; }
+.main { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.mobileNavigation { display: none; }
+@media (max-width: 767px) {
+  .shell { flex-direction: column; }
+  .main { order: 2; }
+  .mobileNavigation { position: sticky; bottom: 0; z-index: 30; order: 3; display: flex; flex-shrink: 0; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid #dceaf5; background: rgb(255 255 255 / 96%); }
+}
+@media (prefers-color-scheme: dark) {
+  .mobileNavigation { background: #111c2d; border-color: #27394d; }
+}

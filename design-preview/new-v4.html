@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>深问 · 面试设置预览</title>
+  <link rel="stylesheet" href="./styles-v3.css" />
+<link rel="stylesheet" href="./responsive-v3.css" /><link rel="stylesheet" href="./studio-v4.css"/></head>
+<body>
+<div class="shell">
+  <aside class="sidebar compact"><a class="logo" href="./index-v4.html"><span class="logo-mark">深</span><span><b>深问</b><small>DEEPASK</small></span></a><div class="side-caption">我的空间</div><nav><a class="side-link home-link" href="./index-v4.html" title="工作台"><span data-icon="target"></span>工作台</a><a class="side-link" href="./growth-v4.html" title="成长档案"><span data-icon="chart"></span>成长档案</a><a class="side-link" href="./history-v4.html" title="面试记录"><span data-icon="history"></span>面试记录</a><a class="side-link" href="./review-v4.html"><span data-icon="file"></span>简历复盘</a><a class="side-link" href="./settings-v4.html"><span data-icon="sliders"></span>模型设置</a><a class="side-link" href="./usage-v4.html"><span data-icon="report"></span>用量查询</a></nav><div class="sidebar-bottom"><button class="side-link sidebar-contact" type="button" data-action="contact" aria-haspopup="dialog" aria-label="联系我们 / 问题反馈" title="联系我们 / 问题反馈"><span data-icon="contact"></span><span>联系我们</span></button><a class="ops-link" href="./admin-v4.html"><span data-icon="shield"></span>进入运维后台 <i>→</i></a><div class="account"><span class="avatar">X</span><span><b>xuyongqi</b><small>个人账号</small></span></div></div></aside>
+  <main class="main">
+    <header class="topbar"><div class="breadcrumb"><a href="./index-v4.html">工作台</a><span>/</span>开始面试</div></header>
+    <div class="content setup-content">
+      <div class="setup-heading"><p class="eyebrow">新建练习 / NEW SESSION</p><h1>面试设置</h1><p class="setup-subtitle">先确定练习内容，再按你的节奏调整。</p></div>
+      <div class="setup-layout">
+        <form id="interviewSetup" class="setup-form">
+          <section class="panel setup-section">
+            <div class="setup-title"><span>01</span><div><h2>选择简历</h2><p>面试官会围绕你的技术栈和项目经历提问。</p></div></div>
+            <label class="resume-choice"><span class="stat-icon blue" data-icon="file"></span><span><b>后端开发_简历.pdf</b><small>示例简历 · 已解析</small></span><input type="radio" name="resume" checked aria-label="选择示例简历" /></label>
+            <button class="plain-button" type="button" data-action="upload">＋ 上传其他简历</button>
+          </section>
+          <section class="panel setup-section">
+            <div class="setup-title"><span>02</span><div><h2>面试方式</h2><p>练一次完整流程，或集中突破一个环节。</p></div></div>
+            <div class="mode-grid">
+              <label class="mode-option"><input type="radio" name="mode" value="full" checked /><span class="mode-body"><span data-icon="target"></span><b>全流程面试</b><small>项目、技术基础、算法与 HR，模拟完整面试</small><span class="mode-tag">适合综合练习</span></span></label>
+              <label class="mode-option"><input type="radio" name="mode" value="specialized" /><span class="mode-body"><span data-icon="mic"></span><b>专项专场</b><small>聚焦一个环节，集中练习薄弱项</small><span class="mode-tag">适合针对性提升</span></span></label>
+            </div>
+            <fieldset id="specializedTypes" class="specialized-types" hidden><legend>选择训练环节</legend><label><input type="radio" name="type" value="项目深挖" checked />项目深挖</label><label><input type="radio" name="type" value="技术基础" />技术基础</label><label><input type="radio" name="type" value="HR 行为面" />HR 行为面</label></fieldset>
+          </section>
+          <section class="panel setup-section">
+            <div class="setup-title"><span>03</span><div><h2>面试目标 <em>选填</em></h2><p>设置目标岗位，让提问更贴近你的求职方向。</p></div></div>
+            <div class="field-grid"><label>目标岗位<select id="targetRole"><option>后端开发</option><option>前端开发</option><option>算法工程师</option><option>产品经理</option></select></label><label>目标公司<input id="targetCompany" placeholder="例如：字节跳动、腾讯" maxlength="50" /></label></div>
+            <button class="plain-button" type="button" data-action="jd" aria-haspopup="dialog">＋ 添加岗位描述</button><p id="jdPreview" class="modal-caption" hidden></p>
+          </section>
+        </form>
+        <aside class="panel setup-summary"><p class="summary-kicker">本场练习</p><h2 id="summaryMode">全流程混合面</h2><p class="summary-intro">确认设置后开始本场面试。</p><button class="custom-shortcut" type="button" data-action="custom" aria-haspopup="dialog"><span class="custom-shortcut-icon" data-icon="sliders"></span><span><b>自定义面试</b><small>调整轮次、重点与环节</small></span><span class="entry-arrow">↗</span></button><dl><div><dt>简历</dt><dd>后端开发_简历.pdf</dd></div><div><dt>目标岗位</dt><dd id="summaryRole">后端开发</dd></div><div><dt>总轮次</dt><dd id="summaryCount">8 轮</dd></div></dl><div class="custom-summary"><div><b>自定义设置</b><span id="customState" role="status" aria-live="polite">使用默认</span></div><ul id="customSummary" hidden></ul></div><div class="summary-stages"><span>自我介绍</span><i>→</i><span>项目 / 技术</span><i>→</i><span>总结复盘</span></div><button class="primary start-preview" type="button" data-action="launch" aria-haspopup="dialog">开始本场面试 <span>→</span></button><small class="preview-disclaimer">仅展示界面，不创建真实面试或调用模型。</small></aside>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog id="customDialog" class="floating-dialog custom-dialog" aria-labelledby="customDialogTitle" aria-describedby="customDialogDescription">
+  <form id="customForm" class="dialog-layout">
+    <header class="dialog-header"><div><p class="dialog-kicker">面试偏好</p><h2 id="customDialogTitle">自定义面试</h2><p id="customDialogDescription">按你的节奏调整，完成后应用到本场练习。</p></div><button class="dialog-close" type="button" data-dialog-close aria-label="关闭自定义设置">×</button></header>
+    <div class="dialog-body">
+            <div class="custom-fields">
+              <div class="round-count-field"><label for="questionCount">总轮次上限 <output id="roundCountValue" for="questionCount">8 轮</output></label><input id="questionCount" type="range" min="4" max="20" step="1" value="8" /><div class="range-captions"><span>4 轮 · 快速练习</span><span>20 轮 · 深入练习</span></div></div>
+              <label class="custom-field" for="dedupScope">题目去重<select id="dedupScope"><option value="all" selected>全部历史去重</option><option value="last10">近 10 场不重复</option><option value="last5">近 5 场不重复</option><option value="none">允许重复</option></select></label>
+              <label class="custom-field focus-field" for="practiceFocus">本场训练重点 <em>选填</em><textarea id="practiceFocus" rows="3" maxlength="500" placeholder="例如：重点练习项目中的缓存一致性、高并发处理和技术取舍"></textarea></label>
+              <label class="custom-toggle"><input id="skipCoding" type="checkbox" /><span><b>去掉算法环节</b><small id="skipCodingHint">全流程中只练项目、技术基础和 HR</small></span></label>
+              <label class="custom-toggle"><input id="reviewMode" type="checkbox" /><span><b>复习模式</b><small>有历史报告时，优先练习薄弱主题</small></span></label>
+            </div>
+
+    </div>
+    <footer class="dialog-footer"><button id="resetCustom" class="reset-custom" type="button">恢复默认</button><div><button class="secondary" type="button" data-dialog-close>取消</button><button class="primary" id="saveCustom" type="button">完成设置</button></div></footer>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="./app-v4.js"></script><script src="./studio-v4.js"></script>
+</body>
+</html>

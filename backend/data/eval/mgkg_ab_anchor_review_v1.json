@@ -1,0 +1,177 @@
+{
+  "version": "2026-11-03.diagnostic.v1",
+  "purpose": "同一助手按原始查询意图和现有索引检查入口，仅用于定位错误；不是未见测试集，也不是上线AI映射器。不给出题目ID，不修改旧查询、排名、判分或主结果。",
+  "cases": [
+    {
+      "query_id": "cache_penetration",
+      "concept_anchors": [
+        "concept:cache.penetration"
+      ],
+      "scene_anchors": [],
+      "missing_scene": null
+    },
+    {
+      "query_id": "redis_lock_renewal",
+      "concept_anchors": [
+        "concept:distributed.lock.redis"
+      ],
+      "scene_anchors": [],
+      "missing_scene": null
+    },
+    {
+      "query_id": "mysql_composite_index",
+      "concept_anchors": [
+        "concept:mysql.index.composite"
+      ],
+      "scene_anchors": [],
+      "missing_scene": null
+    },
+    {
+      "query_id": "mysql_mvcc",
+      "concept_anchors": [
+        "concept:mysql.mvcc"
+      ],
+      "scene_anchors": [],
+      "missing_scene": null
+    },
+    {
+      "query_id": "rag_chunking",
+      "concept_anchors": [
+        "concept:rag.preprocessing"
+      ],
+      "scene_anchors": [],
+      "missing_scene": null
+    },
+    {
+      "query_id": "rag_reranking",
+      "concept_anchors": [
+        "concept:rag.rerank"
+      ],
+      "scene_anchors": [],
+      "missing_scene": null
+    },
+    {
+      "query_id": "agent_memory",
+      "concept_anchors": [
+        "concept:agent.memory.long_term",
+        "concept:agent.memory.write",
+        "concept:agent.memory.retrieve"
+      ],
+      "scene_anchors": [],
+      "missing_scene": null
+    },
+    {
+      "query_id": "agent_tool_failures",
+      "concept_anchors": [
+        "concept:agent.tools.reliability",
+        "concept:agent.tools.side_effects"
+      ],
+      "scene_anchors": [],
+      "missing_scene": null
+    },
+    {
+      "query_id": "mcp_boundaries",
+      "concept_anchors": [
+        "concept:mcp"
+      ],
+      "scene_anchors": [],
+      "missing_scene": null
+    },
+    {
+      "query_id": "frontend_hooks",
+      "concept_anchors": [
+        "concept:react.hooks"
+      ],
+      "scene_anchors": [],
+      "missing_scene": null
+    },
+    {
+      "query_id": "go_rpc",
+      "concept_anchors": [
+        "concept:distributed.rpc"
+      ],
+      "scene_anchors": [],
+      "missing_scene": null
+    },
+    {
+      "query_id": "rag_overview",
+      "concept_anchors": [
+        "concept:rag"
+      ],
+      "scene_anchors": [],
+      "missing_scene": null
+    },
+    {
+      "query_id": "heima_dianping",
+      "concept_anchors": [
+        "concept:cache",
+        "concept:performance.seckill",
+        "concept:performance.inventory"
+      ],
+      "scene_anchors": [],
+      "missing_scene": "黑马点评"
+    },
+    {
+      "query_id": "short_url",
+      "concept_anchors": [],
+      "scene_anchors": [
+        "scene:candidate:proposed.scene.short_url"
+      ],
+      "missing_scene": null
+    },
+    {
+      "query_id": "ecommerce_chatbi",
+      "concept_anchors": [
+        "concept:data.sql_generation",
+        "concept:data.agent"
+      ],
+      "scene_anchors": [
+        "scene:candidate:proposed.scene.ecommerce_chatbi"
+      ],
+      "missing_scene": null
+    },
+    {
+      "query_id": "ai_interview",
+      "concept_anchors": [],
+      "scene_anchors": [
+        "scene:candidate:proposed.scene.ai_interview"
+      ],
+      "missing_scene": null
+    },
+    {
+      "query_id": "order_timeout",
+      "concept_anchors": [
+        "concept:mq.delay",
+        "concept:distributed.idempotency"
+      ],
+      "scene_anchors": [
+        "scene:candidate:proposed.scene.order_timeout"
+      ],
+      "missing_scene": null
+    },
+    {
+      "query_id": "music_recommendation",
+      "concept_anchors": [
+        "concept:proposed.recommendation.cold_start"
+      ],
+      "scene_anchors": [
+        "scene:candidate:proposed.scene.music_recommendation"
+      ],
+      "missing_scene": null
+    },
+    {
+      "query_id": "paraphrase_evidence",
+      "concept_anchors": [
+        "concept:rag.eval"
+      ],
+      "scene_anchors": [],
+      "missing_scene": null
+    },
+    {
+      "query_id": "unknown_project",
+      "concept_anchors": [],
+      "scene_anchors": [],
+      "missing_scene": "星河仓储自研系统"
+    }
+  ]
+}
