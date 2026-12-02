@@ -1,5 +1,13 @@
+.env
+.env.*
+!.env.example
 node_modules
 .next
-.env*
-!.env.example
-npm-debug.log*
+out
+build
+coverage
+shots
+tests
+*.tsbuildinfo
+*.log
+public/_preview_orig

@@ -64,7 +64,6 @@ export default function AnalyticsDashboard() {
 
   return <div className={s.page} aria-busy={busy}>
     <PageHeading title="运营分析" description="看清使用变化、面试转化与平台成本。">
-      {process.env.NODE_ENV === "development" && <Link className={s.button} href="/admin/before-metrics" target="_blank" rel="noopener">改版前对照<AdminIcon name="external" /></Link>}
       <span className={s.date}>{data ? `更新于 ${formatTime(data.as_of, true)}` : "正在同步指标"}</span>
       <button className={s.button} onClick={() => setRefresh(n => n + 1)} disabled={busy}><AdminIcon name="refresh" />刷新</button>
     </PageHeading>

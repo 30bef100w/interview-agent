@@ -64,3 +64,18 @@ _compare_gua/
 # misc
 *.log
 .cursor/
+
+# Keep the application branch free of offline material and local build products.
+/tmp/
+/output/
+/.chart-data-*/
+/docs/
+/design-preview/
+/skills/
+/backend/tests/
+/backend/pytest.ini
+/backend/data/eval/
+/backend/data/tg_graph.json
+/frontend/tests/
+/frontend/shots/
+/frontend/public/_preview_orig/

@@ -9,7 +9,6 @@ PyMuPDF
 openai
 faster-whisper
 edge-tts
-pytest
 python-docx
 fpdf2
 cryptography
