@@ -32,6 +32,37 @@ jobs:
         run: |
           python -m compileall -q app scripts
           python -c "from app.main import app; assert '/api/ready' in app.openapi()['paths']"
+      - name: Start application smoke test
+        env:
+          APP_ENV: development
+          DEBUG: "false"
+          DATABASE_URL: sqlite:///./data/ci-smoke.db
+          FEISHU_WS_ENABLED: "false"
+          GRAPH_INCLUDE_DRAFTS: "false"
+        run: |
+          uvicorn app.main:app --host 127.0.0.1 --port 8010 > /tmp/deepask-uvicorn.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          python - <<'PY'
+          import json
+          import time
+          from urllib.request import urlopen
+
+          for path in ("/api/health", "/api/ready"):
+              last_error = None
+              for _ in range(30):
+                  try:
+                      with urlopen(f"http://127.0.0.1:8010{path}", timeout=2) as response:
+                          payload = json.load(response)
+                      assert payload.get("status") in {"ok", "ready"}, payload
+                      break
+                  except Exception as exc:  # server may still be initializing
+                      last_error = exc
+                      time.sleep(1)
+              else:
+                  raise SystemExit(f"{path} did not become ready: {last_error}")
+          PY
+          cat /tmp/deepask-uvicorn.log
       - name: Validate production graph snapshot
         env:
           APP_ENV: production
