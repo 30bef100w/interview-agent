@@ -6,6 +6,7 @@ from pathlib import Path
 
 HOT100_PATH = Path(__file__).resolve().parents[2] / "data" / "hot100.json"
 PROBLEMS_PATH = Path(__file__).resolve().parents[2] / "data" / "coding_problems.json"
+BUNDLED_DIR = Path(__file__).resolve().parents[2] / "bundled"
 
 _hot100: list[dict] | None = None
 _problems: dict | None = None
@@ -14,20 +15,21 @@ _problems: dict | None = None
 def _load_hot100() -> list[dict]:
     global _hot100
     if _hot100 is None:
-        if HOT100_PATH.exists():
-            _hot100 = json.loads(HOT100_PATH.read_text("utf-8"))
-        else:
-            _hot100 = []
+        path = HOT100_PATH if HOT100_PATH.exists() else BUNDLED_DIR / "hot100.json"
+        _hot100 = json.loads(path.read_text("utf-8"))
     return _hot100
+
+
+def load_problem_definitions() -> dict:
+    """An installed bank overrides the six bundled, locally judgeable problems."""
+    path = PROBLEMS_PATH if PROBLEMS_PATH.exists() else BUNDLED_DIR / "coding_problems.json"
+    return json.loads(path.read_text("utf-8"))
 
 
 def _load_problems() -> dict:
     global _problems
     if _problems is None:
-        if PROBLEMS_PATH.exists():
-            _problems = json.loads(PROBLEMS_PATH.read_text("utf-8"))
-        else:
-            _problems = {}
+        _problems = load_problem_definitions()
     return _problems
 
 

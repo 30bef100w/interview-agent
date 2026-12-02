@@ -12,17 +12,14 @@ import random
 from pathlib import Path
 
 from app.services.code_runner import run_code
-
-PROBLEMS_PATH = Path(__file__).resolve().parents[2] / "data" / "coding_problems.json"
+from app.services.question_bank import load_problem_definitions
 
 MAX_CASES = 100
 PERF_TIMEOUT = 5.0
 
 
 def _load_problems() -> dict:
-    if not PROBLEMS_PATH.exists():
-        return {}
-    return json.loads(PROBLEMS_PATH.read_text("utf-8"))
+    return load_problem_definitions()
 
 
 def get_problem(slug: str) -> dict | None:

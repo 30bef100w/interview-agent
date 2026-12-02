@@ -91,3 +91,85 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run build
+
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COMPOSE_FILE: docker-compose.yml:deploy/docker-compose.local.yml
+      COMPOSE_PROJECT_NAME: deepask-local
+      COMPOSE_PROFILES: bundled-db
+      DEEPASK_ENV_FILE: .env.local
+      DEEPASK_LOCAL_PORT: "18080"
+      HTTP_PORT: "18080"
+      HTTP_BIND_ADDRESS: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the documented local stack
+        run: ./deploy/start-local.sh
+      - name: Verify frontend, API proxy, account and model settings
+        run: |
+          python - <<'PY'
+          import json
+          from urllib.request import Request, urlopen
+
+          base = "http://127.0.0.1:18080"
+          with urlopen(base, timeout=20) as response:
+              assert "深问" in response.read().decode()
+          for path, expected in (("/api/health", "ok"), ("/api/ready", "ready")):
+              with urlopen(base + path, timeout=10) as response:
+                  assert json.load(response)["status"] == expected
+          payload = json.dumps({"username": "ci_smoke_visitor", "password": "ci-smoke-password-1234"}).encode()
+          request = Request(base + "/api/auth/register", data=payload, headers={"Content-Type": "application/json"})
+          with urlopen(request, timeout=10) as response:
+              account = json.load(response)
+          headers = {"Authorization": "Bearer " + account["access_token"]}
+          for path in ("/api/auth/me", "/api/meta/job-catalog", "/api/settings/llm"):
+              with urlopen(Request(base + path, headers=headers), timeout=10) as response:
+                  assert response.status == 200
+          print("Frontend, proxied API, account and settings are available")
+          PY
+      - name: Verify bundled recall, coding and WebSocket routing
+        run: |
+          docker compose --env-file .env.local exec -T backend python - <<'PY'
+          import asyncio
+          import json
+          from pathlib import Path
+          import tempfile
+          from websockets.asyncio.client import connect
+
+          from app.services import knowledge_retrieval as kr
+          from app.services.code_judger import judge
+          from app.services.code_runner import available_languages
+          from app.services.question_bank import build_problem_view, load_problem_definitions, pick_coding_question
+          from app.services.tg_graph import TraceGraphStore
+
+          questions = kr.load_questions()
+          assert len(questions) == 23013, len(questions)
+          assert kr.pick_bagu_questions(roles=["java_backend"], skills=["Redis"], n=3)
+          assert pick_coding_question()
+          assert {"python", "java", "cpp", "go"} <= set(available_languages())
+          problems = load_problem_definitions()
+          assert len(problems) == 6
+          for slug, cfg in problems.items():
+              assert build_problem_view(slug)
+              result = judge(cfg["reference"], slug)
+              assert result["final"] == "accepted", (slug, result)
+          wrong = "class Solution:\n    def maxSubArray(self, nums):\n        return 0\n"
+          assert judge(wrong, "maximum-subarray")["final"] == "wrong_answer"
+          with tempfile.TemporaryDirectory() as tmp:
+              store = TraceGraphStore(Path(tmp) / "tg.json")
+              assert store.stats()["nodes"] == 0
+          async def check_websocket():
+              async with connect("ws://nginx/ws/interview/1?token=invalid", open_timeout=10) as ws:
+                  message = json.loads(await asyncio.wait_for(ws.recv(), timeout=10))
+                  assert message["type"] == "error" and message["status"] == 401
+          asyncio.run(check_websocket())
+          print("Default recall, six coding references and WebSocket routing passed")
+          PY
+      - name: Show service logs
+        if: failure()
+        run: docker compose --env-file .env.local logs --no-color --tail=100
+      - name: Stop the isolated CI stack
+        if: always()
+        run: docker compose --env-file .env.local down --volumes

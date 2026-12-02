@@ -25,7 +25,9 @@ def invalidate_question_cache() -> None:
 
 def _load_all() -> list[dict]:
     if not QUESTIONS_PATH.exists():
-        return []
+        from app.services.knowledge_retrieval import load_questions
+
+        return [dict(row) for row in load_questions()]
     rows: list[dict] = []
     with open(QUESTIONS_PATH, encoding="utf-8") as f:
         for line in f:

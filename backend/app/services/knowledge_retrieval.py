@@ -33,7 +33,12 @@ def _load_jsonl(path: Path) -> list[dict]:
 
 @lru_cache(maxsize=1)
 def load_questions() -> list[dict]:
-    return _load_jsonl(KB / "questions_dedup.jsonl")
+    path = KB / "questions_dedup.jsonl"
+    if path.exists():
+        return _load_jsonl(path)
+    from app.services.graph_retrieval_runtime import load_runtime_questions
+
+    return load_runtime_questions()
 
 
 @lru_cache(maxsize=1)

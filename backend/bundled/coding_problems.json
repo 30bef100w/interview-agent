@@ -1,0 +1,297 @@
+{
+  "two-sum": {
+    "method": "twoSum",
+    "params": [
+      "nums",
+      "target"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            4,
+            8,
+            1,
+            6
+          ],
+          10
+        ],
+        "expected": [
+          0,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            -3,
+            4,
+            2
+          ],
+          -1
+        ],
+        "expected": [
+          0,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            5,
+            5
+          ],
+          10
+        ],
+        "expected": [
+          0,
+          1
+        ]
+      }
+    ],
+    "reference": "class Solution:\n    def twoSum(self, nums, target):\n        seen = {}\n        for i, value in enumerate(nums):\n            if target - value in seen:\n                return [seen[target - value], i]\n            seen[value] = i\n",
+    "generator": "def gen(rng, count):\n    cases = []\n    while len(cases) < count:\n        nums = [rng.randint(-40, 40) for _ in range(rng.randint(2, 14))]\n        i, j = rng.sample(range(len(nums)), 2)\n        target = nums[i] + nums[j]\n        pairs = [(a, b) for a in range(len(nums)) for b in range(a + 1, len(nums)) if nums[a] + nums[b] == target]\n        if len(pairs) == 1:\n            cases.append({'args': [nums, target]})\n    return cases\n",
+    "normalize": "sort"
+  },
+  "maximum-subarray": {
+    "method": "maxSubArray",
+    "params": [
+      "nums"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            -4,
+            5,
+            2,
+            -1
+          ]
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          [
+            -5,
+            -2,
+            -9
+          ]
+        ],
+        "expected": -2
+      },
+      {
+        "args": [
+          [
+            6
+          ]
+        ],
+        "expected": 6
+      }
+    ],
+    "reference": "class Solution:\n    def maxSubArray(self, nums):\n        current = best = nums[0]\n        for value in nums[1:]:\n            current = max(value, current + value)\n            best = max(best, current)\n        return best\n",
+    "generator": "def gen(rng, count):\n    return [{'args': [[rng.randint(-30, 30) for _ in range(rng.randint(1, 35))]]} for _ in range(count)]\n",
+    "normalize": "none"
+  },
+  "valid-parentheses": {
+    "method": "isValid",
+    "params": [
+      "s"
+    ],
+    "examples": [
+      {
+        "args": [
+          "([]{})"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "([)]"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "}"
+        ],
+        "expected": false
+      }
+    ],
+    "reference": "class Solution:\n    def isValid(self, s):\n        stack = []\n        pairs = {')': '(', ']': '[', '}': '{'}\n        for ch in s:\n            if ch in '([{':\n                stack.append(ch)\n            elif not stack or stack.pop() != pairs[ch]:\n                return False\n        return not stack\n",
+    "generator": "def gen(rng, count):\n    cases = []\n    for i in range(count):\n        if i % 3 == 0:\n            value = ''.join(rng.choice(['()', '[]', '{}', '([])', '{[()]}']) for _ in range(rng.randint(0, 12)))\n        else:\n            value = ''.join(rng.choice('()[]{}') for _ in range(rng.randint(0, 35)))\n        cases.append({'args': [value]})\n    return cases\n",
+    "normalize": "none"
+  },
+  "longest-substring-without-repeating-characters": {
+    "method": "lengthOfLongestSubstring",
+    "params": [
+      "s"
+    ],
+    "examples": [
+      {
+        "args": [
+          "abcaef"
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          "aaaa"
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "a b a"
+        ],
+        "expected": 3
+      }
+    ],
+    "reference": "class Solution:\n    def lengthOfLongestSubstring(self, s):\n        last = {}\n        left = best = 0\n        for right, ch in enumerate(s):\n            left = max(left, last.get(ch, -1) + 1)\n            best = max(best, right - left + 1)\n            last[ch] = right\n        return best\n",
+    "generator": "def gen(rng, count):\n    return [{'args': [''.join(rng.choice('abcdeAB12 !') for _ in range(rng.randint(0, 50)))]} for _ in range(count)]\n",
+    "normalize": "none"
+  },
+  "merge-intervals": {
+    "method": "merge",
+    "params": [
+      "intervals"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              6,
+              8
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              7
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            8
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              2,
+              3
+            ],
+            [
+              7,
+              9
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            2,
+            3
+          ],
+          [
+            7,
+            9
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "reference": "class Solution:\n    def merge(self, intervals):\n        result = []\n        for start, end in sorted(intervals):\n            if result and start <= result[-1][1]:\n                result[-1][1] = max(result[-1][1], end)\n            else:\n                result.append([start, end])\n        return result\n",
+    "generator": "def gen(rng, count):\n    cases = []\n    for _ in range(count):\n        intervals = []\n        for _ in range(rng.randint(1, 18)):\n            start = rng.randint(-30, 30)\n            intervals.append([start, start + rng.randint(0, 15)])\n        cases.append({'args': [intervals]})\n    return cases\n",
+    "normalize": "none"
+  },
+  "product-of-array-except-self": {
+    "method": "productExceptSelf",
+    "params": [
+      "nums"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        "expected": [
+          12,
+          8,
+          6
+        ]
+      },
+      {
+        "args": [
+          [
+            -1,
+            1,
+            0,
+            -3,
+            3
+          ]
+        ],
+        "expected": [
+          0,
+          0,
+          9,
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            0,
+            0
+          ]
+        ],
+        "expected": [
+          0,
+          0
+        ]
+      }
+    ],
+    "reference": "class Solution:\n    def productExceptSelf(self, nums):\n        result = [1] * len(nums)\n        prefix = 1\n        for i, value in enumerate(nums):\n            result[i] = prefix\n            prefix *= value\n        suffix = 1\n        for i in range(len(nums) - 1, -1, -1):\n            result[i] *= suffix\n            suffix *= nums[i]\n        return result\n",
+    "generator": "def gen(rng, count):\n    return [{'args': [[rng.randint(-3, 3) for _ in range(rng.randint(2, 10))]]} for _ in range(count)]\n",
+    "normalize": "none"
+  }
+}

@@ -10,6 +10,7 @@ RUN sed -i 's|deb.debian.org|mirrors.tuna.tsinghua.edu.cn|g; s|security.debian.o
         libpq-dev \
         default-jdk-headless \
         golang-go \
+        fonts-noto-cjk \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
@@ -19,6 +20,7 @@ COPY app ./app
 COPY scripts ./scripts
 COPY data ./data
 COPY graph ./graph
+COPY bundled ./bundled
 
 RUN mkdir -p logs data/uploads
 

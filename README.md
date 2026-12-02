@@ -4,6 +4,22 @@ AI 模拟面试与能力提升平台。上传简历，选择岗位和目标企�
 
 [访问网站](https://www.deeplyask.online/)
 
+## 拉取并运行
+
+`main` 包含完整前端、后端、MG / SG 运行快照和默认算法题库，不需要切换其他分支或另找代码与题库文件。
+
+已安装 Docker Desktop 或 Docker Engine + Compose v2 时，在 macOS / Linux / WSL 执行：
+
+```bash
+git clone https://github.com/30bef100w/interview-agent.git
+cd interview-agent
+./deploy/start-local.sh
+```
+
+访问 `http://127.0.0.1:8080`，注册账号，在「模型设置」配置自己的 API Key 后即可上传简历、开始面试。首次运行需要下载依赖并构建镜像；脚本会生成本机专用的 `.env.local`，并启动前端、后端、PostgreSQL 和 Redis。已有的 `.env` 与生产部署不受影响。端口可用 `DEEPASK_LOCAL_PORT=8081 ./deploy/start-local.sh` 调整。
+
+这个入口仅绑定本机地址，算法题在开发容器中执行，供本机练习。对外提供服务请使用下文生产部署，并配置独立隔离判题环境。
+
 ## 应用结构
 
 ```text
@@ -11,6 +27,7 @@ backend/
   app/          FastAPI 接口、面试引擎、模型接入、数据库与判题服务
   data/         岗位、企业、模型提供商和业务场景的基础配置
   graph/        应用使用的已验证 MG / SG 图快照
+  bundled/      默认算法题面、示例、参考解和随机用例生成器
   sandbox/      隔离判题镜像
   scripts/      图快照校验与健康监测入口
   Dockerfile
@@ -42,7 +59,7 @@ docker-compose.yml
 
 ## 本地开发
 
-需要 Python 3.11+、Node.js 20.9+。
+不用 Docker 时，需要 Python 3.11+、Node.js 20.9+。Python 算法可直接运行；Java / C++ / Go 判题需要本机对应的编译器。
 
 后端：
 
@@ -55,17 +72,18 @@ cp .env.example .env
 uvicorn app.main:app --reload --port 8001
 ```
 
-在 `backend/.env` 配置模型 Key。Windows 使用 `.venv\Scripts\activate` 激活虚拟环境。
+可以在 `backend/.env` 配置共享模型 Key，也可以启动后在网页「模型设置」填写个人 Key。Windows 使用 `.venv\Scripts\activate` 激活虚拟环境。
 
 前端在另一个终端启动：
 
 ```bash
 cd frontend
 npm ci
+cp .env.example .env.local
 npm run dev
 ```
 
-访问 `http://localhost:3000`。前端默认通过同源 `/api` 请求，由 Next.js 转发到 `http://127.0.0.1:8001`；后端地址可通过 `BACKEND_PROXY_URL` 配置。
+访问 `http://localhost:3000`。本地配置让 HTTP 和 WebSocket 都连接 `http://127.0.0.1:8001`。修改后端端口时，同步修改 `frontend/.env.local` 中的地址。Docker 部署通过 Nginx 同源转发，无须复制前端本地配置。
 
 ## 生产部署
 
@@ -81,11 +99,13 @@ docker compose --profile bundled-db up -d --build
 
 生产算法题通过独立隔离容器执行。执行镜像从 `backend/sandbox/Dockerfile` 构建；专用 rootless Docker 环境的初始化脚本在 `deploy/ops/setup-rootless-judge.sh`。按部署环境设置 `CODE_RUNNER_BACKEND`、`CODE_RUNNER_IMAGE` 和 Docker 连接后再启用判题。
 
-仓库包含运行使用的 MG / SG 图快照；完整源题库、算法题配置和本地语音模型按需放入 `backend/data/`。`.env`、运行状态、测试、离线产物及个人数据不提交。
+仓库包含 23,013 道可用题的 MG / SG 快照。未安装独立原始题库时，岗位检索与八股兜底直接复用该快照；默认算法库提供 6 道可判题的题目及 Python / Java / C++ / Go 模板。自有 `backend/data/knowledge_base/questions_dedup.jsonl`、`hot100.json` 和 `coding_problems.json` 可覆盖默认题库。
+
+数据库、上传简历和 TG 数据在首次使用时建立并持久化，不依赖作者本机的运行记录。语音模型首次使用时下载，也可预放在 `backend/data/whisper-small/`。`.env*`、运行状态、测试、离线产物及个人数据不提交。
 
 ## 构建检查
 
-GitHub Actions 检查 Python 编译与应用导入、生产图快照、判题镜像和前端构建。前端本地可运行 `npm run typecheck` 与 `npm run build`；图快照可在 `backend/` 执行 `python scripts/check_graph_release.py` 校验。
+GitHub Actions 从干净 checkout 验证前后端构建、后端启动与数据库迁移、生产图快照、默认题库、算法判题和 Compose 完整联通。集成检查不调用收费模型接口。前端本地可运行 `npm run typecheck` 与 `npm run build`；图快照可在 `backend/` 执行 `python scripts/check_graph_release.py` 校验。
 
 ## License
 

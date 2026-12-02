@@ -30,7 +30,7 @@ services:
       context: ./backend
     restart: unless-stopped
     env_file:
-      - .env
+      - ${DEEPASK_ENV_FILE:-.env}
     environment:
       APP_ENV: production
       DEBUG: "false"
@@ -65,7 +65,7 @@ services:
     image: nginx:1.27-alpine
     restart: unless-stopped
     ports:
-      - "${HTTP_PORT:-80}:80"
+      - "${HTTP_BIND_ADDRESS:-0.0.0.0}:${HTTP_PORT:-80}:80"
     volumes:
       - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:

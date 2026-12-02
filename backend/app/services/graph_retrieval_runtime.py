@@ -54,6 +54,27 @@ def _load_cached(path_text: str, include_drafts: bool, require_release: bool = F
     return _load_snapshot(Path(path_text), include_drafts, require_release)
 
 
+def load_runtime_questions() -> list[dict]:
+    """Provide the packaged active question bank when no editable bank exists."""
+    graph = _load_cached(str(_snapshot_path()), False, True)
+    rows = []
+    for qid, node in graph.nodes.items():
+        if node["node_type"] != "Question" or not graph.eligible(qid):
+            continue
+        props = node.get("properties") or {}
+        row = {
+            **props,
+            **(props.get("original_tags") or {}),
+            "question_id": qid,
+            "canonical_question_id": graph.identity(qid),
+            "question": node["name"],
+        }
+        if props.get("general_pool_kind") == "behavioral":
+            row["category"] = "hr"
+        rows.append(row)
+    return rows
+
+
 def _norm(value) -> str:
     return re.sub(r"\W+", "", str(value or "").casefold())
 

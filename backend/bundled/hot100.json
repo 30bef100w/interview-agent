@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "two-sum",
+    "title_cn": "两数之和",
+    "difficulty": "Easy",
+    "tags_cn": [
+      "数组",
+      "哈希表"
+    ],
+    "description_html": "<p>给定整数数组 nums 和目标值 target，返回两个不同元素的下标，使它们的和等于 target。保证恰好有一组解，下标顺序不限，同一元素不能重复使用。</p><p>示例：nums = [4, 8, 1, 6]，target = 10，返回 [0, 3]。数组长度为 2 到 10000。</p>",
+    "source": "DeepAsk bundled starter bank: original descriptions and implementations"
+  },
+  {
+    "slug": "maximum-subarray",
+    "title_cn": "最大连续子数组和",
+    "difficulty": "Medium",
+    "tags_cn": [
+      "数组",
+      "动态规划"
+    ],
+    "description_html": "<p>给定非空整数数组 nums，求一个非空连续子数组的最大元素和，并返回这个和。</p><p>示例：nums = [3, -4, 5, 2, -1]，返回 7，对应连续子数组 [5, 2]。数组长度不超过 10000。</p>",
+    "source": "DeepAsk bundled starter bank: original descriptions and implementations"
+  },
+  {
+    "slug": "valid-parentheses",
+    "title_cn": "括号序列校验",
+    "difficulty": "Easy",
+    "tags_cn": [
+      "栈",
+      "字符串"
+    ],
+    "description_html": "<p>输入只包含 ()、[]、{} 的字符串 s。每一个右括号必须与最近尚未匹配的同类型左括号对应，判断整个字符串是否匹配成功。空字符串也算有效。</p><p>示例：s = \"([]{})\"，返回 true；s = \"([)]\"，返回 false。字符串长度不超过 10000。</p>",
+    "source": "DeepAsk bundled starter bank: original descriptions and implementations"
+  },
+  {
+    "slug": "longest-substring-without-repeating-characters",
+    "title_cn": "最长无重复字符子串",
+    "difficulty": "Medium",
+    "tags_cn": [
+      "字符串",
+      "滑动窗口"
+    ],
+    "description_html": "<p>给定字符串 s，返回其中不含重复字符的最长连续子串的长度。子串必须连续，空字符串返回 0。</p><p>示例：s = \"abcaef\"，返回 5，对应 \"bcaef\"。输入由 ASCII 字符组成，长度不超过 10000。</p>",
+    "source": "DeepAsk bundled starter bank: original descriptions and implementations"
+  },
+  {
+    "slug": "merge-intervals",
+    "title_cn": "合并重叠区间",
+    "difficulty": "Medium",
+    "tags_cn": [
+      "数组",
+      "排序"
+    ],
+    "description_html": "<p>给定若干闭区间 intervals，每项为 [start, end] 且 start 不大于 end。合并所有相互重叠的区间，并按起点升序返回不重叠的结果。端点相接的闭区间也应合并。</p><p>示例：[[6, 8], [1, 4], [4, 7]] 返回 [[1, 8]]。至少有一个区间，区间数不超过 10000。</p>",
+    "source": "DeepAsk bundled starter bank: original descriptions and implementations"
+  },
+  {
+    "slug": "product-of-array-except-self",
+    "title_cn": "除自身以外的数组乘积",
+    "difficulty": "Medium",
+    "tags_cn": [
+      "数组",
+      "前缀和"
+    ],
+    "description_html": "<p>给定长度至少为 2 的整数数组 nums，返回数组 result，其中 result[i] 等于 nums 中除 nums[i] 外所有元素的乘积。要求 O(n) 时间，不能使用除法。输入与中间结果均在 32 位有符号整数范围内。</p><p>示例：nums = [2, 3, 4]，返回 [12, 8, 6]。注意数组可能包含零。</p>",
+    "source": "DeepAsk bundled starter bank: original descriptions and implementations"
+  }
+]

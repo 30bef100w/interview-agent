@@ -1,0 +1,8 @@
+# Local development only; the entry script binds the site to 127.0.0.1.
+services:
+  backend:
+    environment:
+      APP_ENV: development
+      DEBUG: "false"
+      FEISHU_WS_ENABLED: "false"
+      CODE_RUNNER_BACKEND: local
