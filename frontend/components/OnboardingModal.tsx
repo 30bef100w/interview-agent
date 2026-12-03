@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { btnCls } from "@/components/ui";
@@ -10,8 +11,8 @@ const KEY = "fa_onboarding_done";
 
 const STEPS = [
   {
-    title: "上传简历",
-    desc: "支持文字版 PDF，AI 会抽取技术栈与项目画像。",
+    title: "准备简历",
+    desc: "可上传本人 PDF，也可用默认虚拟简历先体验。",
     href: "/resume/upload",
     cta: "去上传",
   },
@@ -30,6 +31,7 @@ const STEPS = [
 ];
 
 export default function OnboardingModal() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -49,7 +51,7 @@ export default function OnboardingModal() {
     setOpen(false);
   }
 
-  if (!open) return null;
+  if (!open || pathname === "/interview/new") return null;
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm">
@@ -59,7 +61,7 @@ export default function OnboardingModal() {
           三步开始你的第一场模拟面试
         </h2>
         <p className="mt-2 text-sm leading-6 text-slate-500">
-          先准备好简历，再开练，最后用报告查漏补缺。
+          可以先用默认虚拟简历试一场；上传本人简历，项目追问会更贴近你的真实经历。
         </p>
         <ol className="mt-6 space-y-3">
           {STEPS.map((s, i) => (
@@ -84,8 +86,8 @@ export default function OnboardingModal() {
           <button type="button" onClick={dismiss} className={btnCls("secondary")}>
             稍后再说
           </button>
-          <Link href="/resume/upload" onClick={dismiss} className={btnCls("primary")}>
-            从上传简历开始
+          <Link href="/interview/new" onClick={dismiss} className={btnCls("primary")}>
+            先体验一场面试
           </Link>
         </div>
       </div>

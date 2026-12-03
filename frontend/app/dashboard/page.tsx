@@ -34,6 +34,7 @@ type Resume = {
   filename: string;
   profile: Record<string, unknown> | null;
   has_file?: boolean;
+  is_sample?: boolean;
   created_at: string;
 };
 
@@ -326,8 +327,8 @@ export default function DashboardPage() {
             <section className={`${s.panel} ${s.resumePanel}`}>
               <div className={s.panelHeader}><div><span className={s.sectionKicker}>YOUR RESUME</span><h2>当前简历</h2></div><IconUpload className="h-5 w-5" /></div>
               <div className={s.resumeContent}>
-                {resume ? <><span className={s.fileIcon}><IconReport className="h-6 w-6" /></span><h3>{resume.filename}</h3><p>更新于 {fmtDate(resume.created_at)}</p><Badge tone={resume.profile ? "emerald" : "amber"}>{resume.profile ? "已解析" : "待解析"}</Badge></> : <><span className={s.fileIcon}><IconUpload className="h-6 w-6" /></span><h3>准备好你的第一份简历</h3><p>让面试问题更贴近你的经历。</p></>}
-                <Link href="/resume/upload" className={s.resumeLink}>{resume ? "管理我的简历" : "上传简历"}<IconArrowRight className="h-4 w-4" /></Link>
+                {resume ? <><span className={s.fileIcon}><IconReport className="h-6 w-6" /></span><h3>{resume.filename}</h3><p>{resume.is_sample ? "当前为虚拟示例，上传本人简历获得更真实的追问。" : `更新于 ${fmtDate(resume.created_at)}`}</p><Badge tone={resume.is_sample ? "amber" : resume.profile ? "emerald" : "amber"}>{resume.is_sample ? "虚拟体验简历" : resume.profile ? "已解析" : "待解析"}</Badge></> : <><span className={s.fileIcon}><IconUpload className="h-6 w-6" /></span><h3>准备好你的第一份简历</h3><p>也可先用默认虚拟简历体验面试。</p></>}
+                <Link href="/resume/upload" className={s.resumeLink}>{resume && !resume.is_sample ? "管理我的简历" : "上传我的简历"}<IconArrowRight className="h-4 w-4" /></Link>
               </div>
             </section>
 

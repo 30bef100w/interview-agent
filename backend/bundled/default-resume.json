@@ -1,0 +1,104 @@
+{
+  "filename": "默认虚拟简历（仅供体验）.pdf",
+  "intended_role": "Java 后端开发工程师",
+  "pages": 1,
+  "source_sha256": "8012e15f7a157311bc12ead3cb908fdc70e0a03fa5f51a598de917b68f74f495",
+  "raw_text": "林远航\n 男 · 2004-03 · 求职意向：Java 后端开发工程师（2026 届校招）\n 电话：138-0000-0000 · 邮箱：linyuanhang@example.com · 现居：杭州 · 可赴杭州/上海/深圳到岗\n教育经历\n 江州理工大学\n 2022.09 – 2026.06\n计算机科学与技术 · 本科\n主修课程：数据结构与算法、操作系统、计算机网络、数据库原理、Java 程序设计、软件工程\nGPA 3.5 / 4.0（专业前 20%），获校级二等奖学金 2 次；CET-6 546 分\n专业技能\n• Java 基础：熟悉集合框架（HashMap 扩容与树化、ConcurrentHashMap 并发设计）、JUC\n并发包（线程池核心参数与执行流程、AQS、volatile 与 CAS）、JVM 内存分区与常用垃圾回收器，了解类加载机制与常见 OOM\n排查思路\n• 框架：熟悉 Spring / Spring Boot / MyBatis-Plus，理解 IOC、AOP、Bean 生命周期、事务传播行为与常见事务失效场景\n• MySQL：熟悉 B+ 树索引与最左前缀原则、执行计划分析（Explain）、事务隔离级别与 MVCC、行锁与间隙锁，了解慢 SQL\n优化与主从复制\n• Redis：熟悉常用数据结构与底层编码转换、RDB / AOF 持久化、主从 + 哨兵高可用；熟悉缓存穿透 / 击穿 /\n雪崩的应对方案与分布式锁（SETNX 与 Redisson 看门狗续期）\n• 消息队列：熟悉 RabbitMQ 工作模型、消息确认机制与幂等消费方案，了解 Redis Stream 消费者组与 Pending 消息处理\n• 大模型应用：熟悉 LangChain4j 常用组件（ChatModel、EmbeddingModel、向量数据库集成），理解 RAG\n检索增强流程、文档切分策略与 Prompt 模板设计\n• 其他：熟悉 Linux 常用命令、Git 分支协作与 Docker 容器化部署，了解常用设计模式（单例、工厂、代理、责任链）\n项目经历\n 黑马点评 —— 基于 Redis 的本地生活服务点评平台（个人项目）\n 2026.03 – 2026.06\n技术栈：Spring Boot 2.7 · MyBatis-Plus · MySQL · Redis（Redisson） · Jmeter\n• 短信登录与会话共享：验证码与登录态均存 Redis（验证码 String + TTL，用户信息\nHash），实现多服务间会话共享；自定义拦截器 + ThreadLocal 刷新登录有效期并对手机号脱敏，替代 Session 集群同步方案\n• 缓存查询与一致性：商铺详情走 Cache Aside 模式（更新时先改库后删缓存）；缓存穿透采用空值缓存 +\n布隆过滤器双方案，缓存击穿落地互斥锁与逻辑过期两种方案并对比选型，缓存雪崩用随机 TTL 抖动缓解\n• 优惠券秒杀：将「判断库存 + 一人一单」校验封装为 Lua 脚本在 Redis\n端原子执行，解决高并发下的超卖与重复下单，数据库侧以乐观锁（库存 CAS）兜底；下单请求经 Redis Stream\n消息队列异步消费落库，失败消息进 Pending List 重试，实现削峰填谷，秒杀接口峰值 QPS 由约 800 提升至约 4200\n• 社交与 Feed 流：点赞用 Set 去重 + SortedSet 维护点赞排行榜，共同关注基于 Set\n交集实现；关注推送采用推拉结合方案，收件箱以 SortedSet 按时间戳排序并用游标滚动分页，规避深分页性能问题\n• 附近商户与 UV 统计：商户经纬度以 GEO 类型存储，GEOSEARCH 实现按距离圈选排序；站点 UV 用 HyperLogLog 以约 12KB\n内存完成百万级去重统计；签到与连续活跃天数用 BitMap 位图统计\n• 压测调优：Jmeter 5000 并发压测秒杀链路，定位并修复数据库连接池耗尽、缓存大 key 序列化热点等问题\n智能客服机器人 —— 面向电商售后的多轮对话客服系统（个人项目）\n 2026.06 – 2026.09\n技术栈：Spring Boot 3 · LangChain4j · DeepSeek API（OpenAI 兼容） · Milvus · MySQL · SSE · Nginx\n• RAG 知识库问答：将商品手册与售后 FAQ 按固定长度 + 重叠窗口切分为约 3800 个文本块，经 Embedding 模型向量化写入\nMilvus（IVF_FLAT 索引）；用户提问先向量召回 Top-8 相关片段、按相关度重排后拼入 Prompt，显著降低大模型幻觉，FAQ\n类问题命中准确率约 92%\n• 意图识别与路由：设计两级路由——关键词与正则规则优先匹配订单查询、退换货、物流等高频意图，未命中由 LLM\n分类兜底；识别到投诉或人工诉求时自动生成工单并转接人工，降低无效转接\n• 多轮对话管理：会话上下文采用「最近 N 轮原文 + 超限摘要压缩」滑动窗口策略控制 Token\n成本；会话状态与关键槽位（订单号、商品、诉求）落 MySQL，支持缺槽追问与上下文指代消解\n• 流式输出与性能：回答基于 SSE 逐 token 推送、前端打字机渲染；通过连接预热与系统提示词缓存，将首 token 延迟从约 3.2s\n降至约 1.1s\n• 内容安全与稳定性：DFA 算法敏感词前置过滤，Redis\n滑动窗口按用户维度限流；大模型调用异常时降级为关键词检索标准答案兜底，保障服务可用性\n• 效果数据：自测日均会话约 1200 轮，问题自助解决率约 78%，上线兜底策略后转人工率下降约 35%\n自我评价\n• 具备扎实的 Java 后端基础与 Redis / MySQL 实战经验，两个个人项目均从 0 独立完成设计、编码与压测\n• 对大模型应用开发有浓厚兴趣，持续关注 RAG、Agent 与 Prompt 工程方向的落地实践，维护个人技术博客 30+ 篇\n• 沟通与协作意识良好，习惯以文档沉淀方案对比与踩坑记录，学习能力强，能快速接手陌生技术栈",
+  "profile": {
+    "name": "林远航",
+    "education": [
+      {
+        "school": "江州理工大学",
+        "degree": "本科",
+        "major": "计算机科学与技术",
+        "year": "2022.09 – 2026.06"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Spring",
+      "Spring Boot",
+      "MyBatis-Plus",
+      "MySQL",
+      "Redis",
+      "Redisson",
+      "RabbitMQ",
+      "Redis Stream",
+      "LangChain4j",
+      "RAG",
+      "Milvus",
+      "DeepSeek API",
+      "SSE",
+      "Nginx",
+      "Linux",
+      "Git",
+      "Docker",
+      "Jmeter"
+    ],
+    "projects": [
+      {
+        "name": "黑马点评",
+        "role": "个人项目",
+        "description": "基于 Redis 的本地生活服务点评平台",
+        "tech_stack": [
+          "Spring Boot 2.7",
+          "MyBatis-Plus",
+          "MySQL",
+          "Redis",
+          "Redisson",
+          "Jmeter"
+        ],
+        "highlights": [
+          "短信登录与会话共享：验证码与登录态均存 Redis（验证码 String + TTL，用户信息 Hash），实现多服务间会话共享；自定义拦截器 + ThreadLocal 刷新登录有效期并对手机号脱敏，替代 Session 集群同步方案",
+          "缓存查询与一致性：商铺详情走 Cache Aside 模式（更新时先改库后删缓存）；缓存穿透采用空值缓存 + 布隆过滤器双方案，缓存击穿落地互斥锁与逻辑过期两种方案并对比选型，缓存雪崩用随机 TTL 抖动缓解",
+          "优惠券秒杀：将「判断库存 + 一人一单」校验封装为 Lua 脚本在 Redis 端原子执行，解决高并发下的超卖与重复下单，数据库侧以乐观锁（库存 CAS）兜底；下单请求经 Redis Stream 消息队列异步消费落库，失败消息进 Pending List 重试，实现削峰填谷，秒杀接口峰值 QPS 由约 800 提升至约 4200",
+          "社交与 Feed 流：点赞用 Set 去重 + SortedSet 维护点赞排行榜，共同关注基于 Set 交集实现；关注推送采用推拉结合方案，收件箱以 SortedSet 按时间戳排序并用游标滚动分页，规避深分页性能问题",
+          "附近商户与 UV 统计：商户经纬度以 GEO 类型存储，GEOSEARCH 实现按距离圈选排序；站点 UV 用 HyperLogLog 以约 12KB 内存完成百万级去重统计；签到与连续活跃天数用 BitMap 位图统计",
+          "压测调优：Jmeter 5000 并发压测秒杀链路，定位并修复数据库连接池耗尽、缓存大 key 序列化热点等问题"
+        ],
+        "dig_points": [],
+        "scene_tags": [
+          "外卖/本地生活",
+          "高并发",
+          "缓存"
+        ]
+      },
+      {
+        "name": "智能客服机器人",
+        "role": "个人项目",
+        "description": "面向电商售后的多轮对话客服系统",
+        "tech_stack": [
+          "Spring Boot 3",
+          "LangChain4j",
+          "DeepSeek API",
+          "Milvus",
+          "MySQL",
+          "SSE",
+          "Nginx"
+        ],
+        "highlights": [
+          "RAG 知识库问答：将商品手册与售后 FAQ 按固定长度 + 重叠窗口切分为约 3800 个文本块，经 Embedding 模型向量化写入 Milvus（IVF_FLAT 索引）；用户提问先向量召回 Top-8 相关片段、按相关度重排后拼入 Prompt，显著降低大模型幻觉，FAQ 类问题命中准确率约 92%",
+          "意图识别与路由：设计两级路由——关键词与正则规则优先匹配订单查询、退换货、物流等高频意图，未命中由 LLM 分类兜底；识别到投诉或人工诉求时自动生成工单并转接人工，降低无效转接",
+          "多轮对话管理：会话上下文采用「最近 N 轮原文 + 超限摘要压缩」滑动窗口策略控制 Token 成本；会话状态与关键槽位（订单号、商品、诉求）落 MySQL，支持缺槽追问与上下文指代消解",
+          "流式输出与性能：回答基于 SSE 逐 token 推送、前端打字机渲染；通过连接预热与系统提示词缓存，将首 token 延迟从约 3.2s 降至约 1.1s",
+          "内容安全与稳定性：DFA 算法敏感词前置过滤，Redis 滑动窗口按用户维度限流；大模型调用异常时降级为关键词检索标准答案兜底，保障服务可用性",
+          "效果数据：自测日均会话约 1200 轮，问题自助解决率约 78%，上线兜底策略后转人工率下降约 35%"
+        ],
+        "dig_points": [],
+        "scene_tags": [
+          "电商/交易",
+          "AI 应用/对话机器人",
+          "AI/RAG/Agent"
+        ]
+      }
+    ],
+    "experience": [],
+    "experience_years": "应届",
+    "highlights": [
+      "具备扎实的 Java 后端基础与 Redis / MySQL 实战经验，两个个人项目均从 0 独立完成设计、编码与压测",
+      "对大模型应用开发有浓厚兴趣，持续关注 RAG、Agent 与 Prompt 工程方向的落地实践，维护个人技术博客 30+ 篇",
+      "沟通与协作意识良好，习惯以文档沉淀方案对比与踩坑记录，学习能力强，能快速接手陌生技术栈"
+    ],
+    "weaknesses_hint": []
+  }
+}

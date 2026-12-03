@@ -25,6 +25,7 @@ type Resume = {
   profile: Record<string, unknown> | null;
   analysis?: ResumeAnalysis | null;
   has_file?: boolean;
+  is_sample?: boolean;
   created_at: string;
 };
 
@@ -274,8 +275,8 @@ export default function UploadPage() {
         <EmptyState
           icon={<IconFile className="h-10 w-10" />}
           title="还没有简历"
-          desc="上传一份文字版 PDF，AI 会抽取画像，之后就能开练"
-          action={<ButtonLink href="/interview/new">已有简历？去开练</ButtonLink>}
+          desc="上传本人 PDF，或使用默认虚拟简历先体验面试"
+          action={<ButtonLink href="/interview/new">用默认简历体验</ButtonLink>}
         />
       )}
 
@@ -320,6 +321,7 @@ export default function UploadPage() {
               <span className="ml-2 text-xs text-zinc-400">可编辑，保存后作为面试上下文</span>
             </h2>
             <div className="flex flex-wrap items-center gap-2">
+              {selected.is_sample && <Badge tone="amber">虚拟体验简历 · 非本人经历</Badge>}
               {selected.profile ? (
                 <Badge tone="emerald">已解析</Badge>
               ) : (

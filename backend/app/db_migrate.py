@@ -55,6 +55,10 @@ def ensure_schema() -> None:
         _add_column(conn, "resumes", "analysis_json", "analysis_json TEXT")
         _add_column(conn, "resumes", "review_tree_json", "review_tree_json TEXT")
         _add_column(conn, "resumes", "deleted_at", "deleted_at TIMESTAMP")
+        _add_column(conn, "resumes", "is_sample", "is_sample INTEGER DEFAULT 0 NOT NULL")
+        if "is_sample" in _table_columns(conn, "resumes"):
+            conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS uq_resumes_active_sample_user "
+                              "ON resumes (user_id) WHERE is_sample = 1 AND deleted_at IS NULL"))
         _add_column(
             conn,
             "resumes",

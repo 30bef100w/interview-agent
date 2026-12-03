@@ -111,6 +111,8 @@ jobs:
         run: |
           python - <<'PY'
           import json
+          from pathlib import Path
+          from urllib.error import HTTPError
           from urllib.request import Request, urlopen
 
           base = "http://127.0.0.1:18080"
@@ -127,6 +129,42 @@ jobs:
           for path in ("/api/auth/me", "/api/meta/job-catalog", "/api/settings/llm"):
               with urlopen(Request(base + path, headers=headers), timeout=10) as response:
                   assert response.status == 200
+          def get_json(path, user_headers=headers, data=None, method=None):
+              request = Request(base + path, data=data, method=method, headers=user_headers)
+              with urlopen(request, timeout=10) as response:
+                  return json.load(response)
+          assert get_json("/api/resume") == []
+          sample_info = get_json("/api/resume/sample")
+          assert sample_info["name"] == "林远航" and len(sample_info["projects"]) == 2
+          with urlopen(Request(base + sample_info["preview_url"], headers=headers), timeout=10) as response:
+              assert response.read().startswith(b"\x89PNG")
+          assert get_json("/api/resume") == []  # Preview is read-only.
+          sample = get_json("/api/resume/sample/use", data=b"", method="POST")
+          assert sample["is_sample"] and sample["has_file"] and len(sample["profile"]["projects"]) == 2
+          assert get_json("/api/resume/sample/use", data=b"", method="POST")["id"] == sample["id"]
+          assert get_json(f"/api/resume/{sample['id']}/pages")["pages"] == 1
+          other_payload = json.dumps({"username": "ci_second_visitor", "password": "ci-smoke-password-1234"}).encode()
+          other = get_json("/api/auth/register", {"Content-Type": "application/json"}, other_payload, "POST")
+          other_headers = {"Authorization": "Bearer " + other["access_token"]}
+          other_sample = get_json("/api/resume/sample/use", other_headers, b"", "POST")
+          assert other_sample["id"] != sample["id"]
+          for path, user_headers, expected in (
+              ("/api/resume/sample", {}, 401),
+              (f"/api/resume/{other_sample['id']}", headers, 404),
+          ):
+              try:
+                  get_json(path, user_headers)
+              except HTTPError as exc:
+                  assert exc.code == expected
+              else:
+                  raise AssertionError("Resume access boundary was bypassed")
+          boundary = "deepask-ci-upload"
+          pdf = Path("backend/bundled/default-resume.pdf").read_bytes()
+          body = (f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="my-resume.pdf"\r\n'
+                  'Content-Type: application/pdf\r\n\r\n').encode() + pdf + f"\r\n--{boundary}--\r\n".encode()
+          uploaded = get_json("/api/resume/upload", {**headers, "Content-Type": "multipart/form-data; boundary=" + boundary}, body, "POST")
+          assert uploaded["is_sample"] is False
+          assert get_json("/api/resume")[0]["id"] == uploaded["id"]
           print("Frontend, proxied API, account and settings are available")
           PY
       - name: Verify bundled recall, coding and WebSocket routing

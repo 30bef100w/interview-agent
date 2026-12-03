@@ -9,6 +9,7 @@ class ResumeOut(BaseModel):
 
     id: int
     filename: str
+    is_sample: bool = False
     profile: dict | None
     analysis: dict | None = None
     has_file: bool = False
@@ -18,6 +19,15 @@ class ResumeOut(BaseModel):
 class ParseResult(BaseModel):
     resume: ResumeOut
     profile: dict
+
+
+class SampleResumeInfo(BaseModel):
+    filename: str
+    name: str
+    intended_role: str
+    skills: list[str]
+    projects: list[str]
+    preview_url: str
 
 
 class ProfileUpdate(BaseModel):

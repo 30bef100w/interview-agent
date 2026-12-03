@@ -8,6 +8,7 @@ import CustomSettingsModal, {
   type CustomSettings,
   type DedupScope,
 } from "@/components/CustomSettingsModal";
+import DefaultResumeModal from "@/components/DefaultResumeModal";
 import { useToast } from "@/components/Toast";
 import {
   Badge,
@@ -21,7 +22,7 @@ import {
 } from "@/components/ui";
 import { ApiError, api, userStorageKey } from "@/lib/api";
 
-type Resume = { id: number; filename: string };
+type Resume = { id: number; filename: string; is_sample?: boolean };
 type RoleOpt = { id: string; name: string };
 type Category = { name: string; roles: RoleOpt[] };
 type Company = { id: string; name: string };
@@ -63,6 +64,13 @@ function NewInterviewForm() {
   const toast = useToast();
   const [resumes, setResumes] = useState<Resume[]>([]);
   const [resumeId, setResumeId] = useState<number | null>(null);
+  const [resumesLoaded, setResumesLoaded] = useState(false);
+  const [resumeListError, setResumeListError] = useState("");
+  const [sampleOpen, setSampleOpen] = useState(false);
+  const [sampleBusy, setSampleBusy] = useState(false);
+  const [sampleError, setSampleError] = useState("");
+  const [sampleConfirmed, setSampleConfirmed] = useState(false);
+  const [sampleStartAfterConfirm, setSampleStartAfterConfirm] = useState(false);
   const [mode, setMode] = useState<"full" | "specialized">("full");
   const [type, setType] = useState("full");
   const [targetRole, setTargetRole] = useState("");
@@ -129,20 +137,33 @@ function NewInterviewForm() {
     api<{ platform_quota: number }>("/api/auth/me")
       .then((me) => setPlatformQuota(me.platform_quota))
       .catch(() => {});
+    loadResumes();
+  }, []);
+
+  function loadResumes() {
+    setResumesLoaded(false); setResumeListError("");
     api<Resume[]>("/api/resume")
       .then((list) => {
+        if (!mounted.current) return;
         setResumes(list);
+        const uploaded = list.filter(r => !r.is_sample);
         if (list.length > 0) {
+          let preferredId: string | null = null;
+          try { preferredId = localStorage.getItem(userStorageKey(DEFAULT_KEY)); } catch { /* storage is optional */ }
+          const candidates = uploaded.length ? uploaded : list;
           const preferred =
-            list.find((r) => String(r.id) === localStorage.getItem(userStorageKey(DEFAULT_KEY))) ?? list[0];
+            candidates.find((r) => String(r.id) === preferredId) ?? candidates[0];
           setResumeId(preferred.id);
         }
+        setResumesLoaded(true);
+        if (!uploaded.length) { setSampleStartAfterConfirm(false); setSampleOpen(true); }
       })
       .catch((err) => {
+        if (!mounted.current) return;
         if (err instanceof ApiError && err.status === 401) window.location.assign("/login");
-        else toast.err(err instanceof Error ? err.message : "简历列表加载失败，请刷新重试");
+        else setResumeListError(err instanceof Error ? err.message : "简历列表加载失败，请刷新重试");
       });
-  }, []);
+  }
 
   useEffect(() => {
     if (!resumeId) {
@@ -196,10 +217,29 @@ function NewInterviewForm() {
     throw new Error("规划耗时较长仍未完成，请稍后在「面试记录」查看是否已生成，或重试");
   }
 
-  async function start() {
+  async function confirmSample() {
+    if (sampleBusy) return;
+    setSampleBusy(true); setSampleError("");
+    try {
+      const sample = await api<Resume>("/api/resume/sample/use", { method: "POST" });
+      if (!mounted.current) return;
+      setResumes(previous => [...previous.filter(r => r.id !== sample.id), sample]);
+      setResumeId(sample.id); setSampleConfirmed(true); setSampleOpen(false);
+      if (sampleStartAfterConfirm) await start(sample.id, true);
+    } catch (err) {
+      if (mounted.current) setSampleError(err instanceof Error ? err.message : "默认简历准备失败，请重试");
+    } finally {
+      if (mounted.current) setSampleBusy(false);
+    }
+  }
+
+  async function start(confirmedResumeId?: number, acceptedSample = false) {
     if (creating) return;
-    if (!resumeId) {
-      toast.err("请先上传简历");
+    if (!resumesLoaded || resumeListError) return;
+    const selectedId = confirmedResumeId ?? resumeId;
+    const selected = resumes.find(r => r.id === selectedId);
+    if ((!selectedId || selected?.is_sample) && !sampleConfirmed && !acceptedSample) {
+      setSampleError(""); setSampleStartAfterConfirm(true); setSampleOpen(true);
       return;
     }
     setCreating(true);
@@ -224,7 +264,7 @@ function NewInterviewForm() {
       }>("/api/interview/session", {
         method: "POST",
         body: JSON.stringify({
-          resume_id: resumeId,
+          resume_id: selectedId,
           interview_mode: mode,
           interview_type: type,
           question_count: custom.count,
@@ -328,23 +368,25 @@ function NewInterviewForm() {
             <label className="mb-2 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
               选择简历
             </label>
-            {resumes.length === 0 ? (
-              <button
-                type="button"
-                onClick={() => router.push("/resume/upload")}
-                className="flex w-full flex-col items-center gap-2 rounded-xl border-2 border-dashed border-zinc-300 px-6 py-7 text-center transition-colors hover:border-sky-400 dark:border-zinc-700 dark:hover:border-sky-500"
-              >
-                <span className="text-sm font-medium text-zinc-600 dark:text-zinc-300">
-                  还没有简历，点击上传 PDF →
-                </span>
-                <span className="text-xs text-zinc-400 dark:text-zinc-500">
-                  AI 会抽取你的画像，作为面试官的提问依据
-                </span>
-              </button>
+            {resumeListError ? (
+              <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+                {resumeListError}<button type="button" onClick={loadResumes} className="ml-3 underline">重试</button>
+              </p>
+            ) : !resumesLoaded ? (
+              <p role="status" className="py-4 text-sm text-slate-500">正在加载简历…</p>
+            ) : resumes.length === 0 ? (
+              <div className="rounded-xl border border-sky-100 bg-sky-50/60 p-4">
+                <p className="text-sm font-medium text-slate-800">还没有个人简历？可先用默认虚拟简历体验</p>
+                <p className="mt-1 text-xs leading-5 text-slate-500">Java 后端方向 · 黑马点评与智能客服项目。上传本人简历后，提问会更贴近你的真实经历。</p>
+                <div className="mt-3 flex flex-wrap gap-3 text-sm">
+                  <button type="button" className="font-medium text-sky-700" onClick={() => { setSampleStartAfterConfirm(false); setSampleOpen(true); }}>查看并使用默认简历</button>
+                  <button type="button" className="text-slate-500" onClick={() => router.push("/resume/upload")}>上传我的简历 →</button>
+                </div>
+              </div>
             ) : (
               <select
                 value={resumeId ?? ""}
-                onChange={(e) => setResumeId(Number(e.target.value))}
+                onChange={(e) => { setResumeId(Number(e.target.value)); setSampleConfirmed(false); }}
                 className="h-11 w-full rounded-xl border border-zinc-200 bg-white px-3.5 text-sm text-zinc-900 outline-none transition-all focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50"
               >
                 {resumes.map((r) => (
@@ -354,6 +396,11 @@ function NewInterviewForm() {
                 ))}
               </select>
             )}
+            {resumes.find(r => r.id === resumeId)?.is_sample && <p className="mt-2 text-xs leading-5 text-amber-700">
+              当前使用虚拟示例，面试将围绕示例项目展开。
+              <button type="button" className="ml-2 underline" onClick={() => { setSampleStartAfterConfirm(false); setSampleOpen(true); }}>查看简历</button>
+              <button type="button" className="ml-2 underline" onClick={() => router.push("/resume/upload")}>上传个人简历</button>
+            </p>}
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -581,7 +628,7 @@ function NewInterviewForm() {
       >
         <div className="min-w-0 text-xs leading-5 text-zinc-500 dark:text-zinc-400">
           <span className="text-zinc-700 dark:text-zinc-300">
-            {resumeName ?? "未选简历"}
+            {resumeName ?? "默认虚拟简历 · 待确认"}
           </span>
           <span className="mx-1.5 text-zinc-300">·</span>
           {modeLabel}
@@ -647,8 +694,8 @@ function NewInterviewForm() {
           </button>
           <button
             type="button"
-            onClick={start}
-            disabled={creating || !resumeId}
+            onClick={() => void start()}
+            disabled={creating || sampleBusy || !resumesLoaded || !!resumeListError}
             className="h-11 rounded-xl bg-gradient-to-r from-sky-600 to-emerald-600 px-8 text-sm font-semibold text-white shadow-lg shadow-sky-600/25 transition-all hover:from-sky-500 hover:to-emerald-500 hover:shadow-xl hover:shadow-sky-600/30 active:from-sky-700 active:to-emerald-700 disabled:opacity-50 sm:min-w-[180px]"
           >
             {creating
@@ -659,6 +706,11 @@ function NewInterviewForm() {
           </button>
         </div>
       </div>
+
+      <DefaultResumeModal open={sampleOpen} busy={sampleBusy} error={sampleError}
+        startAfterConfirm={sampleStartAfterConfirm} onConfirm={() => void confirmSample()}
+        onUpload={() => { setSampleOpen(false); router.push("/resume/upload"); }}
+        onClose={() => setSampleOpen(false)} />
 
       <CustomSettingsModal
         open={settingsOpen}
