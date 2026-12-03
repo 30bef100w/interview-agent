@@ -1,7 +1,7 @@
 """指标事实查询：仅取时间、状态和用量，不读取简历、回答或报告正文。"""
 from datetime import timedelta
 
-from sqlalchemy import func, select
+from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
 from app.models import Answer, InterviewSession, LLMUsage, ScoreReport, User
@@ -16,10 +16,17 @@ class AdminAnalyticsRepository:
     def __init__(self, db: Session):
         self.db = db
 
+    def user_totals(self, today_start, as_of):
+        total, today = self.db.execute(select(
+            func.count(User.id),
+            func.coalesce(func.sum(case((User.created_at >= today_start, 1), else_=0)), 0),
+        ).where(*business_users(), User.created_at < as_of)).one()
+        return {"total_users": int(total), "today_new_users": int(today)}
+
     def facts(self, start, end, as_of):
         observation_end = min(end + timedelta(days=1), as_of)
         first_answer = select(Answer.session_id, func.min(Answer.created_at).label("answered_at"))\
-            .where(Answer.created_at >= start, Answer.created_at < observation_end)\
+            .where(Answer.created_at >= start, Answer.created_at < as_of)\
             .group_by(Answer.session_id).subquery()
         sessions = self.db.execute(select(
             InterviewSession.id, InterviewSession.user_id, InterviewSession.interview_type,

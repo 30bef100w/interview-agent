@@ -136,14 +136,26 @@ jobs:
           import json
           from pathlib import Path
           import tempfile
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
           from websockets.asyncio.client import connect
 
+          from app.db import SessionLocal
+          from app.schemas.admin import AnalyticsQuery
+          from app.services.admin_analytics_service import AdminAnalyticsService
           from app.services import knowledge_retrieval as kr
           from app.services.code_judger import judge
           from app.services.code_runner import available_languages
           from app.services.question_bank import build_problem_view, load_problem_definitions, pick_coding_question
           from app.services.tg_graph import TraceGraphStore
 
+          with SessionLocal() as db:
+              overview = AdminAnalyticsService(db).overview(AnalyticsQuery())
+          assert overview["period"]["is_live"]
+          assert overview["period"]["end_date"] == str(datetime.now(ZoneInfo("Asia/Shanghai")).date())
+          assert len(overview["trend"]) == 7
+          assert overview["user_totals"]["today_new_users"] >= 1
+          assert overview["funnel"][0]["count"] == overview["quality"]["created"]
           questions = kr.load_questions()
           assert len(questions) == 23013, len(questions)
           assert kr.pick_bagu_questions(roles=["java_backend"], skills=["Redis"], n=3)

@@ -1,4 +1,4 @@
-"""完整业务日、同长度上期和固定观察窗的运营指标。"""
+"""截至当前的业务指标、同一时刻的上期对比和固定观察窗。"""
 from collections import defaultdict
 from datetime import datetime, time, timedelta, timezone
 
@@ -39,18 +39,21 @@ class AdminAnalyticsService:
         now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
         as_of = now.replace(tzinfo=None)
         today = now.astimezone(BUSINESS_TZ).date()
-        last_day = query.end_date or today - timedelta(days=1)
+        last_day = query.end_date or today
         first_day = query.start_date or last_day - timedelta(days=query.days - 1)
         days = (last_day - first_day).days + 1
-        if not 1 <= days <= 90 or last_day >= today:
-            raise HTTPException(422, "请选择 1–90 个已结束的完整日期，最晚为北京时间昨天")
-        start, end = utc_midnight(first_day), utc_midnight(last_day + timedelta(days=1))
+        if not 1 <= days <= 90 or last_day > today:
+            raise HTTPException(422, "请选择 1–90 个日期，最晚为北京时间今天")
+        is_live = last_day == today
+        start = utc_midnight(first_day)
+        end = min(utc_midnight(last_day + timedelta(days=1)), as_of)
         previous_start = start - timedelta(days=days)
+        previous_end = end - timedelta(days=days)
         facts = self.repo.facts(previous_start, end, as_of)
-        current = self.summarize(facts, start, end, as_of)
-        previous = self.summarize(facts, previous_start, start, as_of)
+        current = self.summarize(facts, start, end, as_of, day_count=days)
+        previous = self.summarize(facts, previous_start, previous_end, as_of, day_count=days)
         specs = [
-            ("new_users", "新增用户", "count", "up", "区间内注册的业务用户，排除管理员及测试账号。"),
+            ("new_users", "新增用户", "count", "up", "所选区间内实际注册的业务用户；实时区间截至当前时刻，排除管理员及测试账号。"),
             ("answer_users", "已答题用户", "count", "up", "区间内有持久化回答的去重用户；不以登录代替答题。"),
             ("answered_sessions", "已答题面试", "count", "up", "区间内产生过回答的去重面试；可能包含此前创建的会话。"),
             ("completion_rate", "24h 面试完成率", "ratio", "up", "区间内创建且已观察满 24h 的会话，在创建后 24h 内完成的比例。"),
@@ -75,8 +78,10 @@ class AdminAnalyticsService:
             "period": {"start_date": str(first_day), "end_date": str(last_day), "days": days,
                        "previous_start_date": str(first_day - timedelta(days=days)),
                        "previous_end_date": str(first_day - timedelta(days=1)),
-                       "start_time": start.isoformat() + "Z", "end_time": end.isoformat() + "Z"},
+                       "start_time": start.isoformat() + "Z", "end_time": end.isoformat() + "Z",
+                       "previous_end_time": previous_end.isoformat() + "Z", "is_live": is_live},
             "timezone": "Asia/Shanghai", "as_of": now.isoformat(), "observation_hours": 24,
+            "user_totals": self.repo.user_totals(utc_midnight(today), as_of),
             "metrics": metrics, "trend": current["trend"], "previous_trend": previous["trend"],
             "funnel": current["funnel"], "quality": current["quality"], "types": types,
             "cost": current["cost"], "retention": self.retention(start, end, as_of, today),
@@ -87,10 +92,10 @@ class AdminAnalyticsService:
     def type_bucket():
         return {"created": 0, "mature": 0, "answered": 0, "completed": 0, "abandoned": 0, "failed": 0}
 
-    def summarize(self, facts, start, end, as_of):
+    def summarize(self, facts, start, end, as_of, *, day_count=None):
         users, sessions, activity, usage = facts
         trend = {}
-        for index in range((end - start).days):
+        for index in range(day_count if day_count is not None else (end - start).days):
             day = str(local_date(start + timedelta(days=index)))
             trend[day] = {"date": day, "new_users": 0, "created_sessions": 0,
                           "answer_users": set(), "answered_sessions": set(), "platform_cost_yuan": 0.0}
@@ -108,7 +113,8 @@ class AdminAnalyticsService:
         selected = [s for s in sessions if start <= s.started_at < end]
         mature = {s.id: s for s in selected if s.started_at + timedelta(days=1) <= as_of}
         types = defaultdict(self.type_bucket)
-        answered = completed = funnel_completed = success = fallback = unknown = funnel_success = 0
+        answered = completed = success = fallback = unknown = 0
+        funnel_answered = funnel_completed = funnel_success = 0
         for row in selected:
             trend[str(local_date(row.started_at))]["created_sessions"] += 1
             bucket = types[(row.interview_type, row.interview_mode)]
@@ -116,6 +122,13 @@ class AdminAnalyticsService:
             status = (row.status or "").lower()
             # 没有独立失败时间，只统计当前失败状态，包含尚未成熟的会话。
             bucket["failed"] += int(status == "failed")
+            has_answer_now = row.answered_at is not None and row.started_at <= row.answered_at < as_of
+            done_now = (status == "finished" and row.finished_at is not None
+                        and row.started_at <= row.finished_at < as_of)
+            funnel_answered += int(has_answer_now)
+            funnel_completed += int(done_now and has_answer_now)
+            funnel_success += int(done_now and has_answer_now and row.report_status == "success"
+                                  and row.report_at is not None and row.started_at <= row.report_at < as_of)
             if row.id not in mature:
                 continue
             cutoff = row.started_at + timedelta(days=1)
@@ -128,14 +141,12 @@ class AdminAnalyticsService:
             completed += int(done)
             bucket["completed"] += int(done)
             bucket["abandoned"] += int(status == "abandoned" and ended)
-            funnel_completed += int(done and has_answer)
             if done:
                 report_in_time = row.report_at is not None and row.started_at <= row.report_at < cutoff
                 report_status = row.report_status if report_in_time else "unknown"
                 success += int(report_status == "success")
                 fallback += int(report_status == "fallback")
                 unknown += int(report_status not in {"success", "fallback"})
-                funnel_success += int(report_status == "success" and has_answer)
         models = {}
         total_cost = unassigned_cost = cohort_cost = 0.0
         covered_sessions = set()
@@ -163,8 +174,8 @@ class AdminAnalyticsService:
         for row in models.values():
             row["cost_yuan"] = round(row["cost_yuan"], 6)
             row["share"] = ratio(row["cost_yuan"], total_cost)
-        funnel = [{"key": "created", "label": "创建面试", "count": len(mature)},
-                  {"key": "answered", "label": "产生回答", "count": answered},
+        funnel = [{"key": "created", "label": "创建面试", "count": len(selected)},
+                  {"key": "answered", "label": "产生回答", "count": funnel_answered},
                   {"key": "completed", "label": "完成面试", "count": funnel_completed},
                   {"key": "report", "label": "正常报告", "count": funnel_success}]
         for index, step in enumerate(funnel):
@@ -204,7 +215,7 @@ class AdminAnalyticsService:
         if not quality["created"] and not current["values"]["answer_users"]:
             result.append({"tone": "neutral", "text": "当前区间还没有业务面试或答题记录，暂时无法判断使用趋势。"})
         if quality["pending"]:
-            result.append({"tone": "neutral", "text": f"{quality['pending']} 场面试尚未观察满 24h，暂不纳入完成率和漏斗。"})
+            result.append({"tone": "neutral", "text": f"{quality['pending']} 场面试尚未观察满 24h，已计入实时创建量和漏斗，暂不纳入 24h 完成率。"})
         if quality["report_fallback"]:
             result.append({"tone": "warning", "text": f"24h 内完成的面试中有 {quality['report_fallback']} 场使用兜底终评，建议检查终评节点。"})
         if quality["report_unknown"]:

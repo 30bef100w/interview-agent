@@ -1,7 +1,7 @@
 """运营 Controller：统一鉴权、请求校验，委托 Service 执行业务。"""
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Path, Query
+from fastapi import APIRouter, Depends, Path, Query, Response
 from sqlalchemy.orm import Session
 
 from app.api.deps import require_admin
@@ -43,7 +43,8 @@ def admin_stats(service: Service) -> dict:
 
 
 @router.get("/analytics")
-def admin_analytics(query: Annotated[AnalyticsQuery, Query()], db: Session = Depends(get_db)) -> dict:
+def admin_analytics(response: Response, query: Annotated[AnalyticsQuery, Query()], db: Session = Depends(get_db)) -> dict:
+    response.headers["Cache-Control"] = "no-store"
     return AdminAnalyticsService(db).overview(query)
 
 

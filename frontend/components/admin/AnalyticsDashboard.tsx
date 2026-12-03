@@ -9,6 +9,7 @@ import s from "@/app/admin/admin.module.css";
 
 const typeNames: Record<string, string> = { full: "全流程面试", ba_gu: "八股专项", project: "项目专项", hr: "HR 专项" };
 const metricIcons = ["users", "activity", "sessions", "check", "review", "usage"] as const;
+const AUTO_REFRESH_MS = 15_000;
 type TrendKey = "answer_users" | "created_sessions" | "platform_cost_yuan";
 const trendOptions: { key: TrendKey; label: string }[] = [
   { key: "answer_users", label: "答题用户" }, { key: "created_sessions", label: "创建面试" },
@@ -35,31 +36,40 @@ export default function AnalyticsDashboard() {
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
   const request = useRef(0);
-  // 仅保留在当前挂载的工作空间中，不写浏览器存储，也不跨账号共享。
-  const cache = useRef(new Map<number, { data: AdminAnalytics; at: number }>());
-  const lastRefresh = useRef(refresh);
   useEffect(() => {
     const id = ++request.current;
     const controller = new AbortController();
-    const force = lastRefresh.current !== refresh;
-    lastRefresh.current = refresh;
-    const cached = cache.current.get(days);
-    setError("");
-    if (!force && cached && Date.now() - cached.at < 30_000) {
-      setData(cached.data); setBusy(false);
-      return () => controller.abort();
-    }
-    setBusy(true);
-    api<AdminAnalytics>(`/api/admin/analytics?days=${days}`, { signal: controller.signal })
-      .then(result => {
+    let inFlight = false;
+    async function load() {
+      if (inFlight || controller.signal.aborted) return;
+      inFlight = true;
+      setBusy(true);
+      try {
+        const result = await api<AdminAnalytics>(`/api/admin/analytics?days=${days}`, {
+          signal: controller.signal, cache: "no-store",
+        });
         if (id === request.current && !controller.signal.aborted) {
-          cache.current.set(days, { data: result, at: Date.now() });
-          setData(result);
+          setData(result); setError("");
         }
-      })
-      .catch(err => { if (!controller.signal.aborted && id === request.current) setError(err instanceof Error ? err.message : "分析数据加载失败"); })
-      .finally(() => { if (!controller.signal.aborted && id === request.current) setBusy(false); });
-    return () => controller.abort();
+      } catch (err) {
+        if (!controller.signal.aborted && id === request.current) setError(err instanceof Error ? err.message : "分析数据加载失败");
+      } finally {
+        inFlight = false;
+        if (!controller.signal.aborted && id === request.current) setBusy(false);
+      }
+    }
+    function refreshVisible() {
+      if (document.visibilityState === "visible") void load();
+    }
+    void load();
+    const timer = window.setInterval(refreshVisible, AUTO_REFRESH_MS);
+    window.addEventListener("focus", refreshVisible);
+    document.addEventListener("visibilitychange", refreshVisible);
+    return () => {
+      controller.abort(); window.clearInterval(timer);
+      window.removeEventListener("focus", refreshVisible);
+      document.removeEventListener("visibilitychange", refreshVisible);
+    };
   }, [days, refresh]);
 
   return <div className={s.page} aria-busy={busy}>
@@ -71,9 +81,14 @@ export default function AnalyticsDashboard() {
       <div className={s.periodSwitch} role="group" aria-label="统计周期">
         {[7, 30, 90].map(period => <button key={period} aria-pressed={days === period} className={days === period ? s.periodActive : ""} onClick={() => setDays(period)}>近 {period} 天</button>)}
       </div>
-      <div className={s.periodText}>{data ? <><strong>{data.period.start_date} — {data.period.end_date}</strong><span>对比 {data.period.previous_start_date} — {data.period.previous_end_date}</span></> : <span>加载完整日期与对比周期…</span>}</div>
-      <span className={s.scopeBadge}><i />北京时间 · 截至昨日 · 排除管理 / 测试账号</span>
+      <div className={s.periodText}>{data ? <><strong>{data.period.start_date} — {data.period.end_date}</strong><span>对比 {data.period.previous_start_date} — {data.period.previous_end_date}{data.period.is_live ? " · 截至同一时刻" : ""}</span></> : <span>加载日期与对比周期…</span>}</div>
+      <span className={s.scopeBadge}><i />北京时间 · {data?.period.is_live ? "包含今日" : "统计区间"} · 每 {AUTO_REFRESH_MS / 1000} 秒刷新 · 排除管理 / 测试账号</span>
     </div>
+    {data?.user_totals && <div className={s.analyticsLiveSummary}>
+      <span>今日新增 <strong>{number(data.user_totals.today_new_users)}</strong> 人</span>
+      <span>累计业务用户 <strong>{number(data.user_totals.total_users)}</strong> 人</span>
+      <small>截至当前 · 排除管理员和测试账号</small>
+    </div>}
     {data && busy && <div className={s.note} role="status">{data.period.days !== days ? `正在加载近 ${days} 天，下方暂保留近 ${data.period.days} 天的数据…` : "正在更新数据，保留上次结果供查看…"}</div>}
     {error && <div role="alert" className={s.error}>数据加载失败：{error} <button className={s.textLink} onClick={() => setRefresh(n => n + 1)}>重试</button></div>}
     <div className={s.analyticsMetrics}>
@@ -97,13 +112,13 @@ export default function AnalyticsDashboard() {
           <RuntimeStatusCard refresh={refresh} />
           {data && <>
           <section className={s.panel}>
-            <div className={s.panelHeader}><div><h2>面试转化漏斗</h2><p>同一批会话 · 创建后 24h 内</p></div><AdminIcon name="sessions" /></div>
+            <div className={s.panelHeader}><div><h2>面试转化漏斗</h2><p>同一批会话 · 截至当前的实际进度</p></div><AdminIcon name="sessions" /></div>
             <div className={s.funnel}>{data.funnel.map((step, i) => <div key={step.key} className={s.funnelStep}>
               <div className={s.funnelTitle}><span><i>{String(i + 1).padStart(2, "0")}</i>{step.label}</span><strong>{number(step.count)}<small> 场</small></strong></div>
               <div className={s.funnelTrack}><div style={{ width: `${data.funnel[0].count ? step.count / data.funnel[0].count * 100 : 0}%`, opacity: 1 - i * 0.15 }} /></div>
               {i > 0 && <div className={s.funnelMeta}><span>上一步转化 {valueText(step.conversion, "ratio")}</span><span>未达此步 {step.lost} 场</span></div>}
             </div>)}</div>
-            <p className={s.panelNote}>成熟会话 {data.quality.mature} 场；另有 {data.quality.pending} 场未满 24h。漏斗各步逐级取交集，首页答题数按回答发生时间统计。</p>
+            <p className={s.panelNote}>区间内创建 {data.quality.created} 场，全部计入漏斗；其中 {data.quality.pending} 场未满 24h。漏斗按当前实际进度逐级取交集，24h 完成率单独统计。</p>
             {data.quality.report_unknown > 0 && <p className={s.qualityWarning}>{data.quality.report_unknown} 场报告结果未知，末步为已确认交付数量。</p>}
           </section>
           <section className={s.panel}>
@@ -130,7 +145,7 @@ export default function AnalyticsDashboard() {
         </tbody></table></div>
         <div className={s.costFootnote}>未关联会话的成本 ¥{data.cost.unassigned_yuan.toFixed(4)}，已包含在本期总额中。场均成本采用另一口径：成熟会话创建后首 24h；其中 {data.quality.cost_recorded_sessions} / {data.quality.mature} 场有平台用量记录。</div>
       </section>
-      <details className={s.methodology}><summary>统计口径与数据完整性</summary><div><p>业务用户排除管理员和已标记的测试账号，保留禁用账号的历史行为。各周期采用北京时间完整日期，和前一段等长区间比较。更改测试标记会重新计算历史统计。</p><p>报告成功状态从本次改造后记录，历史未标记结果归为未知。用量记录只覆盖供应商返回的 usage，金额为配置单价下的估算，可能缺少未返回用量的调用。无记录不等于零成本。</p><p>已答题仅表示有持久化回答，包含跳过等文本，不等同于回答质量达标。当前运行监控仍为进程内样本，尚不能作为跨重启的日调用失败率或日 P95。</p></div></details>
+      <details className={s.methodology}><summary>统计口径与数据完整性</summary><div><p>业务用户排除管理员和已标记的测试账号，保留禁用账号的历史行为。默认周期包含北京时间今天，截至接口统计时刻；与上期截至同一时刻的数据比较。页面可见时每 15 秒刷新，切回页面立即更新。更改测试标记会重新计算历史统计。</p><p>24h 完成率、报告率与场均成本仍只采用观察满 24h 的会话；实时漏斗采用区间内全部已创建会话的当前实际进度。报告成功状态从本次改造后记录，历史未标记结果归为未知。用量记录只覆盖供应商返回的 usage，金额为配置单价下的估算，可能缺少未返回用量的调用。无记录不等于零成本。</p><p>已答题仅表示有持久化回答，包含跳过等文本，不等同于回答质量达标。当前运行监控仍为进程内样本，尚不能作为跨重启的日调用失败率或日 P95。</p></div></details>
     </>}
     {!data && busy && <div className={s.analyticsLoading} role="status">正在计算趋势、转化与成本…</div>}
   </div>;

@@ -21,8 +21,9 @@ export type AnalyticsDay = {
 };
 export type AdminAnalytics = {
   period: { start_date: string; end_date: string; days: number; previous_start_date: string;
-    previous_end_date: string; start_time: string; end_time: string };
+    previous_end_date: string; start_time: string; end_time: string; previous_end_time: string; is_live: boolean };
   timezone: string; as_of: string; observation_hours: number;
+  user_totals?: { today_new_users: number; total_users: number };
   metrics: AnalyticsMetric[]; trend: AnalyticsDay[]; previous_trend: AnalyticsDay[];
   funnel: { key: string; label: string; count: number; conversion: number | null; lost: number }[];
   quality: { created: number; mature: number; pending: number; completed: number;
