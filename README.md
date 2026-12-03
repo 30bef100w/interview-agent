@@ -44,7 +44,7 @@ cd interview-agent
 ./deploy/start-local.sh
 ```
 
-打开 **http://127.0.0.1:8080**，注册账号，在「模型设置」填写自己的 API Key，即可上传简历并开始面试。支持预置模型服务商及自定义 OpenAI Chat Completions 兼容接口。
+打开 **[http://127.0.0.1:8080](http://127.0.0.1:8080)**，注册账号，在「模型设置」填写自己的 API Key，即可上传简历并开始面试。支持预置模型服务商及自定义 OpenAI Chat Completions 兼容接口。
 
 首次运行会下载依赖、构建镜像，自动生成本机专用的 `.env.local`，启动前端、后端、PostgreSQL 与 Redis。已有的 `.env` 与生产部署不受影响。修改端口：
 
@@ -214,7 +214,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-访问 http://localhost:3000。本地配置让 HTTP 和 WebSocket 都连接 `http://127.0.0.1:8001`；改后端端口时，同步修改 `frontend/.env.local` 中的地址。
+访问 [http://localhost:3000](http://localhost:3000)。本地配置让 HTTP 和 WebSocket 都连接 `http://127.0.0.1:8001`；改后端端口时，同步修改 `frontend/.env.local` 中的地址。
 
 ## 生产部署
 
