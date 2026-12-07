@@ -2,6 +2,7 @@
 
 配置源：backend/data/llm_providers.json（修改后无需重启，每次请求重新读取）
 """
+import base64
 import json
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
@@ -129,7 +130,7 @@ def _fernet() -> Fernet:
     import hashlib
 
     key = hashlib.sha256(settings.jwt_secret.encode()).digest()
-    return Fernet(__import__("base64").b64encode(key))
+    return Fernet(base64.urlsafe_b64encode(key))
 
 
 def encrypt_key(plain: str) -> str:

@@ -26,6 +26,11 @@ jobs:
           python -m pip install -U pip
           grep -vi '^faster-whisper$' requirements.txt > /tmp/deepask-requirements-ci.txt
           pip install -r /tmp/deepask-requirements-ci.txt
+      - name: Verify API key encryption and settings
+        env:
+          APP_ENV: development
+          DATABASE_URL: sqlite://
+        run: python -m scripts.check_llm_key_encryption
       - name: Compile and import application
         env:
           APP_ENV: development
