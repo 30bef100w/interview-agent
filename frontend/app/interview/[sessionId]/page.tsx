@@ -39,6 +39,7 @@ type StreamDone = {
   status: string;
   finished: boolean;
 };
+type NextQuestionDraft = { question: string; text: string };
 
 const TTS_KEY = "fa_tts_autoplay";
 
@@ -94,6 +95,9 @@ export default function ChatPage() {
   const [info, setInfo] = useState<SessionInfo | null>(null);
   const [msgs, setMsgs] = useState<ChatMsg[]>([]);
   const [input, setInput] = useState("");
+  const [nextDraft, setNextDraft] = useState<NextQuestionDraft | null>(null);
+  const [questionReady, setQuestionReady] = useState(false);
+  const nextDraftRef = useRef<NextQuestionDraft | null>(null);
   const [sending, setSending] = useState(false);
   const [streaming, setStreaming] = useState(false);
   // 最后一题的总结文本会先于终评报告完成。单靠 info.processing 会让
@@ -106,17 +110,16 @@ export default function ChatPage() {
   const [wsConnected, setWsConnected] = useState(false);
   const [ttsAutoPlay, setTtsAutoPlay] = useState(false);
   const voiceEnabled = useVoiceEnabled();
-  const bottomRef = useRef<HTMLDivElement>(null);
   const composerRef = useRef<AnswerComposerHandle>(null);
 
-  const typeBuf = useRef("");
-  const typeTimer = useRef<ReturnType<typeof setInterval> | null>(null);
-  const pendingDone = useRef<StreamDone | null>(null);
+  const tokenBuffer = useRef("");
+  const streamFrame = useRef<number | null>(null);
   const streamedText = useRef("");
-  const sawToken = useRef(false);
+  const lastStreamTokenAt = useRef<number | null>(null);
   const sendingRef = useRef(false);
   const streamingRef = useRef(false);
   const pendingSubmission = useRef<{ id: string; text: string; version: number } | null>(null);
+  const wsSubmissionId = useRef<string | null>(null);
   const terminalRef = useRef(false);
   const [draftSession, setDraftSession] = useState<string | null>(null);
 
@@ -131,17 +134,28 @@ export default function ChatPage() {
     if (draftSession === sessionId) saveDraft(`answer:${sessionId}`, { text: input, pending: pendingSubmission.current });
   }, [input, sessionId, draftSession]);
 
-  const acknowledge = useCallback(() => {
+  const acknowledge = useCallback((question?: string) => {
     const pending = pendingSubmission.current;
     if (!pending) return;
+    const staged = nextDraftRef.current ?? loadDraft<NextQuestionDraft>(`next-answer:${sessionId}`);
     pendingSubmission.current = null;
-    setInput((value) => value.trim() === pending.text ? "" : value);
-    removeDraft(`answer:${sessionId}`);
+    if (question && staged?.question === question) {
+      setInput(staged.text);
+      saveDraft(`answer:${sessionId}`, { text: staged.text, pending: null });
+      removeDraft(`next-answer:${sessionId}`);
+    } else {
+      setInput((value) => value.trim() === pending.text ? "" : value);
+      removeDraft(`answer:${sessionId}`);
+    }
+    nextDraftRef.current = null;
+    setNextDraft(null);
   }, [sessionId]);
 
   const acceptSnapshot = useCallback((d: SessionInfo) => {
     if (terminalRef.current && d.status !== "finished" && d.stage !== "FINISHED") return;
-    if (pendingSubmission.current?.id === d.last_submission_id) acknowledge();
+    if (pendingSubmission.current?.id === d.last_submission_id) {
+      acknowledge(d.history[d.history.length - 1]?.text);
+    }
     else if (!d.processing && pendingSubmission.current) {
       // Server confirmed no operation is running; a fresh retry may use the new version.
       pendingSubmission.current = null;
@@ -156,12 +170,16 @@ export default function ChatPage() {
     setDisconnected(false);
   }, [acknowledge]);
 
-  useEffect(() => {
-    sendingRef.current = sending;
-  }, [sending]);
-  useEffect(() => {
-    streamingRef.current = streaming;
-  }, [streaming]);
+  const resetStream = useCallback(() => {
+    if (streamFrame.current !== null) {
+      window.cancelAnimationFrame(streamFrame.current);
+      streamFrame.current = null;
+    }
+    tokenBuffer.current = "";
+    streamedText.current = "";
+    lastStreamTokenAt.current = null;
+    streamingRef.current = false;
+  }, []);
 
   useEffect(() => {
     if (!voiceEnabled) {
@@ -176,22 +194,23 @@ export default function ChatPage() {
   }, [voiceEnabled]);
 
   const refreshSession = useCallback(async () => {
+    const pending = pendingSubmission.current;
     try {
       const d = await api<SessionInfo>(`/api/interview/session/${sessionId}`);
+      // An older poll must not replace the in-flight or newly confirmed question.
+      if (pendingSubmission.current !== pending) return;
+      const confirmed = pending && pending.id === d.last_submission_id && !d.processing;
+      if (pending && sendingRef.current && !confirmed) return;
+      // The database can commit before paced text finishes reaching the browser.
+      // Only use a confirmed snapshot as fallback once the stream has gone quiet.
+      if (confirmed && lastStreamTokenAt.current !== null &&
+          performance.now() - lastStreamTokenAt.current < 1000) return;
       // WebSocket 的 done 事件偶尔可能在问题已经落库后丢失。此时服务端
       // 快照是最终事实：同一 submission 已确认且没有 pending operation，
       // 必须关闭前端 loading，否则会一直停留在“准备下一问”。
-      const pending = pendingSubmission.current;
-      if (pending && pending.id === d.last_submission_id && !d.processing) {
-        if (typeTimer.current) {
-          clearInterval(typeTimer.current);
-          typeTimer.current = null;
-        }
-        typeBuf.current = "";
-        pendingDone.current = null;
-        sawToken.current = false;
+      if (confirmed) {
+        resetStream();
         sendingRef.current = false;
-        streamingRef.current = false;
         setSending(false);
         setStreaming(false);
       }
@@ -199,73 +218,64 @@ export default function ChatPage() {
     } catch {
       setDisconnected(true);
     }
-  }, [sessionId, acceptSnapshot]);
+  }, [sessionId, acceptSnapshot, resetStream]);
 
-  const finishTyping = useCallback(
-    (out: StreamDone) => {
-      if (typeTimer.current) {
-        clearInterval(typeTimer.current);
-        typeTimer.current = null;
-      }
-      pendingDone.current = null;
-      streamedText.current = "";
-      setStreaming(false);
-      setSending(false);
-      setFinalizing((current) => {
-        const finished = out.finished || out.status === "finished" || out.stage === "FINISHED";
-        return finished ? false : current || out.stage === "SUMMARIZING";
-      });
-      setMsgs((m) => {
-        const last = m[m.length - 1];
-        if (last && last.role === "interviewer" && last.streaming) {
-          return [...m.slice(0, -1), { ...last, streaming: false }];
-        }
-        return m;
-      });
-      void refreshSession();
-      window.requestAnimationFrame(() => composerRef.current?.focus());
-    },
-    [finalizing, refreshSession]
-  );
-
-  const startTypeTimer = useCallback(() => {
-    if (typeTimer.current) return;
-    typeTimer.current = setInterval(() => {
-      if (typeBuf.current) {
-        const step = typeBuf.current.length > 24 ? 2 : 1;
-        const ch = typeBuf.current.slice(0, step);
-        typeBuf.current = typeBuf.current.slice(step);
-        setMsgs((m) => {
-          const last = m[m.length - 1];
-          if (last && last.role === "interviewer" && last.streaming) {
-            return [...m.slice(0, -1), { ...last, text: last.text + ch }];
-          }
-          return [...m, { role: "interviewer", text: ch, streaming: true }];
-        });
-        return;
-      }
-      if (pendingDone.current) finishTyping(pendingDone.current);
-    }, 16);
-  }, [finishTyping]);
-
-  const handleStreamToken = useCallback(
-    (t: string) => {
-      if (terminalRef.current) return;
-      sawToken.current = true;
-      streamedText.current += t;
-      if (streamedText.current.includes("本轮面试已全部结束") || streamedText.current.includes("汇总你的表现")) {
-        setFinalizing(true);
-      }
+  const handleStreamToken = useCallback((text: string, submissionId: string | null) => {
+    if (!text || nextDraftRef.current || terminalRef.current || !submissionId || pendingSubmission.current?.id !== submissionId) return;
+    lastStreamTokenAt.current = performance.now();
+    streamedText.current += text;
+    if (streamedText.current.includes("本轮面试已全部结束") || streamedText.current.includes("汇总你的表现")) {
+      setFinalizing(true);
+    }
+    if (!streamingRef.current) {
+      streamingRef.current = true;
       setStreaming(true);
-      typeBuf.current += t;
-      startTypeTimer();
-    },
-    [startTypeTimer]
-  );
+    }
+    tokenBuffer.current += text;
+    if (streamFrame.current !== null) return;
+    // Coalesce bursts into one paint, without replaying already received text.
+    streamFrame.current = window.requestAnimationFrame(() => {
+      streamFrame.current = null;
+      const chunk = tokenBuffer.current;
+      tokenBuffer.current = "";
+      setMsgs((messages) => {
+        const last = messages[messages.length - 1];
+        if (last?.role === "interviewer" && last.streaming) {
+          return [...messages.slice(0, -1), { ...last, text: last.text + chunk }];
+        }
+        return [...messages, { role: "interviewer", text: chunk, streaming: true }];
+      });
+    });
+  }, []);
+
+  const handleQuestionReady = useCallback((question: string, submissionId: string | null) => {
+    if (!question || !submissionId || pendingSubmission.current?.id !== submissionId ||
+        terminalRef.current || nextDraftRef.current) return;
+    resetStream();
+    setStreaming(false);
+    const saved = loadDraft<NextQuestionDraft>(`next-answer:${sessionId}`);
+    const draft = saved?.question === question ? saved : { question, text: "" };
+    nextDraftRef.current = draft;
+    setNextDraft(draft);
+    setQuestionReady(true);
+    setMsgs((messages) => {
+      const last = messages[messages.length - 1];
+      const ready: ChatMsg = { role: "interviewer", text: question };
+      return last?.role === "interviewer" && last.streaming
+        ? [...messages.slice(0, -1), ready]
+        : [...messages, ready];
+    });
+    window.requestAnimationFrame(() => composerRef.current?.focus());
+  }, [resetStream, sessionId]);
 
   const handleStreamDone = useCallback(
-    (raw: StreamDone) => {
-      acknowledge();
+    (raw: StreamDone, submissionId: string | null) => {
+      if (!submissionId || pendingSubmission.current?.id !== submissionId) return;
+      const message = raw.message || streamedText.current;
+      const readyQuestion = nextDraftRef.current?.question;
+      resetStream();
+      setStreaming(false);
+      acknowledge(message);
       const finished = raw.finished || raw.status === "finished" || raw.stage === "FINISHED";
       if (raw.stage === "SUMMARIZING") setFinalizing(true);
       if (finished) setFinalizing(false);
@@ -279,41 +289,46 @@ export default function ChatPage() {
           processing: false,
         } : current);
       }
-      if (sawToken.current) {
-        pendingDone.current = raw;
-        if (!typeBuf.current) finishTyping(raw);
-        return;
+      if (!finished && message && message !== readyQuestion) {
+        setMsgs((messages) => {
+          const last = messages[messages.length - 1];
+          const confirmed: ChatMsg = { role: "interviewer", text: message };
+          return last?.role === "interviewer" && (last.streaming || readyQuestion)
+            ? [...messages.slice(0, -1), confirmed]
+            : [...messages, confirmed];
+        });
       }
-      setSending(false);
-      setStreaming(false);
-      setMsgs((m) => [...m, { role: "interviewer", text: raw.message }]);
-      void refreshSession();
-      window.requestAnimationFrame(() => composerRef.current?.focus());
+      // Keep input locked until the latest submission version / coding state arrives.
+      void refreshSession().finally(() => {
+        sendingRef.current = false;
+        setSending(false);
+        window.requestAnimationFrame(() => composerRef.current?.focus());
+      });
     },
-    [acknowledge, finishTyping, refreshSession]
+    [acknowledge, resetStream, refreshSession]
   );
 
   const handleStreamError = useCallback(
     (msg: string) => {
-      if (typeTimer.current) {
-        clearInterval(typeTimer.current);
-        typeTimer.current = null;
-      }
-      typeBuf.current = "";
-      streamedText.current = "";
-      pendingDone.current = null;
-      sawToken.current = false;
+      resetStream();
       sendingRef.current = false;
-      streamingRef.current = false;
       setSending(false);
       setStreaming(false);
       setFinalizing(false);
+      setQuestionReady(false);
+      // Do not leave a provisional question paired with an editable old answer.
+      // The pending answer and any next-question draft have separate storage.
+      if (nextDraftRef.current) {
+        nextDraftRef.current = null;
+        setNextDraft(null);
+        setMsgs((messages) => messages.slice(0, -1));
+      }
       void refreshSession();
       const text = friendlyInterviewError(msg);
       toast.err(text);
       setDisconnected(text === "发送失败，请再试一次");
     },
-    [refreshSession, toast]
+    [refreshSession, resetStream, toast]
   );
 
   const wsEnabled =
@@ -336,18 +351,33 @@ export default function ChatPage() {
         if (sendingRef.current || streamingRef.current) return;
         acceptSnapshot(data as SessionInfo);
       },
-      onToken: handleStreamToken,
-      onDone: (data) => handleStreamDone(data),
-      onError: handleStreamError,
+      onToken: (text) => handleStreamToken(text, wsSubmissionId.current),
+      onQuestionReady: (text) => handleQuestionReady(text, wsSubmissionId.current),
+      onDone: (data) => {
+        const id = wsSubmissionId.current;
+        wsSubmissionId.current = null;
+        handleStreamDone(data, id);
+      },
+      onError: (message) => {
+        const id = wsSubmissionId.current;
+        wsSubmissionId.current = null;
+        if (id && pendingSubmission.current?.id !== id) return;
+        handleStreamError(message);
+      },
     },
     wsEnabled
   );
 
-  useEffect(() => {
-    return () => {
-      if (typeTimer.current) clearInterval(typeTimer.current);
-    };
-  }, []);
+  useEffect(() => resetStream, [resetStream]);
+
+  function updateNextDraft(text: string) {
+    const draft = nextDraftRef.current;
+    if (!draft) return;
+    const updated = { ...draft, text };
+    nextDraftRef.current = updated;
+    setNextDraft(updated);
+    saveDraft(`next-answer:${sessionId}`, updated);
+  }
 
   function toggleTts() {
     setTtsAutoPlay((v) => {
@@ -420,12 +450,6 @@ export default function ChatPage() {
   }, [info?.status, info?.stage, info?.processing, refreshSession, wsConnected, sending, streaming, finalizing]);
 
   useEffect(() => {
-    const active = document.activeElement;
-    if (active && (active.tagName === "TEXTAREA" || active.tagName === "INPUT")) return;
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [msgs, streaming, info?.current_coding]);
-
-  useEffect(() => {
     if (!info?.current_coding || info.stage !== "ASKING") return;
     if (info.current_coding.templates_by_mode) return;
     api<SessionInfo>(`/api/interview/session/${sessionId}`)
@@ -446,30 +470,31 @@ export default function ChatPage() {
     sendingRef.current = true;
     setSending(true);
     setFinalizing(false);
-    sawToken.current = false;
-    typeBuf.current = "";
-    streamedText.current = "";
-    pendingDone.current = null;
-    if (typeTimer.current) {
-      clearInterval(typeTimer.current);
-      typeTimer.current = null;
-    }
+    setQuestionReady(false);
+    resetStream();
     setMsgs((m) => [...m, { role: "candidate", text }]);
     try {
-      if (sendAnswer(text, pending.id, pending.version)) return;
+      if (sendAnswer(text, pending.id, pending.version)) {
+        wsSubmissionId.current = pending.id;
+        return;
+      }
 
       await streamPost(
-        `/api/interview/session/${sessionId}/answer/stream`,
+        `/api/interview/session/${sessionId}/answer/stream?question_ready=true`,
         { text, submission_id: pending.id, expected_version: pending.version },
         {
-          onToken: handleStreamToken,
-          onDone: (raw) => handleStreamDone(raw as StreamDone),
-          onError: (msg) =>
-            handleStreamError(typeof msg === "string" ? msg : "发送失败，请重试"),
+          onToken: (chunk) => handleStreamToken(chunk, pending.id),
+          onQuestionReady: (question) => handleQuestionReady(question, pending.id),
+          onDone: (raw) => handleStreamDone(raw as StreamDone, pending.id),
+          onError: (msg) => {
+            if (pendingSubmission.current?.id === pending.id) handleStreamError(msg);
+          },
         }
       );
     } catch (e) {
-      handleStreamError(e instanceof Error ? e.message : "发送失败，请刷新进度后重试");
+      if (pendingSubmission.current?.id === pending.id) {
+        handleStreamError(e instanceof Error ? e.message : "发送失败，请刷新进度后重试");
+      }
     }
   }
 
@@ -563,7 +588,9 @@ export default function ChatPage() {
               {!isFinalizingStage && !isFinished && !isAbandoned ? (
                 <div className={s.answerHeading}>
                   <h2>你的回答<span>YOUR ANSWER</span></h2>
-                  <span>{input.trim().length} 字</span>
+                  {sending || info?.processing ? (
+                    <span role="status">{questionReady ? "上一轮保存中，可先作答" : streaming ? "正在接收题目…" : pendingSubmission.current ? "正在评估回答，准备下一问…" : "正在同步题目…"}</span>
+                  ) : <span>{input.trim().length} 字</span>}
                 </div>
               ) : null}
 
@@ -595,27 +622,18 @@ export default function ChatPage() {
                     )}
                   </div>
                 ) : (
-                  <>
-                    {(sending || info?.processing) && !streaming ? (
-                      <div className="mb-2 flex items-center gap-2 rounded-xl border border-sky-100 bg-sky-50 px-3 py-2 text-xs text-sky-800 dark:border-sky-900 dark:bg-sky-950/60 dark:text-sky-200">
-                        <span className="typing-dot" />
-                        <span className="typing-dot" />
-                        <span className="typing-dot" />
-                        正在评估你的回答，准备下一问…
-                      </div>
-                    ) : null}
-                    <div className={s.composerArea}>
-                      <AnswerComposer
-                        ref={composerRef}
-                        value={input}
-                        onChange={setInput}
-                        onSend={send}
-                        disabled={!isActive}
-                        sending={sending || streaming || Boolean(info?.processing)}
-                        voiceEnabled={voiceEnabled}
-                      />
-                    </div>
-                  </>
+                  <div className={s.composerArea}>
+                    <AnswerComposer
+                      ref={composerRef}
+                      value={nextDraft?.text ?? input}
+                      onChange={nextDraft ? updateNextDraft : setInput}
+                      onSend={send}
+                      disabled={!isActive}
+                      sending={sending || streaming || Boolean(info?.processing)}
+                      allowDraftWhileSending={questionReady}
+                      voiceEnabled={voiceEnabled}
+                    />
+                  </div>
                 )}
               </div>
 

@@ -15,13 +15,14 @@ type Props = {
   onSend: () => void;
   disabled?: boolean;
   sending?: boolean;
+  allowDraftWhileSending?: boolean;
   voiceEnabled?: boolean;
 };
 
 const ERROR_HINT = /失败|拒绝|超时|无法|不支持|为空|超过|不可用/;
 
 const AnswerComposer = forwardRef<AnswerComposerHandle, Props>(function AnswerComposer(
-  { value, onChange, onSend, disabled = false, sending = false, voiceEnabled = false }, ref
+  { value, onChange, onSend, disabled = false, sending = false, allowDraftWhileSending = false, voiceEnabled = false }, ref
 ) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const valueRef = useRef(value);
@@ -33,7 +34,7 @@ const AnswerComposer = forwardRef<AnswerComposerHandle, Props>(function AnswerCo
     setMicrophone({ available: canUseMicrophone(), hint: micBlockedMessage() });
   }, []);
 
-  useImperativeHandle(ref, () => ({ focus: () => textareaRef.current?.focus() }));
+  useImperativeHandle(ref, () => ({ focus: () => textareaRef.current?.focus({ preventScroll: true }) }));
 
   function updateDraft(text: string) {
     valueRef.current = text;
@@ -109,7 +110,7 @@ const AnswerComposer = forwardRef<AnswerComposerHandle, Props>(function AnswerCo
           }
         }}
         rows={3}
-        disabled={disabled || sending}
+        disabled={disabled || (sending && !allowDraftWhileSending)}
         aria-label="回答输入框"
         placeholder={
           voiceEnabled

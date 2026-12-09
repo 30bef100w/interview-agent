@@ -29,6 +29,7 @@ export type WsDone = {
 export type WsHandlers = {
   onSnapshot?: (data: WsSnapshot, checkpointSeq: number) => void;
   onToken?: (text: string) => void;
+  onQuestionReady?: (text: string) => void;
   onDone?: (data: WsDone) => void;
   onError?: (message: string) => void;
   onOpen?: () => void;
@@ -86,7 +87,7 @@ export function useInterviewWebSocket(sessionId: string, handlers: WsHandlers, e
       try {
         const msg = JSON.parse(ev.data as string) as {
           type: string;
-          data?: WsSnapshot | WsDone;
+          data?: WsSnapshot | WsDone | string;
           message?: string;
           checkpoint_seq?: number;
         };
@@ -101,6 +102,9 @@ export function useInterviewWebSocket(sessionId: string, handlers: WsHandlers, e
             break;
           case "token":
             handlersRef.current.onToken?.(String((msg as { data?: string }).data ?? ""));
+            break;
+          case "question_ready":
+            if (typeof msg.data === "string") handlersRef.current.onQuestionReady?.(msg.data);
             break;
           case "done":
             clearAnswerTimeout();
@@ -181,7 +185,10 @@ export function useInterviewWebSocket(sessionId: string, handlers: WsHandlers, e
   const sendAnswer = useCallback((text: string, submissionId?: string, expectedVersion?: number) => {
     if (sendingRef.current || wsRef.current?.readyState !== WebSocket.OPEN) return false;
     sendingRef.current = true;
-    wsRef.current.send(JSON.stringify({ type: "answer", text, submission_id: submissionId, expected_version: expectedVersion }));
+    wsRef.current.send(JSON.stringify({
+      type: "answer", text, submission_id: submissionId, expected_version: expectedVersion,
+      ...(handlersRef.current.onQuestionReady ? { question_ready: true } : {}),
+    }));
     answerTimeoutRef.current = setTimeout(() => {
       if (sendingRef.current) wsRef.current?.close();
     }, 20 * 60 * 1000);

@@ -13,6 +13,7 @@ from app.api.deps import authenticate_token
 from app.db import SessionLocal
 from app.models import InterviewSession
 from app.services.client_errors import public_error_message
+from app.services.interview_stream import QuestionTextPacer, question_display_events, split_visible_text
 from app.services.session_checkpoint import load_checkpoint
 from app.schemas.api import AnswerRequest
 
@@ -31,9 +32,18 @@ async def _send_json(ws: WebSocket, payload: dict) -> None:
     await ws.send_text(json.dumps(payload, ensure_ascii=False))
 
 
-async def _stream_answer(ws: WebSocket, session_id: int, token: str, payload: AnswerRequest) -> None:
+async def _stream_answer(ws: WebSocket, session_id: int, token: str, payload: AnswerRequest,
+                         *, question_ready: bool = False) -> None:
     loop = asyncio.get_running_loop()
     q: asyncio.Queue[tuple[str, object]] = asyncio.Queue()
+    pacer = QuestionTextPacer()
+
+    async def send_visible_text(text: str) -> None:
+        for piece in split_visible_text(text):
+            delay = pacer.delay_before(piece)
+            if delay > 0:
+                await asyncio.sleep(delay)
+            await _send_json(ws, {"type": "token", "data": piece})
 
     def producer() -> None:
         from app.observability.trace_context import new_trace_id, set_session_id, set_trace_id
@@ -47,7 +57,15 @@ async def _stream_answer(ws: WebSocket, session_id: int, token: str, payload: An
             def on_token(tok: str) -> None:
                 loop.call_soon_threadsafe(q.put_nowait, ("token", tok))
 
-            out = _submit_answer_command(thread_db, user, session_id, payload, on_token)
+            def on_question_ready(text: str, buffered: bool) -> None:
+                loop.call_soon_threadsafe(
+                    q.put_nowait, ("buffered_question" if buffered else "question_ready", text),
+                )
+
+            out = _submit_answer_command(
+                thread_db, user, session_id, payload,
+                on_token, on_question_ready if question_ready else None,
+            )
             loop.call_soon_threadsafe(q.put_nowait, ("done", out))
         except Exception as e:  # noqa: BLE001
             try:
@@ -65,8 +83,16 @@ async def _stream_answer(ws: WebSocket, session_id: int, token: str, payload: An
 
     while True:
         kind, data = await q.get()
-        if kind == "token":
-            await _send_json(ws, {"type": "token", "data": data})
+        if kind == "token" and question_ready and isinstance(data, str):
+            await send_visible_text(data)
+        elif kind in {"token", "question_ready"}:
+            await _send_json(ws, {"type": kind, "data": data})
+        elif kind == "buffered_question" and isinstance(data, str):
+            for event, text in question_display_events(data):
+                if event == "token":
+                    await send_visible_text(text)
+                else:
+                    await _send_json(ws, {"type": event, "data": text})
         elif kind == "done":
             await _send_json(ws, {"type": "done", "data": data})
             return
@@ -140,7 +166,9 @@ async def interview_websocket(
                 except (ValidationError, ValueError):
                     await _send_json(websocket, {"type": "error", "message": "回答须为 1～2000 字的非空文本，提交参数须有效"})
                     continue
-                await _stream_answer(websocket, session_id, token, payload)
+                await _stream_answer(
+                    websocket, session_id, token, payload, question_ready=msg.get("question_ready") is True,
+                )
             else:
                 await _send_json(websocket, {"type": "error", "message": f"未知消息类型: {mtype}"})
     except WebSocketDisconnect:

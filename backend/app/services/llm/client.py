@@ -184,9 +184,11 @@ class StreamingLlm:
     引擎逻辑不变，只换 llm 实现即可把面试官消息流式推给客户端。
     """
 
-    def __init__(self, inner: LlmPort, on_token: Callable[[str], None]) -> None:
+    def __init__(self, inner: LlmPort, on_token: Callable[[str], None],
+                 on_question_ready: Callable[[str, bool], None] | None = None) -> None:
         self._inner = inner
         self._on_token = on_token
+        self._on_question_ready = on_question_ready
 
     def chat_json(self, system: str, user: str, **kwargs) -> dict:
         return self._inner.chat_json(system, user, **kwargs)
@@ -211,6 +213,14 @@ class StreamingLlm:
         step = 2
         for i in range(0, len(text), step):
             self._on_token(text[i : i + step])
+
+    def question_ready(self, text: str, *, buffered: bool = False) -> None:
+        if not text:
+            return
+        if self._on_question_ready is not None:
+            self._on_question_ready(text, buffered)
+        elif buffered:
+            self.emit_tokens(text)
 
 
 def _extract_json_object(content: str) -> str | None:

@@ -142,7 +142,7 @@ FOLLOW_UP_SYSTEM = """你是面试追问官，负责判断候选人的最新回�
 6. 【禁止重复考点】若候选人已讲清某一考点（如缓存穿透、布隆过滤器），不得换句再问同一考点；只能转向尚未覆盖的关键问点，或对已答内容挖更深的取舍/边界/失败案例/量化
 7. 若关键问点已基本覆盖，或继续追问只会重复 → needs_follow_up 必须为 false
 8. 【与已问问题去重】不得复述、改写或近义重复【已问过的问题】列表中的任何一句
-9. 若需要追问：同时给出该追问的完整参考答法 follow_up_reference_answer（原理/步骤/要点/常见坑，约 200-400 字，禁止空壳提纲）；不追问时该字段为空字符串
+9. 只判断是否追问并拟题，不写参考答案；参考答案由终评官补写
 10. 你会同时看到【原始召回题目】和【项目拷打链】。二者都只是参考材料，不是固定剧本：
     - 如果直接采用某道原始召回题，source 必须为 "retrieved"；
     - 如果候选人的回答自然满足拷打链某节点的 trigger，并沿该节点追问，source 必须为 "chain"；
@@ -157,7 +157,6 @@ Respond ONLY with this JSON schema:
 {
   "needs_follow_up": true/false,
   "follow_up_question": "追问问题（needs_follow_up 为 false 时为空字符串）",
-  "follow_up_reference_answer": "该追问的完整参考答法（不追问时为空字符串）",
   "source": "chain|retrieved|free|none",
   "chain_triggered": true/false,
   "chain_node_id": "命中的拷打链节点 ID（没有则为空字符串）",

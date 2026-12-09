@@ -6,7 +6,6 @@ from app.prompts.interview import (
     ASK_QUESTION_SYSTEM,
     FOLLOW_UP_SYSTEM,
     INTERVIEWER_SYSTEM,
-    REFERENCE_ANSWER_SYSTEM,
     SCORE_SYSTEM,
 )
 from app.schemas.interview import InterviewState
@@ -25,7 +24,6 @@ from .guards import (
     looks_like_rubric,
     sanitize_score_fields,
 )
-
 
 class RuntimeMixin:
     def handle_intro(self, state: InterviewState, answer: str):
@@ -57,14 +55,22 @@ class RuntimeMixin:
         state.rounds_used += 1
 
         score_ctx = self._score_context(state, qid, answer_only=clipped)
-        follow_ctx = self._question_context(state, qid)
+        non_answer = is_non_answer(pq.get("answers")) or is_non_answer([answer])
+        can_follow_up = (
+            not non_answer
+            and pq["followups_so_far"] < MAX_FOLLOW_UPS_PER_QUESTION
+            and state.rounds_used < state.total_rounds
+        )
         with trace_node("follow_up_and_score", session_id=state.session_id):
-            judge, score = self.llm.chat_json_many(
-                [
+            if can_follow_up:
+                follow_ctx = self._question_context(state, qid)
+                judge, score = self.llm.chat_json_many([
                     (FOLLOW_UP_SYSTEM, follow_ctx + "\n\n【候选人最新回答】\n" + answer),
                     (SCORE_SYSTEM, score_ctx),
-                ]
-            )
+                ])
+            else:
+                # 判定规则已经禁止追问，仍走真实评分，不再等一个注定无效的模型请求。
+                judge, score = {}, self.llm.chat_json(SCORE_SYSTEM, score_ctx)
         with trace_node("score_sanitize", session_id=state.session_id):
             sc, strengths, weaknesses = sanitize_score_fields(
                 [clipped],
@@ -164,7 +170,7 @@ class RuntimeMixin:
 
         needs_follow = bool(judge.get("needs_follow_up", False))
         # 跳过/敷衍不作答：引擎强制不追问，避免纠缠空答
-        if is_non_answer(pq.get("answers")) or is_non_answer([answer]):
+        if non_answer:
             needs_follow = False
             from app.services.session_guard_log import log_guard
 
@@ -198,9 +204,8 @@ class RuntimeMixin:
         ):
             pq["followups_so_far"] += 1
             pq["pending_asked_text"] = fq
-            pq["pending_reference_answer"] = self._usable_reference(
-                judge.get("follow_up_reference_answer"), q, fq
-            )
+            self._publish_question_ready(fq, buffered=True)
+            pq["pending_reference_answer"] = self._usable_reference(judge.get("follow_up_reference_answer"))
             pq["pending_followup_feedback"] = followup_feedback
             followup_feedback["applied"] = True
             if source == "chain" and chain_triggered:
@@ -241,7 +246,6 @@ class RuntimeMixin:
                 except Exception:  # noqa: BLE001
                     # TG 统计不能阻塞面试主流程。
                     pass
-            self._stream_interviewer_message(fq)
             state.history.append({"role": "interviewer", "text": fq})
             return state, fq
 
@@ -327,31 +331,21 @@ class RuntimeMixin:
         if callable(emit):
             emit(text)
 
-    def _usable_reference(self, candidate: object, q: dict, asked: str) -> str:
-        text = str(candidate or "").strip()
-        if text and not looks_like_rubric(text) and len(text) >= 40:
-            return text
-        return self._compose_reference_answer(q, asked)
+    def _publish_question_ready(self, text: str, *, buffered: bool = False) -> None:
+        # buffered 表示文本来自已完成的结构化结果，不是上游模型的实时 token。
+        publish = getattr(self.llm, "question_ready", None)
+        if callable(publish):
+            publish(text, buffered=buffered)
+        elif buffered:
+            self._stream_interviewer_message(text)
 
-    def _compose_reference_answer(self, q: dict, asked: str) -> str:
-        """生成候选人可见的完整口头参考答，绝不回落成 rubric 档位。"""
-        bank = str(q.get("bank_answer") or "").strip()
-        if bank and not looks_like_rubric(bank) and len(bank) >= 40:
-            return bank
-        asked = (asked or "").strip() or str(q.get("text") or q.get("topic") or "").strip()
-        user = (
-            f"面试官实际问出的问题：{asked}\n"
-            f"主题：{q.get('topic') or ''}\n"
-            f"关键问点：{q.get('text') or ''}\n"
-            f"覆盖要点（只作提纲，禁止照抄档位原文）：{q.get('rubric') or '无'}\n"
-        )
-        try:
-            raw = self.llm.chat_json(REFERENCE_ANSWER_SYSTEM, user)
-            ans = str((raw or {}).get("reference_answer") or "").strip()
-            if ans and not looks_like_rubric(ans) and len(ans) >= 80:
-                return ans
-        except Exception:
-            logger.exception("compose reference_answer failed")
+    @staticmethod
+    def _usable_reference(*candidates: object) -> str:
+        # 复用已有可靠材料；缺少时由 FINAL_REPORT_SYSTEM 按实际问答生成。
+        for candidate in candidates:
+            text = str(candidate or "").strip()
+            if len(text) >= 40 and not looks_like_rubric(text):
+                return text
         return ""
 
     def _ask_question(self, state: InterviewState) -> str:
@@ -373,10 +367,8 @@ class RuntimeMixin:
         if q.get("type") == "ba_gu" and bank_q:
             message = str(q.get("text") or bank_q).strip() or bank_q
             pq["pending_asked_text"] = message
-            pq["pending_reference_answer"] = self._usable_reference(
-                q.get("bank_answer"), q, message
-            )
-            self._stream_interviewer_message(message)
+            self._publish_question_ready(message, buffered=True)
+            pq["pending_reference_answer"] = self._usable_reference(q.get("bank_answer"))
             return message
         past = self._past_summaries(state)
         chain_block = ""
@@ -468,13 +460,14 @@ class RuntimeMixin:
             )
             try:
                 if streaming_ask:
-                    q2 = self.llm.chat_text(ASK_QUESTION_STREAM_SYSTEM, retry_user).strip()
+                    # 不把重出题的文字拼到上一稿后面；定稿事件发完整替代题面。
+                    q2 = "".join(self.llm.chat_stream(ASK_QUESTION_STREAM_SYSTEM, retry_user)).strip()
                     if (
                         q2
                         and not _looks_like_vague_orchestration(q2)
                         and not _conflicts_historical_question(q2, asked_blobs)
                     ):
-                        question = q2
+                        question = self._sanitize_resume_claim(q2, state)
                 else:
                     raw2 = self.llm.chat_json(ASK_QUESTION_SYSTEM, retry_user)
                     if isinstance(raw2, dict):
@@ -489,7 +482,6 @@ class RuntimeMixin:
             except Exception:  # noqa: BLE001
                 pass
         pq["pending_asked_text"] = question
-        pq["pending_reference_answer"] = self._usable_reference(ref_answer, q, question)
-        if not streaming_ask:
-            self._stream_interviewer_message(question)
+        self._publish_question_ready(question, buffered=not streaming_ask)
+        pq["pending_reference_answer"] = self._usable_reference(ref_answer, q.get("bank_answer"))
         return question

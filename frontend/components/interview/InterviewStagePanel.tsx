@@ -1,5 +1,6 @@
 "use client";
 
+import { useLayoutEffect, useRef } from "react";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
 
 import type { ChatMsg } from "./MessageTimeline";
@@ -29,13 +30,14 @@ export default function InterviewStagePanel({
   abandoned = false,
   finalizing = false,
 }: Props) {
-  let last: ChatMsg | null = null;
-  for (let i = messages.length - 1; i >= 0; i -= 1) {
-    if (messages[i].role === "interviewer") {
-      last = messages[i];
-      break;
-    }
-  }
+  const questionRef = useRef<HTMLDivElement>(null);
+  let lastIndex = messages.length - 1;
+  while (lastIndex >= 0 && messages[lastIndex].role !== "interviewer") lastIndex -= 1;
+  const last = messages[lastIndex];
+
+  useLayoutEffect(() => {
+    if (questionRef.current) questionRef.current.scrollTop = 0;
+  }, [lastIndex]);
 
   const streaming = Boolean(last?.streaming);
   const finished = stage === "FINISHED" || abandoned;
@@ -48,7 +50,7 @@ export default function InterviewStagePanel({
         <span className={s.interviewerState}><i />{abandoned ? "已退出" : finished ? "已完成" : summarizing ? "正在整理报告" : streaming ? "面试官正在提问" : "AI 面试官"}</span>
       </div>
 
-      <div className={s.questionText} role="region" aria-label="题目正文" tabIndex={0} aria-live={streaming ? "off" : "polite"}>
+      <div ref={questionRef} className={s.questionText} role="region" aria-label="题目正文" tabIndex={0} aria-live={streaming ? "off" : "polite"}>
         {finished ? (
           <p className="text-[16px] leading-relaxed text-zinc-500 dark:text-zinc-400">
             {abandoned ? "本场已中途退出，没有生成完整报告。" : "本场面试已结束，报告已生成。"}

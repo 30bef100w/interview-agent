@@ -2,6 +2,7 @@ import { API_BASE, ApiError, errorDetail, getToken } from "@/lib/api";
 
 export type StreamHandlers = {
   onToken?: (text: string) => void;
+  onQuestionReady?: (text: string) => void;
   onDone?: (data: unknown) => void;
   onError?: (message: string) => void;
 };
@@ -62,6 +63,10 @@ export async function streamPost(
       if (!data) continue;
       if (event === "token") {
         handlers.onToken?.(JSON.parse(data));
+      } else if (event === "question_ready") {
+        const question: unknown = JSON.parse(data);
+        if (typeof question !== "string") throw new Error("服务端题目格式异常");
+        handlers.onQuestionReady?.(question);
       } else if (event === "done") {
         terminal = true;
         handlers.onDone?.(JSON.parse(data));

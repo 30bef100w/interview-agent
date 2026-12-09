@@ -1,3 +1,4 @@
+import { memo } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Components } from "react-markdown";
@@ -36,8 +37,8 @@ const components: Components = {
   },
 };
 
-/** 题面 / 参考答案 Markdown 渲染（GFM：表格、代码块、列表） */
-export default function MarkdownRenderer({ content, className, size = "sm" }: Props) {
+/** 快照可能重新发送相同题面；内容没变时不重新解析 Markdown。 */
+const MarkdownRenderer = memo(function MarkdownRenderer({ content, className, size = "sm" }: Props) {
   return (
     <div className={`markdown-body leading-relaxed ${size === "inherit" ? "" : "text-sm"} ${className ?? ""}`}>
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
@@ -45,4 +46,6 @@ export default function MarkdownRenderer({ content, className, size = "sm" }: Pr
       </ReactMarkdown>
     </div>
   );
-}
+});
+
+export default MarkdownRenderer;

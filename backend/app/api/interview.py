@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session
 
 from app.services.create_timing_log import begin as trace_begin, finish as trace_finish
 from app.services.client_errors import public_error_message
+from app.services.interview_stream import QuestionTextPacer, question_display_events, split_visible_text
 
 logger = logging.getLogger(__name__)
 
@@ -952,13 +953,13 @@ def submit_answer(
 
 
 def _submit_answer_command(db: Session, user: User, session_id: int, payload: AnswerRequest,
-                           on_token=None) -> dict:
+                           on_token=None, on_question_ready=None) -> dict:
     def execute(session: InterviewSession) -> dict:
         if int(user.is_disabled or 0):
             raise HTTPException(403, "账号已被禁用")
         engine = _engine_for(db, user, session.id)
         if on_token is not None:
-            engine = InterviewEngine(StreamingLlm(engine.llm, on_token))
+            engine = InterviewEngine(StreamingLlm(engine.llm, on_token, on_question_ready))
         return _advance(session, db, payload.text, engine, commit=False)
     out = run_operation(db, session_id, user.id, "answer", payload.model_dump(), execute)
     try:
@@ -975,12 +976,14 @@ def _submit_answer_command(db: Session, user: User, session_id: int, payload: An
 def submit_answer_stream(
     session_id: int,
     payload: AnswerRequest,
+    question_ready: bool = False,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> StreamingResponse:
     """SSE 流式回答接口：面试官消息逐 token 下发，结束事件带最终状态。
 
-    事件：token（消息片段）/ done（最终 JSON：message/stage/status/finished/report）/ error。
+    事件：token（消息片段）/ question_ready（可选：已确认题面）/
+    done（已保存的最终结果）/ error。
     """
     _get_owned_session(db, session_id, current_user.id)
 
@@ -996,6 +999,14 @@ def submit_answer_stream(
         set_session_id(session_id)
         set_trace_id(new_trace_id())
         q: queue.Queue = queue.Queue()
+        pacer = QuestionTextPacer()
+
+        def send_visible_text(text: str):
+            for piece in split_visible_text(text):
+                delay = pacer.delay_before(piece)
+                if delay > 0:
+                    time.sleep(delay)
+                yield f"event: token\ndata: {json.dumps(piece, ensure_ascii=False)}\n\n"
 
         def producer() -> None:
             thread_db = SessionLocal()
@@ -1008,8 +1019,13 @@ def submit_answer_stream(
                 if int(user.is_disabled or 0) or user.password_hash != password_hash_at_start:
                     q.put(("error", "账号已禁用或登录已失效，请重新登录"))
                     return
-                out = _submit_answer_command(thread_db, user, session_id, payload,
-                                             lambda tok: q.put(("token", tok)))
+                out = _submit_answer_command(
+                    thread_db, user, session_id, payload,
+                    lambda tok: q.put(("token", tok)),
+                    (lambda text, buffered: q.put(
+                        ("buffered_question" if buffered else "question_ready", text)
+                    )) if question_ready else None,
+                )
                 q.put(("done", out))
             except Exception as e:  # noqa: BLE001  线程内异常转为 error 事件
                 try:
@@ -1024,6 +1040,16 @@ def submit_answer_stream(
         threading.Thread(target=producer, daemon=True).start()
         while True:
             kind, data = q.get()
+            if kind == "token" and question_ready:
+                yield from send_visible_text(data)
+                continue
+            if kind == "buffered_question":
+                for event, text in question_display_events(data):
+                    if event == "token":
+                        yield from send_visible_text(text)
+                    else:
+                        yield f"event: {event}\ndata: {json.dumps(text, ensure_ascii=False)}\n\n"
+                continue
             yield f"event: {kind}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
             if kind in ("done", "error"):
                 return
